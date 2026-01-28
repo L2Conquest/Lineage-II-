@@ -19,7 +19,7 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
   return (
     <section 
       id="dashboard" 
-      className="relative min-h-screen py-12 px-6 md:px-12 snap-start overflow-y-auto"
+      className="relative min-h-screen py-12 px-6 md:px-12 overflow-y-auto"
       style={{
         backgroundImage: 'url(/bgadencastle.webp)',
         backgroundSize: 'cover',

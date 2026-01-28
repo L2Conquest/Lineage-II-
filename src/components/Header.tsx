@@ -1,14 +1,38 @@
 import { useState } from 'react'
 
-function Header() {
+interface HeaderProps {
+  isLoggedIn?: boolean
+  onDashboardClick?: () => void
+}
+
+function Header({ isLoggedIn = false, onDashboardClick }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const navLinks = [
     { name: 'Home', href: '#inicio' },
     { name: 'Download', href: '#downloads' },
     { name: 'Server Info', href: '#informacoes' },
-    { name: 'Account', href: '#account' },
+    { name: isLoggedIn ? 'Dashboard' : 'Account', href: '#account' },
   ]
+
+  const handleLinkClick = (href: string) => {
+    setIsMenuOpen(false)
+    
+    // If logged in and clicking Dashboard, trigger dashboard access
+    if (href === '#account' && isLoggedIn && onDashboardClick) {
+      onDashboardClick()
+      return
+    }
+    
+    window.location.hash = href
+    // Force scroll to element
+    setTimeout(() => {
+      const element = document.querySelector(href)
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' })
+      }
+    }, 100)
+  }
 
   return (
     <header 
@@ -38,6 +62,10 @@ function Header() {
               <a
                 key={link.name}
                 href={link.href}
+                onClick={(e) => {
+                  e.preventDefault()
+                  handleLinkClick(link.href)
+                }}
                 className="px-4 py-2 rounded-md text-sm font-medium border border-transparent hover:border-gold/50 hover:text-gold hover:bg-dark-2 transition-all duration-200"
               >
                 {link.name}
@@ -85,7 +113,10 @@ function Header() {
                   key={link.name}
                   href={link.href}
                   className="px-4 py-2 rounded-md text-sm font-medium border border-transparent hover:border-gold/50 hover:text-gold hover:bg-dark-2 transition-all duration-200"
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    handleLinkClick(link.href)
+                  }}
                 >
                   {link.name}
                 </a>
