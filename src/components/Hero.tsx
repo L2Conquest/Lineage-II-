@@ -4,7 +4,7 @@ function Hero() {
       id="inicio" 
       className="relative -mt-20 h-screen flex items-center bg-dark overflow-hidden snap-start"
       style={{
-        backgroundImage: 'url(/elfa5.png)',
+        backgroundImage: 'url(/elfa3.png)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'

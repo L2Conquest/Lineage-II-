@@ -71,22 +71,22 @@ function Donations({ accountName, characters }: DonationsProps) {
 
   return (
     <div className="max-w-4xl">
-      <h3 className="text-3xl font-bold text-gold mb-4">Support the Server</h3>
-      <p className="text-gold-light mb-8 text-lg">
+      <h3 className="text-3xl font-bold text-white mb-4">Support the Server</h3>
+      <p className="text-white mb-8 text-lg">
         Your donations help us maintain and improve the server. Thank you for your support!
       </p>
 
       <form onSubmit={handleDonation} className="space-y-8">
         {/* Character Selection */}
         <div>
-          <label htmlFor="character-select" className="block text-sm font-medium text-gold mb-2">
+          <label htmlFor="character-select" className="block text-sm font-medium text-white mb-2">
             Select Character to Receive Coins
           </label>
           <select
             id="character-select"
             value={selectedCharacter}
             onChange={(e) => setSelectedCharacter(Number(e.target.value))}
-            className="w-full px-4 py-3 bg-dark-3 border border-gold/30 rounded-md text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all"
+            className="w-full px-4 py-3 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
             required
             disabled={characters.length === 0}
           >
@@ -101,35 +101,35 @@ function Donations({ accountName, characters }: DonationsProps) {
             )}
           </select>
           {characters.length === 0 && (
-            <p className="mt-2 text-sm text-gold-light/70">Please create a character in-game first.</p>
+            <p className="mt-2 text-sm text-white">Please create a character in-game first.</p>
           )}
         </div>
 
         {/* Donation Amount */}
         <div>
-          <label htmlFor="donation-amount" className="block text-sm font-medium text-gold mb-2">
+          <label htmlFor="donation-amount" className="block text-sm font-medium text-white mb-2">
             Donation Amount (USD) - Integers only
           </label>
           <div className="relative">
-            <span className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gold z-10">$</span>
+            <span className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white z-10">$</span>
             <input
               type="text"
               id="donation-amount"
               value={donationAmount}
               onChange={handleAmountChange}
               onKeyDown={handleKeyDown}
-              className="w-full pl-8 pr-4 py-3 bg-dark-3 border border-gold/30 rounded-md text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all"
+              className="w-full pl-8 pr-4 py-3 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
               placeholder="Enter amount"
               inputMode="numeric"
               required
             />
           </div>
-          <p className="mt-1 text-xs text-gold-light/70">Only whole numbers are allowed (no decimals)</p>
+          <p className="mt-1 text-xs text-white">Only whole numbers are allowed (no decimals)</p>
         </div>
 
         {/* Payment Method */}
         <div>
-          <label className="block text-sm font-medium text-gold mb-3">
+          <label className="block text-sm font-medium text-white mb-3">
             Payment Method
           </label>
           <div className="grid grid-cols-3 gap-4">
@@ -140,8 +140,8 @@ function Donations({ accountName, characters }: DonationsProps) {
                 onClick={() => setSelectedMethod(method.id)}
                 className={`p-4 border-2 rounded-lg transition-all duration-200 ${
                   selectedMethod === method.id
-                    ? 'border-gold bg-gold/20 text-gold'
-                    : 'border-gold/30 text-gold-light hover:border-gold/50'
+                    ? 'border-white bg-white/20 text-white'
+                    : 'border-white/30 text-white hover:border-white/50'
                 }`}
               >
                 <div className="text-2xl mb-2">{method.icon}</div>
@@ -152,9 +152,9 @@ function Donations({ accountName, characters }: DonationsProps) {
         </div>
 
         {/* Donation Info */}
-        <div className="bg-dark-3 border border-gold/30 rounded-lg p-4">
-          <h4 className="text-gold font-semibold mb-2">Donation Benefits</h4>
-          <ul className="text-gold-light text-sm space-y-1">
+        <div className="bg-dark-3 border border-white/30 rounded-lg p-4">
+          <h4 className="text-white font-semibold mb-2">Donation Benefits</h4>
+          <ul className="text-white text-sm space-y-1">
             <li>• Support server maintenance and improvements</li>
             <li>• Help fund new features and content</li>
             <li>• Contribute to a better gaming experience</li>
@@ -166,7 +166,7 @@ function Donations({ accountName, characters }: DonationsProps) {
         <button
           type="submit"
           disabled={isProcessing}
-          className="w-full py-3 bg-gold hover:bg-gold-dark text-dark font-bold rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-gold/50 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full py-3 bg-[#7060FF] hover:bg-[#5a4dd9] text-white font-bold rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-[#7060FF]/50 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isProcessing ? 'Processing...' : `Donate $${donationAmount || '0'}`}
         </button>

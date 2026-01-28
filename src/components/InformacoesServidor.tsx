@@ -54,7 +54,7 @@ function InformacoesServidor() {
   return (
     <section id="informacoes" className="relative h-screen bg-dark text-white py-20 scroll-smooth snap-start overflow-y-auto">
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 text-gold">
+        <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 text-white">
           Server Information
         </h2>
         
@@ -62,15 +62,15 @@ function InformacoesServidor() {
           <div className="flex flex-col md:flex-row gap-8">
             {/* Sidebar */}
             <aside className="w-full md:w-64 flex-shrink-0 sticky top-24 self-start">
-              <div className="bg-dark-2 border-2 border-gold/30 rounded-lg p-4 space-y-2">
+              <div className="bg-dark-2 border-2 border-white/30 rounded-lg p-4 space-y-2">
                 {sections.map((section) => (
                   <button
                     key={section.id}
                     onClick={() => scrollToSection(section.id)}
                     className={`w-full text-left px-4 py-3 rounded-md transition-all duration-200 ${
                       activeSection === section.id
-                        ? 'bg-gold text-black font-semibold border-2 border-gold shadow-lg shadow-gold/50'
-                        : 'bg-dark-3 text-gold-light border-2 border-transparent hover:border-gold/50 hover:bg-dark-2'
+                        ? 'bg-[#21B36C] text-white font-semibold border-2 border-[#21B36C] shadow-lg shadow-[#21B36C]/50'
+                        : 'bg-dark-3 text-white/80 border-2 border-transparent hover:border-[#21B36C]/50 hover:bg-dark-2'
                     }`}
                   >
                     {section.label}
@@ -85,38 +85,38 @@ function InformacoesServidor() {
               <div
                 id="taxas"
                 ref={(el) => (sectionsRef.current['taxas'] = el)}
-                className="bg-dark-2 border-2 border-gold/30 rounded-lg p-8 scroll-mt-24"
+                className="bg-dark-2 border-2 border-white/30 rounded-lg p-8 scroll-mt-24"
               >
-                <h3 className="text-3xl font-bold mb-6 text-gold">Server Rates</h3>
+                <h3 className="text-3xl font-bold mb-6 text-white">Server Rates</h3>
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-dark-3 border-2 border-gold/30 p-6 rounded-lg hover:border-gold transition-all">
-                    <h4 className="text-xl font-bold mb-3 text-gold">Experience Rate</h4>
-                    <p className="text-4xl font-bold mb-2 text-gold-light">48x</p>
-                    <p className="text-gold-light/80">
+                  <div className="bg-dark-3 border-2 border-white/30 p-6 rounded-lg hover:border-white transition-all">
+                    <h4 className="text-xl font-bold mb-3 text-white">Experience Rate</h4>
+                    <p className="text-4xl font-bold mb-2 text-white/80">48x</p>
+                    <p className="text-white/80/80">
                       Optimized experience rate for balanced and fun progression.
                     </p>
                   </div>
                   
-                  <div className="bg-dark-3 border-2 border-gold/30 p-6 rounded-lg hover:border-gold transition-all">
-                    <h4 className="text-xl font-bold mb-3 text-gold">SP Rate</h4>
-                    <p className="text-4xl font-bold mb-2 text-gold-light">48x</p>
-                    <p className="text-gold-light/80">
+                  <div className="bg-dark-3 border-2 border-white/30 p-6 rounded-lg hover:border-white transition-all">
+                    <h4 className="text-xl font-bold mb-3 text-white">SP Rate</h4>
+                    <p className="text-4xl font-bold mb-2 text-white/80">48x</p>
+                    <p className="text-white/80/80">
                       Gain skill points quickly to develop your characters.
                     </p>
                   </div>
                   
-                  <div className="bg-dark-3 border-2 border-gold/30 p-6 rounded-lg hover:border-gold transition-all">
-                    <h4 className="text-xl font-bold mb-3 text-gold">Adena Rate</h4>
-                    <p className="text-4xl font-bold mb-2 text-gold-light">48x</p>
-                    <p className="text-gold-light/80">
+                  <div className="bg-dark-3 border-2 border-white/30 p-6 rounded-lg hover:border-white transition-all">
+                    <h4 className="text-xl font-bold mb-3 text-white">Adena Rate</h4>
+                    <p className="text-4xl font-bold mb-2 text-white/80">48x</p>
+                    <p className="text-white/80/80">
                       Balanced economy for a fair and competitive gaming experience.
                     </p>
                   </div>
                   
-                  <div className="bg-dark-3 border-2 border-gold/30 p-6 rounded-lg hover:border-gold transition-all">
-                    <h4 className="text-xl font-bold mb-3 text-gold">Drop Rate</h4>
-                    <p className="text-4xl font-bold mb-2 text-gold-light">48x</p>
-                    <p className="text-gold-light/80">
+                  <div className="bg-dark-3 border-2 border-white/30 p-6 rounded-lg hover:border-white transition-all">
+                    <h4 className="text-xl font-bold mb-3 text-white">Drop Rate</h4>
+                    <p className="text-4xl font-bold mb-2 text-white/80">48x</p>
+                    <p className="text-white/80/80">
                       Increased chances to find rare items and powerful equipment.
                     </p>
                   </div>
@@ -127,55 +127,55 @@ function InformacoesServidor() {
               <div
                 id="caracteristicas"
                 ref={(el) => (sectionsRef.current['caracteristicas'] = el)}
-                className="bg-dark-2 border-2 border-gold/30 rounded-lg p-8 scroll-mt-24"
+                className="bg-dark-2 border-2 border-white/30 rounded-lg p-8 scroll-mt-24"
               >
-                <h3 className="text-3xl font-bold mb-6 text-gold">Main Features</h3>
+                <h3 className="text-3xl font-bold mb-6 text-white">Main Features</h3>
                 <div className="grid md:grid-cols-2 gap-4">
-                  <div className="flex items-start gap-3 bg-dark-3 border border-gold/30 p-4 rounded-lg hover:border-gold transition-all">
-                    <span className="text-gold text-xl">✓</span>
+                  <div className="flex items-start gap-3 bg-dark-3 border border-white/30 p-4 rounded-lg hover:border-white transition-all">
+                    <span className="text-white text-xl">✓</span>
                     <div>
-                      <h4 className="font-bold mb-1 text-gold-light">Balanced Farming System</h4>
-                      <p className="text-gold-light/70 text-sm">Optimized farming areas for all levels.</p>
+                      <h4 className="font-bold mb-1 text-white/80">Balanced Farming System</h4>
+                      <p className="text-white/80/70 text-sm">Optimized farming areas for all levels.</p>
                     </div>
                   </div>
                   
-                  <div className="flex items-start gap-3 bg-dark-3 border border-gold/30 p-4 rounded-lg hover:border-gold transition-all">
-                    <span className="text-gold text-xl">✓</span>
+                  <div className="flex items-start gap-3 bg-dark-3 border border-white/30 p-4 rounded-lg hover:border-white transition-all">
+                    <span className="text-white text-xl">✓</span>
                     <div>
-                      <h4 className="font-bold mb-1 text-gold-light">Complete Craft System</h4>
-                      <p className="text-gold-light/70 text-sm">Create powerful items through the craft system.</p>
+                      <h4 className="font-bold mb-1 text-white/80">Complete Craft System</h4>
+                      <p className="text-white/80/70 text-sm">Create powerful items through the craft system.</p>
                     </div>
                   </div>
                   
-                  <div className="flex items-start gap-3 bg-dark-3 border border-gold/30 p-4 rounded-lg hover:border-gold transition-all">
-                    <span className="text-gold text-xl">✓</span>
+                  <div className="flex items-start gap-3 bg-dark-3 border border-white/30 p-4 rounded-lg hover:border-white transition-all">
+                    <span className="text-white text-xl">✓</span>
                     <div>
-                      <h4 className="font-bold mb-1 text-gold-light">Competitive PVP</h4>
-                      <p className="text-gold-light/70 text-sm">Regular arenas and PVP events.</p>
+                      <h4 className="font-bold mb-1 text-white/80">Competitive PVP</h4>
+                      <p className="text-white/80/70 text-sm">Regular arenas and PVP events.</p>
                     </div>
                   </div>
                   
-                  <div className="flex items-start gap-3 bg-dark-3 border border-gold/30 p-4 rounded-lg hover:border-gold transition-all">
-                    <span className="text-gold text-xl">✓</span>
+                  <div className="flex items-start gap-3 bg-dark-3 border border-white/30 p-4 rounded-lg hover:border-white transition-all">
+                    <span className="text-white text-xl">✓</span>
                     <div>
-                      <h4 className="font-bold mb-1 text-gold-light">Anti-Bot and Anti-Cheat</h4>
-                      <p className="text-gold-light/70 text-sm">Advanced protection system against cheating.</p>
+                      <h4 className="font-bold mb-1 text-white/80">Anti-Bot and Anti-Cheat</h4>
+                      <p className="text-white/80/70 text-sm">Advanced protection system against cheating.</p>
                     </div>
                   </div>
                   
-                  <div className="flex items-start gap-3 bg-dark-3 border border-gold/30 p-4 rounded-lg hover:border-gold transition-all">
-                    <span className="text-gold text-xl">✓</span>
+                  <div className="flex items-start gap-3 bg-dark-3 border border-white/30 p-4 rounded-lg hover:border-white transition-all">
+                    <span className="text-white text-xl">✓</span>
                     <div>
-                      <h4 className="font-bold mb-1 text-gold-light">24/7 Support</h4>
-                      <p className="text-gold-light/70 text-sm">Support team always available.</p>
+                      <h4 className="font-bold mb-1 text-white/80">24/7 Support</h4>
+                      <p className="text-white/80/70 text-sm">Support team always available.</p>
                     </div>
                   </div>
                   
-                  <div className="flex items-start gap-3 bg-dark-3 border border-gold/30 p-4 rounded-lg hover:border-gold transition-all">
-                    <span className="text-gold text-xl">✓</span>
+                  <div className="flex items-start gap-3 bg-dark-3 border border-white/30 p-4 rounded-lg hover:border-white transition-all">
+                    <span className="text-white text-xl">✓</span>
                     <div>
-                      <h4 className="font-bold mb-1 text-gold-light">Regular Updates</h4>
-                      <p className="text-gold-light/70 text-sm">New content and constant improvements.</p>
+                      <h4 className="font-bold mb-1 text-white/80">Regular Updates</h4>
+                      <p className="text-white/80/70 text-sm">New content and constant improvements.</p>
                     </div>
                   </div>
                 </div>
@@ -185,48 +185,48 @@ function InformacoesServidor() {
               <div
                 id="requisitos"
                 ref={(el) => (sectionsRef.current['requisitos'] = el)}
-                className="bg-dark-2 border-2 border-gold/30 rounded-lg p-8 scroll-mt-24"
+                className="bg-dark-2 border-2 border-white/30 rounded-lg p-8 scroll-mt-24"
               >
-                <h3 className="text-3xl font-bold mb-6 text-gold">System Requirements</h3>
+                <h3 className="text-3xl font-bold mb-6 text-white">System Requirements</h3>
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-dark-3 border-2 border-gold/30 p-6 rounded-lg hover:border-gold transition-all">
-                    <h4 className="text-xl font-bold mb-4 text-gold">Minimum:</h4>
-                    <ul className="text-gold-light space-y-2">
+                  <div className="bg-dark-3 border-2 border-white/30 p-6 rounded-lg hover:border-white transition-all">
+                    <h4 className="text-xl font-bold mb-4 text-white">Minimum:</h4>
+                    <ul className="text-white/80 space-y-2">
                       <li className="flex items-start gap-2">
-                        <span className="text-gold">•</span>
+                        <span className="text-white">•</span>
                         <span>Windows 7 or higher</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="text-gold">•</span>
+                        <span className="text-white">•</span>
                         <span>Dual Core 2.0GHz Processor</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="text-gold">•</span>
+                        <span className="text-white">•</span>
                         <span>2GB RAM</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="text-gold">•</span>
+                        <span className="text-white">•</span>
                         <span>Stable internet connection</span>
                       </li>
                     </ul>
                   </div>
-                  <div className="bg-dark-3 border-2 border-gold/30 p-6 rounded-lg hover:border-gold transition-all">
-                    <h4 className="text-xl font-bold mb-4 text-gold">Recommended:</h4>
-                    <ul className="text-gold-light space-y-2">
+                  <div className="bg-dark-3 border-2 border-white/30 p-6 rounded-lg hover:border-white transition-all">
+                    <h4 className="text-xl font-bold mb-4 text-white">Recommended:</h4>
+                    <ul className="text-white/80 space-y-2">
                       <li className="flex items-start gap-2">
-                        <span className="text-gold">•</span>
+                        <span className="text-white">•</span>
                         <span>Windows 10 or higher</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="text-gold">•</span>
+                        <span className="text-white">•</span>
                         <span>Quad Core 3.0GHz Processor</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="text-gold">•</span>
+                        <span className="text-white">•</span>
                         <span>4GB RAM</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="text-gold">•</span>
+                        <span className="text-white">•</span>
                         <span>High-speed internet connection</span>
                       </li>
                     </ul>

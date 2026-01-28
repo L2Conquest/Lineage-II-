@@ -23,7 +23,7 @@ main {
   scroll-padding-top: 0;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: rgba(198, 143, 50, 0.3) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
 }
 
 /* Transição suave para elementos com snap */
@@ -43,12 +43,12 @@ main::-webkit-scrollbar-track {
 }
 
 main::-webkit-scrollbar-thumb {
-  background-color: rgba(198, 143, 50, 0.3);
+  background-color: rgba(255, 255, 255, 0.3);
   border-radius: 4px;
 }
 
 main::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(198, 143, 50, 0.5);
+  background-color: rgba(255, 255, 255, 0.5);
 }
 
 /* Header transparente - maior especificidade */

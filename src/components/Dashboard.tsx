@@ -32,10 +32,10 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
       
       <div className="relative z-10 container mx-auto">
         {/* Header */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 pb-6 border-b border-gold/30">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 pb-6 border-b border-white/30">
           <div>
-            <h2 className="text-4xl md:text-5xl font-bold text-gold mb-2">Account Dashboard</h2>
-            <p className="text-gold-light text-lg">Welcome, <span className="text-gold font-semibold">{accountName}</span></p>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-2">Account Dashboard</h2>
+            <p className="text-white/80 text-lg">Welcome, <span className="text-white font-semibold">{accountName}</span></p>
           </div>
           <button
             onClick={onLogout}
@@ -46,13 +46,13 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-4 mb-8 border-b border-gold/30">
+        <div className="flex gap-4 mb-8 border-b border-white/30">
           <button
             onClick={() => setActiveTab('characters')}
             className={`px-6 py-3 font-medium transition-all duration-200 ${
               activeTab === 'characters'
-                ? 'text-gold border-b-2 border-gold'
-                : 'text-gold-light hover:text-gold'
+                ? 'text-white border-b-2 border-white'
+                : 'text-white/80 hover:text-white'
             }`}
           >
             Characters
@@ -61,8 +61,8 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
             onClick={() => setActiveTab('donations')}
             className={`px-6 py-3 font-medium transition-all duration-200 ${
               activeTab === 'donations'
-                ? 'text-gold border-b-2 border-gold'
-                : 'text-gold-light hover:text-gold'
+                ? 'text-white border-b-2 border-white'
+                : 'text-white/80 hover:text-white'
             }`}
           >
             Donations
@@ -73,24 +73,24 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
         <div className="pb-12">
           {activeTab === 'characters' && (
             <div>
-              <h3 className="text-3xl font-bold text-gold mb-6">Your Characters</h3>
+              <h3 className="text-3xl font-bold text-white mb-6">Your Characters</h3>
               {characters.length > 0 ? (
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                   {characters.map((character) => (
                     <div
                       key={character.id}
-                      className="bg-dark-2/80 backdrop-blur-sm border-2 border-gold/30 rounded-lg p-6 hover:border-gold transition-all"
+                      className="bg-dark-2/80 backdrop-blur-sm border-2 border-white/30 rounded-lg p-6 hover:border-white transition-all"
                     >
-                      <h4 className="text-xl font-bold text-gold mb-3">{character.name}</h4>
-                      <div className="space-y-2 text-gold-light">
-                        <p><span className="text-gold font-semibold">Level:</span> {character.level}</p>
-                        <p><span className="text-gold font-semibold">Class:</span> {character.class}</p>
+                      <h4 className="text-xl font-bold text-white mb-3">{character.name}</h4>
+                      <div className="space-y-2 text-white/80">
+                        <p><span className="text-white font-semibold">Level:</span> {character.level}</p>
+                        <p><span className="text-white font-semibold">Class:</span> {character.class}</p>
                       </div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-gold-light text-center py-12 text-lg">No characters found. Create your first character in-game!</p>
+                <p className="text-white/80 text-center py-12 text-lg">No characters found. Create your first character in-game!</p>
               )}
             </div>
           )}

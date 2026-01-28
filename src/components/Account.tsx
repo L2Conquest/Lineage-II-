@@ -60,25 +60,25 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
       
       {/* Card de Login/Registro ou Botão de Acesso */}
       <div className="relative z-10 w-full max-w-md">
-        <div className="bg-dark-2/95 backdrop-blur-sm border border-gold/30 rounded-lg shadow-2xl p-8">
+        <div className="bg-dark-2/95 backdrop-blur-sm border border-white/30 rounded-lg shadow-2xl p-8">
           {isLoggedIn ? (
             <>
-              <h2 className="text-3xl font-bold text-gold mb-4 text-center">
+              <h2 className="text-3xl font-bold text-white mb-4 text-center">
                 Welcome Back!
               </h2>
-              <p className="text-gold-light text-center mb-6">
+              <p className="text-white text-center mb-6">
                 You are already logged in. Access your dashboard to manage your account.
               </p>
               <button
                 onClick={onAccessDashboard}
-                className="w-full py-3 bg-gold hover:bg-gold-dark text-dark font-bold rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-gold/50"
+                className="w-full py-3 bg-[#7060FF] hover:bg-[#5a4dd9] text-white font-bold rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-[#7060FF]/50"
               >
                 Access Dashboard
               </button>
             </>
           ) : (
             <>
-              <h2 className="text-3xl font-bold text-gold mb-6 text-center">
+              <h2 className="text-3xl font-bold text-white mb-6 text-center">
                 {isLogin ? 'Login' : 'Create Account'}
               </h2>
 
@@ -93,7 +93,7 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
               {/* Login Form */}
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label htmlFor="login-account" className="block text-sm font-medium text-gold mb-2">
+                  <label htmlFor="login-account" className="block text-sm font-medium text-white mb-2">
                     Account
                   </label>
                   <input
@@ -102,14 +102,14 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
                     name="account"
                     value={formData.account}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 bg-dark-3 border border-gold/30 rounded-md text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all"
+                    className="w-full px-4 py-2 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
                     placeholder="Enter your account"
                     required
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="login-password" className="block text-sm font-medium text-gold mb-2">
+                  <label htmlFor="login-password" className="block text-sm font-medium text-white mb-2">
                     Password
                   </label>
                   <input
@@ -118,7 +118,7 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
                     name="password"
                     value={formData.password}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 bg-dark-3 border border-gold/30 rounded-md text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all"
+                    className="w-full px-4 py-2 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
                     placeholder="Enter your password"
                     required
                   />
@@ -126,7 +126,7 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
 
                 <button
                   type="submit"
-                  className="w-full py-3 bg-gold hover:bg-gold-dark text-dark font-bold rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-gold/50"
+                  className="w-full py-3 bg-[#7060FF] hover:bg-[#5a4dd9] text-white font-bold rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-[#7060FF]/50"
                 >
                   Login
                 </button>
@@ -141,7 +141,7 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
                       setIsLogin(false)
                       setFormData({ account: '', password: '', confirmPassword: '', email: '' })
                     }}
-                    className="text-gold hover:text-gold-light font-medium underline transition-colors"
+                    className="text-white hover:text-white-light font-medium underline transition-colors"
                   >
                     Create one here
                   </button>
@@ -153,7 +153,7 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
               {/* Registration Form */}
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label htmlFor="register-account" className="block text-sm font-medium text-gold mb-2">
+                  <label htmlFor="register-account" className="block text-sm font-medium text-white mb-2">
                     Account
                   </label>
                   <input
@@ -162,14 +162,14 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
                     name="account"
                     value={formData.account}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 bg-dark-3 border border-gold/30 rounded-md text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all"
+                    className="w-full px-4 py-2 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
                     placeholder="Enter your account"
                     required
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="register-email" className="block text-sm font-medium text-gold mb-2">
+                  <label htmlFor="register-email" className="block text-sm font-medium text-white mb-2">
                     Email
                   </label>
                   <input
@@ -178,14 +178,14 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 bg-dark-3 border border-gold/30 rounded-md text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all"
+                    className="w-full px-4 py-2 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
                     placeholder="Enter your email"
                     required
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="register-password" className="block text-sm font-medium text-gold mb-2">
+                  <label htmlFor="register-password" className="block text-sm font-medium text-white mb-2">
                     Password
                   </label>
                   <input
@@ -194,14 +194,14 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
                     name="password"
                     value={formData.password}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 bg-dark-3 border border-gold/30 rounded-md text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all"
+                    className="w-full px-4 py-2 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
                     placeholder="Enter your password"
                     required
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="register-confirm-password" className="block text-sm font-medium text-gold mb-2">
+                  <label htmlFor="register-confirm-password" className="block text-sm font-medium text-white mb-2">
                     Confirm Password
                   </label>
                   <input
@@ -210,7 +210,7 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
                     name="confirmPassword"
                     value={formData.confirmPassword}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 bg-dark-3 border border-gold/30 rounded-md text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all"
+                    className="w-full px-4 py-2 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
                     placeholder="Confirm your password"
                     required
                   />
@@ -218,7 +218,7 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
 
                 <button
                   type="submit"
-                  className="w-full py-3 bg-gold hover:bg-gold-dark text-dark font-bold rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-gold/50"
+                  className="w-full py-3 bg-[#7060FF] hover:bg-[#5a4dd9] text-white font-bold rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-[#7060FF]/50"
                 >
                   Create Account
                 </button>
@@ -233,7 +233,7 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
                       setIsLogin(true)
                       setFormData({ account: '', password: '', confirmPassword: '', email: '' })
                     }}
-                    className="text-gold hover:text-gold-light font-medium underline transition-colors"
+                    className="text-white hover:text-white-light font-medium underline transition-colors"
                   >
                     Login here
                   </button>

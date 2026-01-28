@@ -4,7 +4,7 @@ function SocialIcons() {
       {/* Discord */}
       <a
         href="#"
-        className="flex items-center justify-center w-12 h-12 bg-dark-2 border-2 border-gold/50 rounded-full hover:bg-gold hover:border-gold transition-all group"
+        className="flex items-center justify-center w-12 h-12 bg-dark-2 border-2 border-white/50 rounded-full hover:bg-white hover:border-white transition-all group"
         aria-label="Discord"
       >
         <svg
@@ -23,7 +23,7 @@ function SocialIcons() {
       {/* Instagram */}
       <a
         href="#"
-        className="flex items-center justify-center w-12 h-12 bg-dark-2 border-2 border-gold/50 rounded-full hover:bg-gold hover:border-gold transition-all group"
+        className="flex items-center justify-center w-12 h-12 bg-dark-2 border-2 border-white/50 rounded-full hover:bg-white hover:border-white transition-all group"
         aria-label="Instagram"
       >
         <svg
@@ -51,7 +51,7 @@ function SocialIcons() {
       {/* TikTok */}
       <a
         href="#"
-        className="flex items-center justify-center w-12 h-12 bg-dark-2 border-2 border-gold/50 rounded-full hover:bg-gold hover:border-gold transition-all group"
+        className="flex items-center justify-center w-12 h-12 bg-dark-2 border-2 border-white/50 rounded-full hover:bg-white hover:border-white transition-all group"
         aria-label="TikTok"
       >
         <svg

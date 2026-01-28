@@ -10,9 +10,7 @@ function Header({ isLoggedIn = false, onDashboardClick }: HeaderProps) {
 
   const navLinks = [
     { name: 'Home', href: '#inicio' },
-    { name: 'Download', href: '#downloads' },
     { name: 'Server Info', href: '#informacoes' },
-    { name: isLoggedIn ? 'Dashboard' : 'Account', href: '#account' },
   ]
 
   const handleLinkClick = (href: string) => {
@@ -66,16 +64,38 @@ function Header({ isLoggedIn = false, onDashboardClick }: HeaderProps) {
                   e.preventDefault()
                   handleLinkClick(link.href)
                 }}
-                className="px-4 py-2 rounded-md text-sm font-medium border border-transparent hover:border-gold/50 hover:text-gold hover:bg-dark-2 transition-all duration-200"
+                className="px-4 py-2 rounded-md text-sm font-medium border border-transparent hover:border-white/50 hover:text-white hover:bg-dark-2 transition-all duration-200"
               >
                 {link.name}
               </a>
             ))}
+            {/* Install Aegis Button */}
+            <a
+              href="#downloads"
+              onClick={(e) => {
+                e.preventDefault()
+                handleLinkClick('#downloads')
+              }}
+              className="px-6 py-2.5 rounded-full text-sm font-medium bg-[#21B36C] text-white hover:bg-[#1a8f55] transition-all duration-200 ml-2"
+            >
+              Install Aegis
+            </a>
+            {/* Account Button */}
+            <a
+              href="#account"
+              onClick={(e) => {
+                e.preventDefault()
+                handleLinkClick('#account')
+              }}
+              className="px-6 py-2.5 rounded-full text-sm font-medium bg-[#7060FF] text-white hover:bg-[#5a4dd9] transition-all duration-200 ml-2"
+            >
+              {isLoggedIn ? 'Dashboard' : 'Account'}
+            </a>
           </nav>
 
           {/* Mobile menu button */}
           <button
-            className="md:hidden p-2 rounded-md border border-gold/30 hover:border-gold hover:text-gold hover:bg-dark-2 transition-all"
+            className="md:hidden p-2 rounded-md border border-white/30 hover:border-white hover:text-white hover:bg-dark-2 transition-all"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -112,7 +132,7 @@ function Header({ isLoggedIn = false, onDashboardClick }: HeaderProps) {
                 <a
                   key={link.name}
                   href={link.href}
-                  className="px-4 py-2 rounded-md text-sm font-medium border border-transparent hover:border-gold/50 hover:text-gold hover:bg-dark-2 transition-all duration-200"
+                  className="px-4 py-2 rounded-md text-sm font-medium border border-transparent hover:border-white/50 hover:text-white hover:bg-dark-2 transition-all duration-200"
                   onClick={(e) => {
                     e.preventDefault()
                     handleLinkClick(link.href)
@@ -121,6 +141,28 @@ function Header({ isLoggedIn = false, onDashboardClick }: HeaderProps) {
                   {link.name}
                 </a>
               ))}
+              {/* Install Aegis Button */}
+              <a
+                href="#downloads"
+                onClick={(e) => {
+                  e.preventDefault()
+                  handleLinkClick('#downloads')
+                }}
+                className="px-6 py-2.5 rounded-full text-sm font-medium bg-[#21B36C] text-white hover:bg-[#1a8f55] transition-all duration-200 mt-2"
+              >
+                Install Aegis
+              </a>
+              {/* Account Button */}
+              <a
+                href="#account"
+                onClick={(e) => {
+                  e.preventDefault()
+                  handleLinkClick('#account')
+                }}
+                className="px-6 py-2.5 rounded-full text-sm font-medium bg-[#7060FF] text-white hover:bg-[#5a4dd9] transition-all duration-200 mt-2"
+              >
+                {isLoggedIn ? 'Dashboard' : 'Account'}
+              </a>
             </div>
           </nav>
         )}
