@@ -4,14 +4,15 @@ function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const navLinks = [
-    { name: 'Comunidade', href: '#comunidade' },
-    { name: 'Informações do servidor', href: '#informacoes' },
-    { name: 'Criação de contas e download', href: '#download' },
-    { name: 'Doações', href: '#doacoes' },
+    { name: 'Home', href: '#inicio' },
+    { name: 'Download', href: '#downloads' },
+    { name: 'Server Info', href: '#informacoes' },
+    { name: 'Community', href: '#comunidade' },
+    { name: 'Account', href: '#account' },
   ]
 
   return (
-    <header className="sticky top-0 z-50 bg-dark/90 backdrop-blur-sm text-white shadow-lg border-b border-gold/20">
+    <header className="sticky top-0 z-50 text-white">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
