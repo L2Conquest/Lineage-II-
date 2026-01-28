@@ -49,7 +49,7 @@ function Downloads() {
           {/* Imagem do dwarf - à esquerda */}
           <div className="flex-shrink-0 flex items-center justify-center md:w-1/2">
             <img
-              src="/dwarf.png"
+              src="/dwarfzdog1.png"
               alt="Dwarf"
               className="w-auto h-[800px] object-contain"
             />
