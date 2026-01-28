@@ -1,49 +1,6 @@
 function Downloads() {
   return (
-    <section id="downloads" className="relative h-screen bg-dark text-white flex items-center">
-      {/* Setas de navegação - alinhadas com os botões da Hero */}
-      <div className="absolute right-8 z-10 flex flex-col gap-4" style={{ top: '50%', transform: 'translateY(-50%)' }}>
-        <a
-          href="#inicio"
-          className="flex items-center justify-center w-12 h-12 bg-dark-2 border-2 border-gold/50 rounded-full hover:bg-gold hover:border-gold transition-all"
-          aria-label="Voltar para o início"
-        >
-          <svg
-            className="w-6 h-6 text-gold"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M5 15l7-7 7 7"
-            />
-          </svg>
-        </a>
-        
-        <a
-          href="#comunidade"
-          className="flex items-center justify-center w-12 h-12 bg-dark-2 border-2 border-gold/50 rounded-full hover:bg-gold hover:border-gold transition-all"
-          aria-label="Ir para comunidade"
-        >
-          <svg
-            className="w-6 h-6 text-gold"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M19 9l-7 7-7-7"
-            />
-          </svg>
-        </a>
-      </div>
-      
+    <section id="downloads" className="relative h-screen bg-dark text-white flex items-center snap-start">
       <div className="container mx-auto px-4 w-full">
         <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16 h-full">
           {/* Imagem do dwarf - à esquerda */}

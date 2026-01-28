@@ -5,9 +5,9 @@ function InformacoesServidor() {
   const sectionsRef = useRef<{ [key: string]: HTMLElement | null }>({})
 
   const sections = [
-    { id: 'taxas', label: 'Taxas do Servidor' },
-    { id: 'caracteristicas', label: 'Características' },
-    { id: 'requisitos', label: 'Requisitos' },
+    { id: 'taxas', label: 'Server Rates' },
+    { id: 'caracteristicas', label: 'Features' },
+    { id: 'requisitos', label: 'Requirements' },
   ]
 
   useEffect(() => {
@@ -52,33 +52,10 @@ function InformacoesServidor() {
   }
 
   return (
-    <section id="informacoes" className="relative min-h-screen bg-dark text-white py-20 scroll-smooth">
-      {/* Seta de navegação - alinhada com os botões da Hero */}
-      <div className="absolute right-8 z-10 flex flex-col gap-4" style={{ top: '50%', transform: 'translateY(-50%)' }}>
-        <a
-          href="#comunidade"
-          className="flex items-center justify-center w-12 h-12 bg-dark-2 border-2 border-gold/50 rounded-full hover:bg-gold hover:border-gold transition-all"
-          aria-label="Voltar para comunidade"
-        >
-          <svg
-            className="w-6 h-6 text-gold"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M5 15l7-7 7 7"
-            />
-          </svg>
-        </a>
-      </div>
-      
+    <section id="informacoes" className="relative h-screen bg-dark text-white py-20 scroll-smooth snap-start overflow-y-auto">
       <div className="container mx-auto px-4">
         <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 text-gold">
-          Informações do Servidor
+          Server Information
         </h2>
         
         <div className="max-w-7xl mx-auto">
@@ -110,37 +87,37 @@ function InformacoesServidor() {
                 ref={(el) => (sectionsRef.current['taxas'] = el)}
                 className="bg-dark-2 border-2 border-gold/30 rounded-lg p-8 scroll-mt-24"
               >
-                <h3 className="text-3xl font-bold mb-6 text-gold">Taxas do Servidor</h3>
+                <h3 className="text-3xl font-bold mb-6 text-gold">Server Rates</h3>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="bg-dark-3 border-2 border-gold/30 p-6 rounded-lg hover:border-gold transition-all">
-                    <h4 className="text-xl font-bold mb-3 text-gold">Taxa de Experiência</h4>
+                    <h4 className="text-xl font-bold mb-3 text-gold">Experience Rate</h4>
                     <p className="text-4xl font-bold mb-2 text-gold-light">48x</p>
                     <p className="text-gold-light/80">
-                      Taxa de experiência otimizada para um progresso equilibrado e divertido.
+                      Optimized experience rate for balanced and fun progression.
                     </p>
                   </div>
                   
                   <div className="bg-dark-3 border-2 border-gold/30 p-6 rounded-lg hover:border-gold transition-all">
-                    <h4 className="text-xl font-bold mb-3 text-gold">Taxa de SP</h4>
+                    <h4 className="text-xl font-bold mb-3 text-gold">SP Rate</h4>
                     <p className="text-4xl font-bold mb-2 text-gold-light">48x</p>
                     <p className="text-gold-light/80">
-                      Ganhe pontos de skill rapidamente para desenvolver seus personagens.
+                      Gain skill points quickly to develop your characters.
                     </p>
                   </div>
                   
                   <div className="bg-dark-3 border-2 border-gold/30 p-6 rounded-lg hover:border-gold transition-all">
-                    <h4 className="text-xl font-bold mb-3 text-gold">Taxa de Adena</h4>
+                    <h4 className="text-xl font-bold mb-3 text-gold">Adena Rate</h4>
                     <p className="text-4xl font-bold mb-2 text-gold-light">48x</p>
                     <p className="text-gold-light/80">
-                      Economia balanceada para uma experiência de jogo justa e competitiva.
+                      Balanced economy for a fair and competitive gaming experience.
                     </p>
                   </div>
                   
                   <div className="bg-dark-3 border-2 border-gold/30 p-6 rounded-lg hover:border-gold transition-all">
-                    <h4 className="text-xl font-bold mb-3 text-gold">Taxa de Drop</h4>
+                    <h4 className="text-xl font-bold mb-3 text-gold">Drop Rate</h4>
                     <p className="text-4xl font-bold mb-2 text-gold-light">48x</p>
                     <p className="text-gold-light/80">
-                      Chances aumentadas de encontrar itens raros e equipamentos poderosos.
+                      Increased chances to find rare items and powerful equipment.
                     </p>
                   </div>
                 </div>
@@ -152,53 +129,53 @@ function InformacoesServidor() {
                 ref={(el) => (sectionsRef.current['caracteristicas'] = el)}
                 className="bg-dark-2 border-2 border-gold/30 rounded-lg p-8 scroll-mt-24"
               >
-                <h3 className="text-3xl font-bold mb-6 text-gold">Características Principais</h3>
+                <h3 className="text-3xl font-bold mb-6 text-gold">Main Features</h3>
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="flex items-start gap-3 bg-dark-3 border border-gold/30 p-4 rounded-lg hover:border-gold transition-all">
                     <span className="text-gold text-xl">✓</span>
                     <div>
-                      <h4 className="font-bold mb-1 text-gold-light">Sistema de Farm Balanceado</h4>
-                      <p className="text-gold-light/70 text-sm">Áreas de farm otimizadas para todos os níveis.</p>
+                      <h4 className="font-bold mb-1 text-gold-light">Balanced Farming System</h4>
+                      <p className="text-gold-light/70 text-sm">Optimized farming areas for all levels.</p>
                     </div>
                   </div>
                   
                   <div className="flex items-start gap-3 bg-dark-3 border border-gold/30 p-4 rounded-lg hover:border-gold transition-all">
                     <span className="text-gold text-xl">✓</span>
                     <div>
-                      <h4 className="font-bold mb-1 text-gold-light">Sistema de Craft Completo</h4>
-                      <p className="text-gold-light/70 text-sm">Crie itens poderosos através do sistema de craft.</p>
+                      <h4 className="font-bold mb-1 text-gold-light">Complete Craft System</h4>
+                      <p className="text-gold-light/70 text-sm">Create powerful items through the craft system.</p>
                     </div>
                   </div>
                   
                   <div className="flex items-start gap-3 bg-dark-3 border border-gold/30 p-4 rounded-lg hover:border-gold transition-all">
                     <span className="text-gold text-xl">✓</span>
                     <div>
-                      <h4 className="font-bold mb-1 text-gold-light">PVP Competitivo</h4>
-                      <p className="text-gold-light/70 text-sm">Arenas e eventos PVP regulares.</p>
+                      <h4 className="font-bold mb-1 text-gold-light">Competitive PVP</h4>
+                      <p className="text-gold-light/70 text-sm">Regular arenas and PVP events.</p>
                     </div>
                   </div>
                   
                   <div className="flex items-start gap-3 bg-dark-3 border border-gold/30 p-4 rounded-lg hover:border-gold transition-all">
                     <span className="text-gold text-xl">✓</span>
                     <div>
-                      <h4 className="font-bold mb-1 text-gold-light">Anti-Bot e Anti-Cheat</h4>
-                      <p className="text-gold-light/70 text-sm">Sistema avançado de proteção contra trapaças.</p>
+                      <h4 className="font-bold mb-1 text-gold-light">Anti-Bot and Anti-Cheat</h4>
+                      <p className="text-gold-light/70 text-sm">Advanced protection system against cheating.</p>
                     </div>
                   </div>
                   
                   <div className="flex items-start gap-3 bg-dark-3 border border-gold/30 p-4 rounded-lg hover:border-gold transition-all">
                     <span className="text-gold text-xl">✓</span>
                     <div>
-                      <h4 className="font-bold mb-1 text-gold-light">Suporte 24/7</h4>
-                      <p className="text-gold-light/70 text-sm">Equipe de suporte sempre disponível.</p>
+                      <h4 className="font-bold mb-1 text-gold-light">24/7 Support</h4>
+                      <p className="text-gold-light/70 text-sm">Support team always available.</p>
                     </div>
                   </div>
                   
                   <div className="flex items-start gap-3 bg-dark-3 border border-gold/30 p-4 rounded-lg hover:border-gold transition-all">
                     <span className="text-gold text-xl">✓</span>
                     <div>
-                      <h4 className="font-bold mb-1 text-gold-light">Atualizações Regulares</h4>
-                      <p className="text-gold-light/70 text-sm">Novo conteúdo e melhorias constantes.</p>
+                      <h4 className="font-bold mb-1 text-gold-light">Regular Updates</h4>
+                      <p className="text-gold-light/70 text-sm">New content and constant improvements.</p>
                     </div>
                   </div>
                 </div>
@@ -210,18 +187,18 @@ function InformacoesServidor() {
                 ref={(el) => (sectionsRef.current['requisitos'] = el)}
                 className="bg-dark-2 border-2 border-gold/30 rounded-lg p-8 scroll-mt-24"
               >
-                <h3 className="text-3xl font-bold mb-6 text-gold">Requisitos do Sistema</h3>
+                <h3 className="text-3xl font-bold mb-6 text-gold">System Requirements</h3>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="bg-dark-3 border-2 border-gold/30 p-6 rounded-lg hover:border-gold transition-all">
-                    <h4 className="text-xl font-bold mb-4 text-gold">Mínimos:</h4>
+                    <h4 className="text-xl font-bold mb-4 text-gold">Minimum:</h4>
                     <ul className="text-gold-light space-y-2">
                       <li className="flex items-start gap-2">
                         <span className="text-gold">•</span>
-                        <span>Windows 7 ou superior</span>
+                        <span>Windows 7 or higher</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-gold">•</span>
-                        <span>Processador Dual Core 2.0GHz</span>
+                        <span>Dual Core 2.0GHz Processor</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-gold">•</span>
@@ -229,20 +206,20 @@ function InformacoesServidor() {
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-gold">•</span>
-                        <span>Conexão de internet estável</span>
+                        <span>Stable internet connection</span>
                       </li>
                     </ul>
                   </div>
                   <div className="bg-dark-3 border-2 border-gold/30 p-6 rounded-lg hover:border-gold transition-all">
-                    <h4 className="text-xl font-bold mb-4 text-gold">Recomendados:</h4>
+                    <h4 className="text-xl font-bold mb-4 text-gold">Recommended:</h4>
                     <ul className="text-gold-light space-y-2">
                       <li className="flex items-start gap-2">
                         <span className="text-gold">•</span>
-                        <span>Windows 10 ou superior</span>
+                        <span>Windows 10 or higher</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-gold">•</span>
-                        <span>Processador Quad Core 3.0GHz</span>
+                        <span>Quad Core 3.0GHz Processor</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-gold">•</span>
@@ -250,7 +227,7 @@ function InformacoesServidor() {
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-gold">•</span>
-                        <span>Conexão de internet de alta velocidade</span>
+                        <span>High-speed internet connection</span>
                       </li>
                     </ul>
                   </div>

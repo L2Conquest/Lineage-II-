@@ -7,12 +7,18 @@ function Header() {
     { name: 'Home', href: '#inicio' },
     { name: 'Download', href: '#downloads' },
     { name: 'Server Info', href: '#informacoes' },
-    { name: 'Community', href: '#comunidade' },
     { name: 'Account', href: '#account' },
   ]
 
   return (
-    <header className="sticky top-0 z-50 text-white">
+    <header 
+      className="sticky top-0 z-50 text-white backdrop-blur-sm header-transparent"
+      style={{ 
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        background: 'transparent',
+        backgroundImage: 'none'
+      }}
+    >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
