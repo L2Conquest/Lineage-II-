@@ -47,11 +47,6 @@ function App() {
     window.location.hash = '#dashboard'
   }
 
-  const handleBackToMain = () => {
-    setShowDashboard(false)
-    window.location.hash = ''
-  }
-
   // Handle hash changes for navigation
   useEffect(() => {
     const handleHashChange = () => {
@@ -79,9 +74,9 @@ function App() {
   // If showing dashboard, render it as a separate page
   if (showDashboard && isLoggedIn) {
     return (
-      <div className="h-screen bg-dark overflow-hidden flex flex-col">
+      <div className="h-screen bg-[#1A1A1A] overflow-hidden flex flex-col">
         <Header isLoggedIn={isLoggedIn} onDashboardClick={handleAccessDashboard} />
-        <main className="flex-1 overflow-y-auto scroll-smooth">
+        <main className="flex-1 overflow-y-auto scroll-smooth bg-[#1A1A1A]">
           <Dashboard accountName={accountName} onLogout={handleLogout} />
         </main>
       </div>
@@ -90,12 +85,12 @@ function App() {
 
   // Main page with all sections
   return (
-    <div className="h-screen bg-dark overflow-hidden flex flex-col">
+    <div className="h-screen bg-[#1A1A1A] overflow-hidden flex flex-col">
       <Header isLoggedIn={isLoggedIn} onDashboardClick={handleAccessDashboard} />
-      <main className="snap-y snap-mandatory overflow-y-scroll flex-1 scroll-smooth">
+      <main className="overflow-y-scroll flex-1 scroll-smooth bg-[#1A1A1A]">
         <Hero />
-        <Downloads />
         <InformacoesServidor />
+        <Downloads />
         <Account 
           onLogin={handleLogin} 
           isLoggedIn={isLoggedIn}

@@ -135,15 +135,31 @@ As cores personalizadas estão definidas em `tailwind.config.js`:
 | `npm run preview` | Preview da build de produção |
 | `npm run lint` | Executa o linter ESLint |
 
-## 🌐 Deploy
+## 🌐 Deploy (Firebase Hosting)
 
-Após executar `npm run build`, a pasta `dist/` conterá os arquivos estáticos prontos para deploy em qualquer servidor web estático ou serviços como:
+O projeto está configurado para deploy no **Firebase Hosting**.
 
-- Vercel
-- Netlify
-- GitHub Pages
-- AWS S3
-- Cloudflare Pages
+### Pré-requisitos
+
+1. **Firebase CLI** instalado globalmente (evita erros de módulo no `node_modules` local):
+   ```bash
+   npm install -g firebase-tools
+   ```
+2. **Login** (uma vez):
+   ```bash
+   firebase login
+   ```
+
+### Comandos
+
+- **Build + deploy:** `npm run deploy` (faz `npm run build` e em seguida `firebase deploy`)
+- Ou manualmente: `npm run build` e depois `firebase deploy`
+
+O site ficará em `https://l2aegis.web.app` (ou no domínio customizado configurado no Firebase).
+
+### Outras opções de hospedagem
+
+A pasta `dist/` também pode ser usada em: Vercel, Netlify, GitHub Pages, AWS S3, Cloudflare Pages.
 
 ## 📄 Licença
 

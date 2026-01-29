@@ -8,9 +8,11 @@ interface HeaderProps {
 function Header({ isLoggedIn = false, onDashboardClick }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
-  const navLinks = [
-    { name: 'Home', href: '#inicio' },
-    { name: 'Server Info', href: '#informacoes' },
+  const navItems = [
+    { name: 'Home', href: '#inicio', type: 'link' as const },
+    { name: 'Server Info', href: '#informacoes', type: 'link' as const },
+    { name: 'Install Aegis', href: '#downloads', type: 'install' as const },
+    { name: 'Account', href: '#account', type: 'account' as const },
   ]
 
   const handleLinkClick = (href: string) => {
@@ -47,7 +49,7 @@ function Header({ isLoggedIn = false, onDashboardClick }: HeaderProps) {
           <div className="flex items-center">
             <div className="flex-shrink-0">
               <img
-                src="/logo-aegis.png"
+                src="/img/logo-aegis.png"
                 alt="L2 Aegis Logo"
                 className="h-16 w-auto object-contain"
               />
@@ -56,41 +58,45 @@ function Header({ isLoggedIn = false, onDashboardClick }: HeaderProps) {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault()
-                  handleLinkClick(link.href)
-                }}
-                className="px-4 py-2 rounded-md text-sm font-medium border border-transparent hover:border-white/50 hover:text-white hover:bg-dark-2 transition-all duration-200"
-              >
-                {link.name}
-              </a>
+            {navItems.map((item) => (
+              item.type === 'link' ? (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    handleLinkClick(item.href)
+                  }}
+                  className="px-4 py-2 rounded-md text-sm font-medium border border-transparent hover:border-white/50 hover:text-white hover:bg-dark-2 transition-all duration-200"
+                >
+                  {item.name}
+                </a>
+              ) : item.type === 'install' ? (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    handleLinkClick(item.href)
+                  }}
+                  className="px-6 py-2.5 rounded-full text-sm font-medium bg-[#21B36C] text-white hover:bg-[#1a8f55] transition-all duration-200 ml-2"
+                >
+                  {item.name}
+                </a>
+              ) : (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    handleLinkClick(item.href)
+                  }}
+                  className="px-6 py-2.5 rounded-full text-sm font-medium bg-[#7060FF] text-white hover:bg-[#5a4dd9] transition-all duration-200 ml-2"
+                >
+                  {isLoggedIn ? 'Dashboard' : item.name}
+                </a>
+              )
             ))}
-            {/* Install Aegis Button */}
-            <a
-              href="#downloads"
-              onClick={(e) => {
-                e.preventDefault()
-                handleLinkClick('#downloads')
-              }}
-              className="px-6 py-2.5 rounded-full text-sm font-medium bg-[#21B36C] text-white hover:bg-[#1a8f55] transition-all duration-200 ml-2"
-            >
-              Install Aegis
-            </a>
-            {/* Account Button */}
-            <a
-              href="#account"
-              onClick={(e) => {
-                e.preventDefault()
-                handleLinkClick('#account')
-              }}
-              className="px-6 py-2.5 rounded-full text-sm font-medium bg-[#7060FF] text-white hover:bg-[#5a4dd9] transition-all duration-200 ml-2"
-            >
-              {isLoggedIn ? 'Dashboard' : 'Account'}
-            </a>
           </nav>
 
           {/* Mobile menu button */}
@@ -128,41 +134,45 @@ function Header({ isLoggedIn = false, onDashboardClick }: HeaderProps) {
         {isMenuOpen && (
           <nav className="md:hidden pb-4">
             <div className="flex flex-col space-y-1">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="px-4 py-2 rounded-md text-sm font-medium border border-transparent hover:border-white/50 hover:text-white hover:bg-dark-2 transition-all duration-200"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    handleLinkClick(link.href)
-                  }}
-                >
-                  {link.name}
-                </a>
+              {navItems.map((item) => (
+                item.type === 'link' ? (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    className="px-4 py-2 rounded-md text-sm font-medium border border-transparent hover:border-white/50 hover:text-white hover:bg-dark-2 transition-all duration-200"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      handleLinkClick(item.href)
+                    }}
+                  >
+                    {item.name}
+                  </a>
+                ) : item.type === 'install' ? (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      handleLinkClick(item.href)
+                    }}
+                    className="px-6 py-2.5 rounded-full text-sm font-medium bg-[#21B36C] text-white hover:bg-[#1a8f55] transition-all duration-200 mt-2"
+                  >
+                    {item.name}
+                  </a>
+                ) : (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      handleLinkClick(item.href)
+                    }}
+                    className="px-6 py-2.5 rounded-full text-sm font-medium bg-[#7060FF] text-white hover:bg-[#5a4dd9] transition-all duration-200 mt-2"
+                  >
+                    {isLoggedIn ? 'Dashboard' : item.name}
+                  </a>
+                )
               ))}
-              {/* Install Aegis Button */}
-              <a
-                href="#downloads"
-                onClick={(e) => {
-                  e.preventDefault()
-                  handleLinkClick('#downloads')
-                }}
-                className="px-6 py-2.5 rounded-full text-sm font-medium bg-[#21B36C] text-white hover:bg-[#1a8f55] transition-all duration-200 mt-2"
-              >
-                Install Aegis
-              </a>
-              {/* Account Button */}
-              <a
-                href="#account"
-                onClick={(e) => {
-                  e.preventDefault()
-                  handleLinkClick('#account')
-                }}
-                className="px-6 py-2.5 rounded-full text-sm font-medium bg-[#7060FF] text-white hover:bg-[#5a4dd9] transition-all duration-200 mt-2"
-              >
-                {isLoggedIn ? 'Dashboard' : 'Account'}
-              </a>
             </div>
           </nav>
         )}

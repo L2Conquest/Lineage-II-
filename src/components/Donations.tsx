@@ -12,7 +12,7 @@ interface DonationsProps {
   characters: Character[]
 }
 
-function Donations({ accountName, characters }: DonationsProps) {
+function Donations({ characters }: DonationsProps) {
   const [donationAmount, setDonationAmount] = useState('')
   const [selectedMethod, setSelectedMethod] = useState('paypal')
   const [selectedCharacter, setSelectedCharacter] = useState<number>(0)

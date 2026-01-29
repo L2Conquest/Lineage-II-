@@ -21,14 +21,14 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
       id="dashboard" 
       className="relative min-h-screen py-12 px-6 md:px-12 overflow-y-auto"
       style={{
-        backgroundImage: 'url(/bgadencastle.webp)',
+        backgroundImage: 'url(/img/bgadencastle.webp)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
       }}
     >
       {/* Overlay escuro para melhorar legibilidade */}
-      <div className="absolute inset-0 bg-dark/90 z-0"></div>
+      <div className="absolute inset-0 bg-[#1A1A1A]/90 z-0"></div>
       
       <div className="relative z-10 container mx-auto">
         {/* Header */}

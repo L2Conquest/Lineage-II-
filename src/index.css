@@ -16,21 +16,12 @@ body {
   overflow: hidden;
 }
 
-/* Scroll snap suave */
 main {
   scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
-  scroll-padding-top: 0;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
-}
-
-/* Transição suave para elementos com snap */
-section {
-  scroll-snap-align: start;
-  scroll-snap-stop: normal;
-  scroll-margin-top: 0;
 }
 
 /* Suaviza a rolagem no WebKit */

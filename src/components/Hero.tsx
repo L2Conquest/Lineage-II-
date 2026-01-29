@@ -2,9 +2,9 @@ function Hero() {
   return (
     <section 
       id="inicio" 
-      className="relative -mt-20 h-screen flex items-center bg-dark overflow-hidden snap-start"
+      className="relative -mt-20 h-screen flex items-center bg-[#1A1A1A] overflow-hidden"
       style={{
-        backgroundImage: 'url(/elfa3.png)',
+        backgroundImage: 'url(/img/elfa3.png)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'

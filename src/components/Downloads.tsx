@@ -1,12 +1,12 @@
 function Downloads() {
   return (
-    <section id="downloads" className="relative h-screen bg-dark text-white flex items-center snap-start">
+    <section id="downloads" className="relative h-screen bg-[#1A1A1A] text-white flex items-center">
       <div className="container mx-auto px-4 w-full">
         <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16 h-full">
           {/* Imagem do dwarf - à esquerda */}
           <div className="flex-shrink-0 flex items-center justify-center md:w-1/2">
             <img
-              src="/dwarfzdog1.png"
+              src="/img/dwarfzdog1.png"
               alt="Dwarf"
               className="w-auto h-[800px] object-contain"
             />

@@ -47,16 +47,16 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
   return (
     <section 
       id="account" 
-      className="relative h-screen flex items-center justify-center py-20 px-4 snap-start"
+      className="relative h-screen flex items-center justify-center py-20 px-4"
       style={{
-        backgroundImage: 'url(/bgadencastle.webp)',
+        backgroundImage: 'url(/img/bgadencastle.webp)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
       }}
     >
       {/* Overlay escuro para melhorar legibilidade */}
-      <div className="absolute inset-0 bg-dark/80 z-0"></div>
+      <div className="absolute inset-0 bg-[#1A1A1A]/80 z-0"></div>
       
       {/* Card de Login/Registro ou Botão de Acesso */}
       <div className="relative z-10 w-full max-w-md">
