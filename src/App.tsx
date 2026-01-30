@@ -93,12 +93,7 @@ function App() {
     const onWheel = (e: WheelEvent) => {
       const m = mainRef.current
       if (!m) return
-      if (isInsideElement(e.target as Element, '#informacoes')) {
-        if (isInsideScrollableElement(e.target as Element, m)) return
-        e.preventDefault()
-        targetScrollRef.current = clampTarget(targetScrollRef.current + e.deltaY)
-        return
-      }
+      if (isInsideElement(e.target as Element, '#informacoes') && isInsideScrollableElement(e.target as Element, m)) return
       if (isInsideScrollableElement(e.target as Element, m)) return
       e.preventDefault()
       const now = Date.now()
