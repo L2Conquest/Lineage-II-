@@ -1,8 +1,7 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState } from 'react'
 
 function InformacoesServidor() {
   const [activeSection, setActiveSection] = useState('server-info')
-  const sectionsRef = useRef<{ [key: string]: HTMLElement | null }>({})
 
   const sections = [
     { id: 'server-info', label: 'Server info', icon: 'action_partyunion-1' },
@@ -22,69 +21,30 @@ function InformacoesServidor() {
     { id: 'voice-commands', label: 'Voice Commands', icon: 'action045-1' },
   ]
 
-  useEffect(() => {
-    const observerOptions = {
-      root: null,
-      rootMargin: '-20% 0px -50% 0px',
-      threshold: 0
-    }
-
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id)
-        }
-      })
-    }
-
-    const observer = new IntersectionObserver(observerCallback, observerOptions)
-
-    sections.forEach((section) => {
-      const element = sectionsRef.current[section.id]
-      if (element) {
-        observer.observe(element)
-      }
-    })
-
-    return () => {
-      sections.forEach((section) => {
-        const element = sectionsRef.current[section.id]
-        if (element) {
-          observer.unobserve(element)
-        }
-      })
-    }
-  }, [])
-
-  const scrollToSection = (sectionId: string) => {
-    const element = sectionsRef.current[sectionId]
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-  }
-
   return (
-    <section id="informacoes" className="relative h-screen bg-[#1A1A1A] text-white py-6 scroll-smooth overflow-y-auto">
-      <div className="container mx-auto px-4">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-3 text-white">
-            L2 Aegis 48x Full Description
-          </h2>
-          <div className="flex flex-col md:flex-row gap-6 items-start">
-            {/* Sidebar */}
-            <aside className="w-full md:w-72 flex-shrink-0 sticky top-20 self-start">
-              <div className="p-8">
-                <h3 className="text-white font-bold text-lg mb-4 uppercase">Categories</h3>
-                <div className="space-y-1">
-                  {sections.map((section) => {
-                    const longTextItems = ['inspiration-books', 'sieges-clan-halls', 'donations-services', 'voice-commands', 'features-changes'];
-                    const needsWrap = longTextItems.includes(section.id);
-                    return (
-                      <button
-                        key={section.id}
-                        onClick={() => scrollToSection(section.id)}
-                        className="w-full flex items-center gap-3 px-3 py-1 transition-all duration-200"
-                      >
+    <section id="informacoes" className="relative h-screen min-h-screen bg-[#1A1A1A] text-white flex flex-col flex-shrink-0 overflow-hidden">
+      <div className="flex-shrink-0 py-4 px-4">
+        <h2 className="text-4xl md:text-5xl font-bold text-center text-white">
+          L2 Aegis 48x Full Description
+        </h2>
+      </div>
+      <div className="flex flex-1 min-h-0 container mx-auto px-4">
+        <div className="flex flex-1 min-h-0 max-w-7xl mx-auto gap-6">
+          {/* Sidebar */}
+          <aside className="w-full md:w-72 flex-shrink-0 overflow-y-auto">
+            <div className="p-4 md:p-8">
+              <h3 className="text-white font-bold text-lg mb-4 uppercase">Categories</h3>
+              <div className="space-y-1">
+                {sections.map((section) => {
+                  const longTextItems = ['inspiration-books', 'sieges-clan-halls', 'donations-services', 'voice-commands', 'features-changes'];
+                  const needsWrap = longTextItems.includes(section.id);
+                  return (
+                    <button
+                      key={section.id}
+                      onClick={() => setActiveSection(section.id)}
+                      type="button"
+                      className="w-full flex items-center gap-3 px-3 py-1 transition-all duration-200"
+                    >
                         <img 
                           src={`/icon/${section.icon}.png`} 
                           alt={section.label}
@@ -101,14 +61,13 @@ function InformacoesServidor() {
                 </div>
               </div>
             </aside>
-            
-            {/* Content Cards - Todas as seções */}
-            <div className="flex-1 p-8 space-y-8 rounded-lg">
+
+            {/* Content - apenas o card selecionado, com transição */}
+            <div className="flex-1 min-h-0 relative p-4 md:p-8 rounded-lg overflow-hidden">
               {/* Server info */}
               <div
                 id="server-info"
-                ref={(el) => (sectionsRef.current['server-info'] = el)}
-                className="scroll-mt-24 bg-[#2A2A2A] rounded-lg p-6 mb-8"
+                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'server-info' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
               >
                 <div className="flex items-center gap-3 mb-6 bg-[#383838] p-4 rounded-lg">
                   <div className="relative flex items-center justify-center">
@@ -161,8 +120,7 @@ function InformacoesServidor() {
               {/* Rates */}
               <div
                 id="rates"
-                ref={(el) => (sectionsRef.current['rates'] = el)}
-                className="scroll-mt-24 bg-[#2A2A2A] rounded-lg p-6 mb-8"
+                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'rates' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
               >
                 <div className="flex items-center gap-3 mb-6 bg-[#383838] p-4 rounded-lg">
                   <div className="relative flex items-center justify-center">
@@ -271,8 +229,7 @@ function InformacoesServidor() {
               {/* Features and changes */}
               <div
                 id="features-changes"
-                ref={(el) => (sectionsRef.current['features-changes'] = el)}
-                className="scroll-mt-24 bg-[#2A2A2A] rounded-lg p-6 mb-8"
+                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'features-changes' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
               >
                 <div className="flex items-center gap-3 mb-6 bg-[#383838] p-4 rounded-lg">
                   <div className="relative flex items-center justify-center">
@@ -464,8 +421,7 @@ function InformacoesServidor() {
               {/* RB Respawn */}
               <div
                 id="rb-respawn"
-                ref={(el) => (sectionsRef.current['rb-respawn'] = el)}
-                className="scroll-mt-24 bg-[#2A2A2A] rounded-lg p-6 mb-8"
+                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'rb-respawn' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
               >
                 <div className="flex items-center gap-3 mb-6 bg-[#383838] p-4 rounded-lg">
                   <div className="relative flex items-center justify-center">
@@ -638,8 +594,7 @@ function InformacoesServidor() {
               {/* Quest rates */}
               <div
                 id="quest-rates"
-                ref={(el) => (sectionsRef.current['quest-rates'] = el)}
-                className="scroll-mt-24 bg-[#2A2A2A] rounded-lg p-6 mb-8"
+                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'quest-rates' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
               >
                 <div className="flex items-center gap-3 mb-6 bg-[#383838] p-4 rounded-lg">
                   <div className="relative flex items-center justify-center">
@@ -811,8 +766,7 @@ function InformacoesServidor() {
               {/* Special Quests */}
               <div
                 id="special-quests"
-                ref={(el) => (sectionsRef.current['special-quests'] = el)}
-                className="scroll-mt-24 bg-[#2A2A2A] rounded-lg p-6 mb-8"
+                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'special-quests' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
               >
                 <div className="flex items-center gap-3 mb-6 bg-[#383838] p-4 rounded-lg">
                   <div className="relative flex items-center justify-center">
@@ -835,8 +789,7 @@ function InformacoesServidor() {
               {/* Soul Crystals */}
               <div
                 id="soul-crystals"
-                ref={(el) => (sectionsRef.current['soul-crystals'] = el)}
-                className="scroll-mt-24 bg-[#2A2A2A] rounded-lg p-6 mb-8"
+                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'soul-crystals' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
               >
                 <div className="flex items-center gap-3 mb-2 bg-[#383838] p-4 rounded-lg">
                   <div className="relative flex items-center justify-center">
@@ -866,8 +819,7 @@ function InformacoesServidor() {
               {/* Divine Inspiration Books */}
               <div
                 id="inspiration-books"
-                ref={(el) => (sectionsRef.current['inspiration-books'] = el)}
-                className="scroll-mt-24 bg-[#2A2A2A] rounded-lg p-6 mb-8"
+                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'inspiration-books' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
               >
                 <div className="flex items-center gap-3 mb-6 bg-[#383838] p-4 rounded-lg">
                   <div className="relative flex items-center justify-center">
@@ -893,8 +845,7 @@ function InformacoesServidor() {
               {/* Special NPCS */}
               <div
                 id="special-npcs"
-                ref={(el) => (sectionsRef.current['special-npcs'] = el)}
-                className="scroll-mt-24 bg-[#2A2A2A] rounded-lg p-6 mb-8"
+                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'special-npcs' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
               >
                 <div className="flex items-center gap-3 mb-2 bg-[#383838] p-4 rounded-lg">
                   <div className="relative flex items-center justify-center">
@@ -932,8 +883,7 @@ function InformacoesServidor() {
               {/* Olympiads */}
               <div
                 id="olympiads"
-                ref={(el) => (sectionsRef.current['olympiads'] = el)}
-                className="scroll-mt-24 bg-[#2A2A2A] rounded-lg p-6 mb-8"
+                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'olympiads' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
               >
                 <div className="flex items-center gap-3 mb-2 bg-[#383838] p-4 rounded-lg">
                   <div className="relative flex items-center justify-center">
@@ -969,8 +919,7 @@ function InformacoesServidor() {
               {/* Sieges & Clan Halls */}
               <div
                 id="sieges-clan-halls"
-                ref={(el) => (sectionsRef.current['sieges-clan-halls'] = el)}
-                className="scroll-mt-24 bg-[#2A2A2A] rounded-lg p-6 mb-8"
+                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'sieges-clan-halls' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
               >
                 <div className="flex items-center gap-3 mb-6 bg-[#383838] p-4 rounded-lg">
                   <div className="relative flex items-center justify-center">
@@ -1095,8 +1044,7 @@ function InformacoesServidor() {
               {/* Donations Services */}
               <div
                 id="donations-services"
-                ref={(el) => (sectionsRef.current['donations-services'] = el)}
-                className="scroll-mt-24 bg-[#2A2A2A] rounded-lg p-6 mb-8"
+                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'donations-services' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
               >
                 <div className="flex items-center gap-3 mb-6 bg-[#383838] p-4 rounded-lg">
                   <div className="relative flex items-center justify-center">
@@ -1178,8 +1126,7 @@ function InformacoesServidor() {
               {/* Seven Signs */}
               <div
                 id="seven-signs"
-                ref={(el) => (sectionsRef.current['seven-signs'] = el)}
-                className="scroll-mt-24 bg-[#2A2A2A] rounded-lg p-6 mb-8"
+                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'seven-signs' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
               >
                 <div className="flex items-center gap-3 mb-6 bg-[#383838] p-4 rounded-lg">
                   <div className="relative flex items-center justify-center">
@@ -1252,8 +1199,7 @@ function InformacoesServidor() {
               {/* Enchant */}
               <div
                 id="enchant"
-                ref={(el) => (sectionsRef.current['enchant'] = el)}
-                className="scroll-mt-24 bg-[#2A2A2A] rounded-lg p-6 mb-8"
+                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'enchant' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
               >
                 <div className="flex items-center gap-3 mb-6 bg-[#383838] p-4 rounded-lg">
                   <div className="relative flex items-center justify-center">
@@ -1335,8 +1281,7 @@ function InformacoesServidor() {
               {/* Voice Commands */}
               <div
                 id="voice-commands"
-                ref={(el) => (sectionsRef.current['voice-commands'] = el)}
-                className="scroll-mt-24 bg-[#2A2A2A] rounded-lg p-6 mb-8"
+                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'voice-commands' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
               >
                 <div className="flex items-center gap-3 mb-6 bg-[#383838] p-4 rounded-lg">
                   <div className="relative flex items-center justify-center">
@@ -1404,7 +1349,6 @@ function InformacoesServidor() {
             </div>
           </div>
         </div>
-      </div>
     </section>
   )
 }

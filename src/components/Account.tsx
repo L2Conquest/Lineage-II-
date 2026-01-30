@@ -47,7 +47,7 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
   return (
     <section 
       id="account" 
-      className="relative h-screen flex items-center justify-center py-20 px-4"
+      className="relative min-h-screen h-screen flex items-center justify-center py-20 px-4 flex-shrink-0"
       style={{
         backgroundImage: 'url(/img/bgadencastle.webp)',
         backgroundSize: 'cover',

@@ -3,15 +3,16 @@ import { useState } from 'react'
 interface HeaderProps {
   isLoggedIn?: boolean
   onDashboardClick?: () => void
+  onScrollToSection?: (href: string) => void
 }
 
-function Header({ isLoggedIn = false, onDashboardClick }: HeaderProps) {
+function Header({ isLoggedIn = false, onDashboardClick, onScrollToSection }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const navItems = [
     { name: 'Home', href: '#inicio', type: 'link' as const },
     { name: 'Server Info', href: '#informacoes', type: 'link' as const },
-    { name: 'Install Aegis', href: '#downloads', type: 'install' as const },
+    { name: 'Downloads', href: '#downloads', type: 'install' as const },
     { name: 'Account', href: '#account', type: 'account' as const },
   ]
 
@@ -25,22 +26,24 @@ function Header({ isLoggedIn = false, onDashboardClick }: HeaderProps) {
     }
     
     window.location.hash = href
-    // Force scroll to element
-    setTimeout(() => {
+    // Scroll suave no container principal (estilo L2 Reborn)
+    if (onScrollToSection) {
+      onScrollToSection(href)
+    } else {
       const element = document.querySelector(href)
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' })
-      }
-    }, 100)
+      if (element) element.scrollIntoView({ behavior: 'smooth' })
+    }
   }
 
   return (
     <header 
-      className="sticky top-0 z-50 text-white backdrop-blur-sm header-transparent"
+      className="sticky top-0 z-50 text-white header-transparent"
       style={{ 
-        backgroundColor: 'rgba(0, 0, 0, 0)',
+        backgroundColor: 'transparent',
         background: 'transparent',
-        backgroundImage: 'none'
+        backgroundImage: 'none',
+        border: 'none',
+        boxShadow: 'none',
       }}
     >
       <div className="container mx-auto px-4">

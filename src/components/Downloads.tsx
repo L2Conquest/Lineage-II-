@@ -1,6 +1,6 @@
 function Downloads() {
   return (
-    <section id="downloads" className="relative h-screen bg-[#1A1A1A] text-white flex items-center">
+    <section id="downloads" className="relative min-h-screen h-screen bg-[#1A1A1A] text-white flex items-center flex-shrink-0">
       <div className="container mx-auto px-4 w-full">
         <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16 h-full">
           {/* Imagem do dwarf - à esquerda */}

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Downloads from './components/Downloads'
@@ -6,11 +6,166 @@ import InformacoesServidor from './components/InformacoesServidor'
 import Account from './components/Account'
 import Dashboard from './components/Dashboard'
 import SocialIcons from './components/SocialIcons'
+import {
+  getScrollTopToCenterSection,
+  getNearestSection,
+  getAdjacentSection,
+} from './utils/smoothScroll'
+
+const LERP_FACTOR = 1
+const WHEEL_SNAP_DELAY_MS = 500
+const WHEEL_SECTION_COOLDOWN_MS = 100
+
+/** Verifica se o alvo está dentro de um elemento que corresponde ao seletor. */
+function isInsideElement(target: Element, selector: string): boolean {
+  let el: Element | null = target
+  while (el) {
+    if (el.matches?.(selector)) return true
+    el = el.parentElement
+  }
+  return false
+}
+
+/** Verifica se o alvo está dentro de um elemento com scroll próprio. */
+function isInsideScrollableElement(target: Element, main: HTMLElement | null): boolean {
+  if (!main) return false
+  let el: Element | null = target
+  while (el && el !== main) {
+    if (el instanceof HTMLElement) {
+      const style = getComputedStyle(el)
+      const overflowY = style.overflowY
+      if ((overflowY === 'auto' || overflowY === 'scroll') && el.scrollHeight > el.clientHeight) {
+        return true
+      }
+    }
+    el = el.parentElement
+  }
+  return false
+}
 
 function App() {
+  const mainRef = useRef<HTMLElement>(null)
+  const targetScrollRef = useRef(0)
+
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [accountName, setAccountName] = useState('')
   const [showDashboard, setShowDashboard] = useState(false)
+
+  const scrollToSection = (href: string) => {
+    const main = mainRef.current
+    const element = document.querySelector(href) as HTMLElement | null
+    if (!main || !element) return
+    targetScrollRef.current = getScrollTopToCenterSection(main, element)
+  }
+
+  // Scroll suave contínuo: RAF lerp + wheel + snap ao parar (apenas na página principal)
+  useEffect(() => {
+    if (showDashboard && isLoggedIn) return
+    const main = mainRef.current
+    if (!main) return
+
+    targetScrollRef.current = main.scrollTop
+    let rafId: number
+    let snapTimeoutId: ReturnType<typeof setTimeout>
+    let lastTouchY = 0
+    let lastWheelSectionTime = 0
+    let lastTouchInsideInformacoes = false
+
+    const scheduleSnap = () => {
+      clearTimeout(snapTimeoutId)
+      snapTimeoutId = setTimeout(() => {
+        const el = mainRef.current
+        if (!el) return
+        const nearest = getNearestSection(el)
+        if (nearest) {
+          targetScrollRef.current = getScrollTopToCenterSection(el, nearest)
+        }
+      }, WHEEL_SNAP_DELAY_MS)
+    }
+
+    const clampTarget = (value: number) => {
+      const m = mainRef.current
+      if (!m) return value
+      const max = Math.max(0, m.scrollHeight - m.clientHeight)
+      return Math.max(0, Math.min(max, value))
+    }
+
+    const onWheel = (e: WheelEvent) => {
+      const m = mainRef.current
+      if (!m) return
+      if (isInsideElement(e.target as Element, '#informacoes')) {
+        if (isInsideScrollableElement(e.target as Element, m)) return
+        e.preventDefault()
+        targetScrollRef.current = clampTarget(targetScrollRef.current + e.deltaY)
+        return
+      }
+      if (isInsideScrollableElement(e.target as Element, m)) return
+      e.preventDefault()
+      const now = Date.now()
+      if (now - lastWheelSectionTime < WHEEL_SECTION_COOLDOWN_MS) return
+      lastWheelSectionTime = now
+      const direction: 1 | -1 = e.deltaY > 0 ? 1 : -1
+      const nextSection = getAdjacentSection(m, direction)
+      if (nextSection) {
+        targetScrollRef.current = getScrollTopToCenterSection(m, nextSection)
+      }
+    }
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length > 0) {
+        lastTouchY = e.touches[0].clientY
+        lastTouchInsideInformacoes = isInsideElement(e.target as Element, '#informacoes')
+      }
+    }
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length === 0) return
+      const m = mainRef.current
+      if (isInsideElement(e.target as Element, '#informacoes') && isInsideScrollableElement(e.target as Element, m)) return
+      if (isInsideScrollableElement(e.target as Element, m)) return
+      const clientY = e.touches[0].clientY
+      const deltaY = lastTouchY - clientY
+      lastTouchY = clientY
+      targetScrollRef.current = clampTarget(targetScrollRef.current + deltaY)
+      e.preventDefault()
+    }
+
+    const onTouchEnd = () => {
+      if (!lastTouchInsideInformacoes) scheduleSnap()
+    }
+
+    const step = () => {
+      const el = mainRef.current
+      if (!el) {
+        rafId = requestAnimationFrame(step)
+        return
+      }
+      const max = Math.max(0, el.scrollHeight - el.clientHeight)
+      const target = Math.max(0, Math.min(max, targetScrollRef.current))
+      const current = el.scrollTop
+      const diff = target - current
+      if (Math.abs(diff) > 0.5) {
+        el.scrollTop = current + diff * LERP_FACTOR
+      }
+      rafId = requestAnimationFrame(step)
+    }
+
+    document.body.addEventListener('wheel', onWheel, { passive: false })
+    document.body.addEventListener('touchstart', onTouchStart, { passive: true })
+    document.body.addEventListener('touchmove', onTouchMove, { passive: false })
+    document.body.addEventListener('touchend', onTouchEnd, { passive: true })
+
+    rafId = requestAnimationFrame(step)
+
+    return () => {
+      document.body.removeEventListener('wheel', onWheel)
+      document.body.removeEventListener('touchstart', onTouchStart)
+      document.body.removeEventListener('touchmove', onTouchMove)
+      document.body.removeEventListener('touchend', onTouchEnd)
+      cancelAnimationFrame(rafId)
+      clearTimeout(snapTimeoutId)
+    }
+  }, [showDashboard, isLoggedIn])
 
   // Check if user is logged in on mount (from localStorage or session)
   useEffect(() => {
@@ -83,11 +238,13 @@ function App() {
     )
   }
 
-  // Main page with all sections
+  // Main page: scroll nativo + transição lenta/fluida (sem CSS snap)
   return (
-    <div className="h-screen bg-[#1A1A1A] overflow-hidden flex flex-col">
-      <Header isLoggedIn={isLoggedIn} onDashboardClick={handleAccessDashboard} />
-      <main className="overflow-y-scroll flex-1 scroll-smooth bg-[#1A1A1A]">
+    <div className="relative h-screen overflow-hidden bg-[#1A1A1A]">
+      <main
+        ref={mainRef}
+        className="absolute inset-0 overflow-y-scroll overflow-x-hidden bg-[#1A1A1A]"
+      >
         <Hero />
         <InformacoesServidor />
         <Downloads />
@@ -97,6 +254,9 @@ function App() {
           onAccessDashboard={handleAccessDashboard}
         />
       </main>
+      <div className="absolute top-0 left-0 right-0 z-50 pointer-events-none [&>*]:pointer-events-auto">
+        <Header isLoggedIn={isLoggedIn} onDashboardClick={handleAccessDashboard} onScrollToSection={scrollToSection} />
+      </div>
       <SocialIcons />
     </div>
   )
