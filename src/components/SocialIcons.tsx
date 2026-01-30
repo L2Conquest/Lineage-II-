@@ -1,6 +1,6 @@
 function SocialIcons() {
   return (
-    <div className="fixed right-12 z-50 flex flex-col gap-4" style={{ top: '50%', transform: 'translateY(-50%)' }}>
+    <div className="fixed right-3 bottom-4 md:right-12 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-50 flex flex-row md:flex-col gap-3 md:gap-4">
       {/* Discord */}
       <a
         href="#"

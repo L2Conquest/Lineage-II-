@@ -6,6 +6,12 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (max-width: 768px) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   font-family: 'Cinzel', serif;
   overflow: hidden;
@@ -18,11 +24,25 @@ body {
 
 /* Container principal de scroll (referência: L2 Reborn) */
 main {
-  scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: smooth;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+/* Desktop: scroll suave e snap */
+@media (min-width: 769px) {
+  main {
+    scroll-behavior: smooth;
+    overscroll-behavior-y: smooth;
+  }
+}
+
+/* Mobile: scroll livre, sem smooth */
+@media (max-width: 768px) {
+  main {
+    scroll-behavior: auto;
+    overscroll-behavior-y: auto;
+  }
 }
 
 /* Seções com altura exata para o snap centralizar corretamente (sem sobra da Hero) */

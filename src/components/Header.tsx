@@ -46,15 +46,15 @@ function Header({ isLoggedIn = false, onDashboardClick, onScrollToSection }: Hea
         boxShadow: 'none',
       }}
     >
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-20">
+      <div className="container mx-auto px-3 sm:px-4">
+        <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo */}
-          <div className="flex items-center">
+          <div className="flex items-center min-w-0">
             <div className="flex-shrink-0">
               <img
                 src="/img/logo-aegis.png"
                 alt="L2 Aegis Logo"
-                className="h-16 w-auto object-contain"
+                className="h-12 sm:h-16 w-auto object-contain max-w-[140px] sm:max-w-none"
               />
             </div>
           </div>

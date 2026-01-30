@@ -22,48 +22,41 @@ function InformacoesServidor() {
   ]
 
   return (
-    <section id="informacoes" className="relative h-screen min-h-screen bg-[#1A1A1A] text-white flex flex-col flex-shrink-0 overflow-hidden">
-      <div className="flex-shrink-0 py-4 px-4">
-        <h2 className="text-4xl md:text-5xl font-bold text-center text-white">
-          L2 Aegis 48x Full Description
-        </h2>
+    <section id="informacoes" className="relative min-h-screen min-h-[100dvh] md:h-screen bg-[#1A1A1A] text-white flex flex-col flex-shrink-0 overflow-hidden">
+      <div className="flex-shrink-0 py-3 sm:py-4 px-3 sm:px-4">
       </div>
-      <div className="flex flex-1 min-h-0 container mx-auto px-4">
-        <div className="flex flex-1 min-h-0 max-w-7xl mx-auto gap-6">
+      <div className="flex flex-1 min-h-0 container mx-auto px-3 sm:px-4 overflow-hidden">
+        <div className="flex flex-col md:flex-row flex-1 min-h-0 max-w-7xl mx-auto gap-4 md:gap-6 mt-16 md:mt-20 overflow-hidden">
           {/* Sidebar */}
-          <aside className="w-full md:w-72 flex-shrink-0 overflow-y-auto">
-            <div className="p-4 md:p-8">
-              <h3 className="text-white font-bold text-lg mb-4 uppercase">Categories</h3>
-              <div className="space-y-1">
-                {sections.map((section) => {
-                  const longTextItems = ['inspiration-books', 'sieges-clan-halls', 'donations-services', 'voice-commands', 'features-changes'];
-                  const needsWrap = longTextItems.includes(section.id);
-                  return (
+          <aside className="flex-shrink-0 w-full md:w-72 overflow-x-auto md:overflow-y-auto overflow-y-hidden">
+            <div className="p-3 md:p-8 min-w-0">
+              <h3 className="text-white font-bold text-base sm:text-lg mb-1 uppercase">Categories</h3>
+              <div className="flex md:flex-col gap-1 overflow-x-auto md:overflow-x-visible pb-2 md:pb-0 -mx-1 md:mx-0 scrollbar-thin flex-nowrap md:flex-wrap">
+                {sections.map((section) => (
                     <button
                       key={section.id}
                       onClick={() => setActiveSection(section.id)}
                       type="button"
-                      className="w-full flex items-center gap-3 px-3 py-1 transition-all duration-200"
+                      className="flex items-center gap-2 md:gap-3 px-2 md:px-3 py-1.5 md:py-1 transition-all duration-200 flex-shrink-0 md:w-full rounded md:rounded-none"
                     >
                         <img 
                           src={`/icon/${section.icon}.png`} 
                           alt={section.label}
-                          className="w-[35px] h-[35px] flex-shrink-0"
+                          className="w-[28px] h-[28px] md:w-[35px] md:h-[35px] flex-shrink-0"
                         />
-                        <span className={`text-sm ${
+                        <span className={`text-xs md:text-sm whitespace-nowrap ${
                           activeSection === section.id
                             ? 'text-[#FCB755] font-bold'
                             : 'text-[#F0F0F0]'
-                        } ${needsWrap ? 'whitespace-nowrap' : ''}`}>{section.label}</span>
+                        }`}>{section.label}</span>
                       </button>
-                    );
-                  })}
+                ))}
                 </div>
               </div>
             </aside>
 
             {/* Content - apenas o card selecionado, com transição */}
-            <div className="flex-1 min-h-0 relative p-4 md:p-8 rounded-lg overflow-hidden">
+            <div className="flex-1 min-h-0 min-w-0 relative p-3 sm:p-4 md:p-8 rounded-lg overflow-hidden">
               {/* Server info */}
               <div
                 id="server-info"

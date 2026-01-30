@@ -1,26 +1,24 @@
 function Downloads() {
   return (
-    <section id="downloads" className="relative min-h-screen h-screen bg-[#1A1A1A] text-white flex items-center flex-shrink-0">
-      <div className="container mx-auto px-4 w-full">
-        <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16 h-full">
-          {/* Imagem do dwarf - à esquerda */}
-          <div className="flex-shrink-0 flex items-center justify-center md:w-1/2">
-            <img
-              src="/img/dwarfzdog1.png"
-              alt="Dwarf"
-              className="w-auto h-[800px] object-contain"
-            />
-          </div>
-          
+    <section id="downloads" className="relative min-h-screen min-h-[100dvh] py-12 md:py-0 md:h-screen bg-[#1A1A1A] text-white flex items-center flex-shrink-0 overflow-hidden">
+      {/* Background - sem sombreamento */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: 'url(/img/bgdwarf.png)' }}
+        aria-hidden
+      />
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 w-full h-full">
+        <div className="flex flex-col items-end justify-center h-full min-h-0">
+
           {/* Conteúdo - à direita */}
-          <div className="flex-1 flex flex-col items-center justify-center md:w-1/2">
+          <div className="flex flex-col items-end w-full max-w-2xl">
             {/* Título */}
-            <h2 className="text-4xl md:text-6xl font-bold text-center mb-8 md:mb-12 text-white">
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold text-right mb-6 sm:mb-8 md:mb-12 text-white">
               Install Aegis
             </h2>
             
             {/* Botões de download */}
-            <div className="flex flex-col md:flex-row gap-6 w-full max-w-2xl">
+            <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full sm:w-auto sm:justify-end">
             <a
               href="#"
               className="flex-1 bg-dark-2 border-2 border-white/30 rounded-lg p-6 hover:border-white hover:bg-dark-3 transition-all text-center group"

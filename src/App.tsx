@@ -50,17 +50,30 @@ function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [accountName, setAccountName] = useState('')
   const [showDashboard, setShowDashboard] = useState(false)
+  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)')
+    const handler = () => setIsMobile(mq.matches)
+    mq.addEventListener('change', handler)
+    return () => mq.removeEventListener('change', handler)
+  }, [])
 
   const scrollToSection = (href: string) => {
     const main = mainRef.current
     const element = document.querySelector(href) as HTMLElement | null
     if (!main || !element) return
+    if (isMobile) {
+      element.scrollIntoView({ behavior: 'auto', block: 'start' })
+      return
+    }
     targetScrollRef.current = getScrollTopToCenterSection(main, element)
   }
 
-  // Scroll suave contínuo: RAF lerp + wheel + snap ao parar (apenas na página principal)
+  // Scroll suave contínuo: RAF lerp + wheel + snap ao parar (apenas desktop; no mobile scroll livre)
   useEffect(() => {
     if (showDashboard && isLoggedIn) return
+    if (isMobile) return
     const main = mainRef.current
     if (!main) return
 
@@ -160,7 +173,7 @@ function App() {
       cancelAnimationFrame(rafId)
       clearTimeout(snapTimeoutId)
     }
-  }, [showDashboard, isLoggedIn])
+  }, [showDashboard, isLoggedIn, isMobile])
 
   // Check if user is logged in on mount (from localStorage or session)
   useEffect(() => {
@@ -233,12 +246,12 @@ function App() {
     )
   }
 
-  // Main page: scroll nativo + transição lenta/fluida (sem CSS snap)
+  // Main page: no desktop scroll suave; no mobile scroll livre (overflow nativo)
   return (
     <div className="relative h-screen overflow-hidden bg-[#1A1A1A]">
       <main
         ref={mainRef}
-        className="absolute inset-0 overflow-y-scroll overflow-x-hidden bg-[#1A1A1A]"
+        className={`absolute inset-0 overflow-x-hidden bg-[#1A1A1A] ${isMobile ? 'overflow-y-auto overscroll-y-auto touch-pan-y' : 'overflow-y-scroll'}`}
       >
         <Hero />
         <InformacoesServidor />

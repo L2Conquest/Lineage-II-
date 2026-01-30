@@ -47,7 +47,7 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
   return (
     <section 
       id="account" 
-      className="relative min-h-screen h-screen flex items-center justify-center py-20 px-4 flex-shrink-0"
+      className="relative min-h-screen min-h-[100dvh] flex items-center justify-center py-12 sm:py-20 px-4 flex-shrink-0"
       style={{
         backgroundImage: 'url(/img/bgadencastle.webp)',
         backgroundSize: 'cover',
@@ -60,7 +60,7 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
       
       {/* Card de Login/Registro ou Botão de Acesso */}
       <div className="relative z-10 w-full max-w-md">
-        <div className="bg-dark-2/95 backdrop-blur-sm border border-white/30 rounded-lg shadow-2xl p-8">
+        <div className="bg-dark-2/95 backdrop-blur-sm border border-white/30 rounded-lg shadow-2xl p-5 sm:p-8">
           {isLoggedIn ? (
             <>
               <h2 className="text-3xl font-bold text-white mb-4 text-center">
