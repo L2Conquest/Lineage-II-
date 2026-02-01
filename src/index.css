@@ -91,3 +91,15 @@ header.header-transparent .container {
   background-color: transparent !important;
   background: transparent !important;
 }
+
+/* Página Server Info: sidebar Cinzel, cards Inter com títulos h3/h4 em Cinzel */
+#informacoes .informacoes-cards {
+  font-family: 'Inter', sans-serif;
+}
+#informacoes .informacoes-cards h3,
+#informacoes .informacoes-cards h4 {
+  font-family: 'Cinzel', serif;
+}
+#informacoes aside {
+  font-family: 'Cinzel', serif;
+}

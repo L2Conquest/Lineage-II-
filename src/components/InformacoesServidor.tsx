@@ -22,15 +22,25 @@ function InformacoesServidor() {
   ]
 
   return (
-    <section id="informacoes" className="relative min-h-screen min-h-[100dvh] md:h-screen bg-[#1A1A1A] text-white flex flex-col flex-shrink-0 overflow-hidden">
-      <div className="flex-shrink-0 py-3 sm:py-4 px-3 sm:px-4">
+    <section
+      id="informacoes"
+      className="relative min-h-screen min-h-[100dvh] md:h-screen text-white flex flex-col flex-shrink-0 overflow-hidden font-inter"
+      style={{
+        backgroundImage: 'url(/img/infobg.png)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+      }}
+    >
+      <div className="absolute inset-0 bg-[#1A1A1A]/80 z-0" aria-hidden />
+      <div className="flex-shrink-0 py-3 sm:py-4 px-3 sm:px-4 relative z-10">
       </div>
-      <div className="flex flex-1 min-h-0 container mx-auto px-3 sm:px-4 overflow-hidden">
+      <div className="flex flex-1 min-h-0 container mx-auto px-3 sm:px-4 overflow-hidden relative z-10">
         <div className="flex flex-col md:flex-row flex-1 min-h-0 max-w-7xl mx-auto gap-4 md:gap-6 mt-16 md:mt-20 overflow-hidden">
           {/* Sidebar */}
-          <aside className="flex-shrink-0 w-full md:w-72 overflow-x-auto md:overflow-y-auto overflow-y-hidden">
+          <aside className="flex-shrink-0 w-full md:w-72 overflow-x-auto md:overflow-y-auto overflow-y-hidden font-cinzel">
             <div className="p-3 md:p-8 min-w-0">
-              <h3 className="text-white font-bold text-base sm:text-lg mb-1 uppercase">Categories</h3>
+              <h3 className="font-cinzel text-white font-bold text-base sm:text-lg mb-1 uppercase">Categories</h3>
               <div className="flex md:flex-col gap-1 overflow-x-auto md:overflow-x-visible pb-2 md:pb-0 -mx-1 md:mx-0 scrollbar-thin flex-nowrap md:flex-wrap">
                 {sections.map((section) => (
                     <button
@@ -56,7 +66,7 @@ function InformacoesServidor() {
             </aside>
 
             {/* Content - apenas o card selecionado, com transição */}
-            <div className="flex-1 min-h-0 min-w-0 relative p-3 sm:p-4 md:p-8 rounded-lg overflow-hidden">
+            <div className="informacoes-cards flex-1 min-h-0 min-w-0 relative p-3 sm:p-4 md:p-8 rounded-lg overflow-hidden font-inter">
               {/* Server info */}
               <div
                 id="server-info"
@@ -71,7 +81,7 @@ function InformacoesServidor() {
                       className="w-[41px] h-[41px] relative z-10"
                     />
                   </div>
-                  <h3 className="text-3xl font-bold text-white">Server info</h3>
+                  <h3 className="font-cinzel text-3xl font-bold text-white">Server info</h3>
                 </div>
                 <p className="text-[#B0B0B0] mb-6">Server time is: UTC +0</p>
                 <p className="text-[#CCCCCC] mb-8">
@@ -79,7 +89,7 @@ function InformacoesServidor() {
                 </p>
                 
                 <div className="bg-[#383838] p-4 rounded-lg mb-4">
-                  <h4 className="text-xl font-bold text-white">Aegis Eternal 2025 agenda</h4>
+                  <h4 className="font-cinzel text-xl font-bold text-white">Aegis Eternal 2025 agenda</h4>
                 </div>
                 <div className="space-y-3 mb-8">
                   <div className="bg-[#383838] p-4 rounded-lg">
@@ -91,7 +101,7 @@ function InformacoesServidor() {
                 </div>
                 
                 <div className="bg-[#383838] p-4 rounded-lg mb-4">
-                  <h4 className="text-xl font-bold text-white">Aegis Eternal Interlude</h4>
+                  <h4 className="font-cinzel text-xl font-bold text-white">Aegis Eternal Interlude</h4>
                 </div>
                 <div className="text-[#B0B0B0] space-y-3 leading-relaxed">
                   <p>
@@ -124,7 +134,7 @@ function InformacoesServidor() {
                       className="w-[41px] h-[41px] relative z-10"
                     />
                   </div>
-                  <h3 className="text-3xl font-bold text-white">Rates</h3>
+                  <h3 className="font-cinzel text-3xl font-bold text-white">Rates</h3>
                 </div>
                 {/* Main Rates */}
                 <div className="grid md:grid-cols-4 gap-4 mb-8">
@@ -135,7 +145,7 @@ function InformacoesServidor() {
                         alt="EXP/SP"
                         className="w-[41px] h-[41px]"
                       />
-                      <h4 className="text-lg font-bold text-white">EXP/SP x10</h4>
+                      <h4 className="font-cinzel text-lg font-bold text-white">EXP/SP x10</h4>
                     </div>
                     <p className="text-sm text-[#B0B0B0]">x7 (without vote reward or vip)</p>
                   </div>
@@ -147,7 +157,7 @@ function InformacoesServidor() {
                         alt="Adena"
                         className="w-[41px] h-[41px]"
                       />
-                      <h4 className="text-lg font-bold text-white">Adena x4.5</h4>
+                      <h4 className="font-cinzel text-lg font-bold text-white">Adena x4.5</h4>
                     </div>
                     <p className="text-sm text-[#B0B0B0]">x3 (without vote reward or vip)</p>
                   </div>
@@ -159,7 +169,7 @@ function InformacoesServidor() {
                         alt="Drop"
                         className="w-[41px] h-[41px]"
                       />
-                      <h4 className="text-lg font-bold text-white">Drop x4.5</h4>
+                      <h4 className="font-cinzel text-lg font-bold text-white">Drop x4.5</h4>
                     </div>
                     <p className="text-sm text-[#B0B0B0]">x3 (without vote reward or vip)</p>
                   </div>
@@ -171,7 +181,7 @@ function InformacoesServidor() {
                         alt="Spoil"
                         className="w-[41px] h-[41px]"
                       />
-                      <h4 className="text-lg font-bold text-white">Spoil x4.5</h4>
+                      <h4 className="font-cinzel text-lg font-bold text-white">Spoil x4.5</h4>
                     </div>
                     <p className="text-sm text-[#B0B0B0]">x3 (without vote reward or vip)</p>
                   </div>
@@ -187,7 +197,7 @@ function InformacoesServidor() {
                           alt="RB EXP/SP"
                           className="w-[41px] h-[41px]"
                         />
-                        <h4 className="text-lg font-bold text-white">RB EXP/SP x5</h4>
+                        <h4 className="font-cinzel text-lg font-bold text-white">RB EXP/SP x5</h4>
                       </div>
                       <p className="text-sm text-[#B0B0B0]">x3 (without vote reward or vip)</p>
                     </div>
@@ -199,7 +209,7 @@ function InformacoesServidor() {
                           alt="RB Drop"
                           className="w-[41px] h-[41px]"
                         />
-                        <h4 className="text-lg font-bold text-white">RB Drop x3</h4>
+                        <h4 className="font-cinzel text-lg font-bold text-white">RB Drop x3</h4>
                       </div>
                       <p className="text-sm text-[#B0B0B0]">x2 (without vote reward or vip)</p>
                     </div>
@@ -211,7 +221,7 @@ function InformacoesServidor() {
                           alt="Epic RB Drop"
                           className="w-[41px] h-[41px]"
                         />
-                        <h4 className="text-lg font-bold text-white">Epic RB Drop x1</h4>
+                        <h4 className="font-cinzel text-lg font-bold text-white">Epic RB Drop x1</h4>
                       </div>
                       <p className="text-sm text-[#B0B0B0]">No bonuses available</p>
                     </div>
@@ -233,7 +243,7 @@ function InformacoesServidor() {
                       className="w-[41px] h-[41px] relative z-10"
                     />
                   </div>
-                  <h3 className="text-3xl font-bold text-white whitespace-nowrap">Features and changes</h3>
+                  <h3 className="font-cinzel text-3xl font-bold text-white whitespace-nowrap">Features and changes</h3>
                 </div>
                 
                 {/* Skills Section */}
@@ -310,7 +320,7 @@ function InformacoesServidor() {
 
                 {/* Castle and Residence Skills */}
                 <div className="border-t border-[#383838] pt-6 mb-6">
-                  <h4 className="text-xl font-bold text-white mb-4">Castle and Residence Skills</h4>
+                  <h4 className="font-cinzel text-xl font-bold text-white mb-4">Castle and Residence Skills</h4>
                   <div className="space-y-3">
                     <div className="flex items-start gap-3">
                       <img src="/icon/accessory_academy_i00_0.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
@@ -337,7 +347,7 @@ function InformacoesServidor() {
 
                 {/* Items */}
                 <div className="border-t border-[#383838] pt-6 mb-6">
-                  <h4 className="text-xl font-bold text-white mb-4">Items</h4>
+                  <h4 className="font-cinzel text-xl font-bold text-white mb-4">Items</h4>
                   <div className="space-y-3">
                     <div className="flex items-start gap-3">
                       <img src="/icon/etc_scroll_of_resurrection_i01-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
@@ -360,7 +370,7 @@ function InformacoesServidor() {
 
                 {/* Buffs */}
                 <div className="border-t border-[#383838] pt-6 mb-6">
-                  <h4 className="text-xl font-bold text-white mb-4">Buffs</h4>
+                  <h4 className="font-cinzel text-xl font-bold text-white mb-4">Buffs</h4>
                   <div className="space-y-3">
                     <div>
                       <p className="text-[#B0B0B0] mb-2">Buff slots 20+4 (buff duration 2h, selfbuffs retail)</p>
@@ -377,7 +387,7 @@ function InformacoesServidor() {
 
                 {/* Clans and Party */}
                 <div className="border-t border-[#383838] pt-6 mb-6">
-                  <h4 className="text-xl font-bold text-white mb-4">Clans and Party</h4>
+                  <h4 className="font-cinzel text-xl font-bold text-white mb-4">Clans and Party</h4>
                   <ul className="space-y-2 text-[#B0B0B0] list-disc list-inside">
                     <li>Max clans in alliance 2.</li>
                     <li>Clan size: 60 (40 main + 10 per each Royal Guard). Each Royal Guard can hold 10 players and you can unlock them at clan level 6. Each royal guard costs 20.000 reputation to be created.</li>
@@ -390,7 +400,7 @@ function InformacoesServidor() {
 
                 {/* Profession / Subclass / Nobless */}
                 <div className="border-t border-[#383838] pt-6 mb-6">
-                  <h4 className="text-xl font-bold text-white mb-4">Profession / Subclass / Nobless</h4>
+                  <h4 className="font-cinzel text-xl font-bold text-white mb-4">Profession / Subclass / Nobless</h4>
                   <ul className="space-y-2 text-[#B0B0B0] list-disc list-inside">
                     <li>First class change <span className="text-[#FCB755] font-bold">FREE</span>.</li>
                     <li>Second class change <span className="text-[#FCB755] font-bold">FREE</span>.</li>
@@ -403,7 +413,7 @@ function InformacoesServidor() {
 
                 {/* Other */}
                 <div className="border-t border-[#383838] pt-6">
-                  <h4 className="text-xl font-bold text-white mb-4">Other</h4>
+                  <h4 className="font-cinzel text-xl font-bold text-white mb-4">Other</h4>
                   <ul className="space-y-2 text-[#B0B0B0] list-disc list-inside">
                     <li>Missions system (from Classic), you can get rewards by completing daily/weekly/one-time missions like killing monsters, raids, players on pvp, epics, collecting certain items…</li>
                     <li>Attendance Check (from Classic), get rewards by log in every day</li>
@@ -425,17 +435,17 @@ function InformacoesServidor() {
                       className="w-[41px] h-[41px] relative z-10"
                     />
                   </div>
-                  <h3 className="text-3xl font-bold text-white">Raid Boss Respawn Times</h3>
+                  <h3 className="font-cinzel text-3xl font-bold text-white">Raid Boss Respawn Times</h3>
                 </div>
 
                 {/* General Raid Categories */}
                 <div className="grid md:grid-cols-2 gap-4 mb-8">
                   <div className="bg-[#383838] p-4 rounded-lg">
-                    <h4 className="text-lg font-bold text-white mb-2">Common Raids</h4>
+                    <h4 className="font-cinzel text-lg font-bold text-white mb-2">Common Raids</h4>
                     <p className="text-[#B0B0B0]">18h + 30m random</p>
                   </div>
                   <div className="bg-[#383838] p-4 rounded-lg">
-                    <h4 className="text-lg font-bold text-white mb-2">Sub class Raids</h4>
+                    <h4 className="font-cinzel text-lg font-bold text-white mb-2">Sub class Raids</h4>
                     <p className="text-[#B0B0B0]">8h + 30m random</p>
                   </div>
                 </div>
@@ -445,7 +455,7 @@ function InformacoesServidor() {
                   <div className="relative bg-[#383838] rounded-lg overflow-hidden" style={{ width: '279px', height: '122px' }}>
                     <img src="/icon/Frame-47090.png" alt="Barakiel" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                      <h4 className="text-lg font-bold text-white">Barakiel</h4>
+                      <h4 className="font-cinzel text-lg font-bold text-white">Barakiel</h4>
                       <p className="text-sm text-white">6h + 15min. random</p>
                     </div>
                   </div>
@@ -453,7 +463,7 @@ function InformacoesServidor() {
                   <div className="relative bg-[#383838] rounded-lg overflow-hidden" style={{ width: '279px', height: '122px' }}>
                     <img src="/icon/Frame-47089.png" alt="Anakim/Lilith" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                      <h4 className="text-lg font-bold text-white">Anakim/Lilith</h4>
+                      <h4 className="font-cinzel text-lg font-bold text-white">Anakim/Lilith</h4>
                       <p className="text-sm text-white mb-1">(only one appears depending wich team win seven signs)</p>
                       <p className="text-sm text-white">18h + 30m random</p>
                     </div>
@@ -462,7 +472,7 @@ function InformacoesServidor() {
                   <div className="relative bg-[#383838] rounded-lg overflow-hidden" style={{ width: '279px', height: '122px' }}>
                     <img src="/icon/KetrasChiefBrakki.jpg" alt="Ketra's Chief Brakki" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                      <h4 className="text-lg font-bold text-white">Ketra's Chief Brakki</h4>
+                      <h4 className="font-cinzel text-lg font-bold text-white">Ketra's Chief Brakki</h4>
                       <p className="text-sm text-white mb-1">(ls/enchants/bog/buff book, A/S items drop)</p>
                       <p className="text-sm text-white">Every 4 hours (from HH:00 to HH:15)</p>
                     </div>
@@ -471,7 +481,7 @@ function InformacoesServidor() {
                   <div className="relative bg-[#383838] rounded-lg overflow-hidden" style={{ width: '279px', height: '122px' }}>
                     <img src="/icon/VarkasChiefHorus.jpg" alt="Varka's Chief Horus" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                      <h4 className="text-lg font-bold text-white">Varka's Chief Horus</h4>
+                      <h4 className="font-cinzel text-lg font-bold text-white">Varka's Chief Horus</h4>
                       <p className="text-sm text-white mb-1">(ls/enchants/bog/buff book, A/S items drop)</p>
                       <p className="text-sm text-white">Every 4 hours (from HH:00 to HH:15)</p>
                     </div>
@@ -480,7 +490,7 @@ function InformacoesServidor() {
                   <div className="relative bg-[#383838] rounded-lg overflow-hidden" style={{ width: '279px', height: '122px' }}>
                     <img src="/icon/Ember.jpg" alt="Ember" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                      <h4 className="text-lg font-bold text-white">Ember</h4>
+                      <h4 className="font-cinzel text-lg font-bold text-white">Ember</h4>
                       <p className="text-sm text-white mb-1">(ls/enchants/bog/buff book, A/S items drop)</p>
                       <p className="text-sm text-white">Every 4 hours (from HH:00 to HH:15)</p>
                     </div>
@@ -489,7 +499,7 @@ function InformacoesServidor() {
                   <div className="relative bg-[#383838] rounded-lg overflow-hidden" style={{ width: '279px', height: '122px' }}>
                     <img src="/icon/CherubGalaxia.jpg" alt="Cherub Galaxia" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                      <h4 className="text-lg font-bold text-white">Cherub Galaxia</h4>
+                      <h4 className="font-cinzel text-lg font-bold text-white">Cherub Galaxia</h4>
                       <p className="text-sm text-white mb-1">(ls/enchants/bog/buff book, A/S items drop)</p>
                       <p className="text-sm text-white">Every 4 hours (from HH:00 to HH:15)</p>
                     </div>
@@ -500,21 +510,21 @@ function InformacoesServidor() {
                 <div className="relative bg-[#383838] rounded-lg overflow-hidden mb-8" style={{ width: '897px', height: '122px' }}>
                   <img src="/icon/Frame-47091-1.png" alt="Tyrannosaurus" style={{ width: '897px', height: '122px', objectFit: 'cover' }} className="" />
                   <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                    <h4 className="text-xl font-bold text-white">Tyrannosaurus</h4>
+                    <h4 className="font-cinzel text-xl font-bold text-white">Tyrannosaurus</h4>
                     <p className="text-sm text-white">15 minutes (top LS drop)</p>
                   </div>
                 </div>
 
                 {/* Epic Bosses Section */}
                 <div className="border-t border-[#383838] pt-6 mb-6">
-                  <h4 className="text-xl font-bold text-white mb-2">Epic boss (all epics dead on launch)</h4>
+                  <h4 className="font-cinzel text-xl font-bold text-white mb-2">Epic boss (all epics dead on launch)</h4>
                   <p className="text-[#B0B0B0] mb-4">PVP area inside and outside</p>
                   
                   <div className="grid grid-cols-3" style={{ gap: '20px 30px' }}>
                     <div className="relative bg-[#383838] rounded-lg overflow-hidden" style={{ height: '122px' }}>
                       <img src="/icon/Frame-47090-1.png" alt="Queen Ant" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                        <h4 className="text-lg font-bold text-white">Queen Ant (lvl 80)</h4>
+                        <h4 className="font-cinzel text-lg font-bold text-white">Queen Ant (lvl 80)</h4>
                         <p className="text-sm text-white">Monday to Friday: 18:30 - 18:45</p>
                       </div>
                     </div>
@@ -522,7 +532,7 @@ function InformacoesServidor() {
                     <div className="relative bg-[#383838] rounded-lg overflow-hidden" style={{ height: '122px' }}>
                       <img src="/icon/Frame-47088-1.png" alt="Core" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                        <h4 className="text-lg font-bold text-white">Core (lvl 80)</h4>
+                        <h4 className="font-cinzel text-lg font-bold text-white">Core (lvl 80)</h4>
                         <p className="text-sm text-white">Monday to Friday 19:00 - 19:15</p>
                       </div>
                     </div>
@@ -530,7 +540,7 @@ function InformacoesServidor() {
                     <div className="relative bg-[#383838] rounded-lg overflow-hidden" style={{ height: '122px' }}>
                       <img src="/icon/Frame-47089-1.png" alt="Orfen" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                        <h4 className="text-lg font-bold text-white">Orfen (lvl 80)</h4>
+                        <h4 className="font-cinzel text-lg font-bold text-white">Orfen (lvl 80)</h4>
                         <p className="text-sm text-white">Monday to Friday 19:45 - 20:00</p>
                       </div>
                     </div>
@@ -538,7 +548,7 @@ function InformacoesServidor() {
                     <div className="relative bg-[#383838] rounded-lg overflow-hidden" style={{ height: '122px' }}>
                       <img src="/icon/Frame-47092-1.png" alt="Baium" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                        <h4 className="text-lg font-bold text-white">Baium (lvl 80)</h4>
+                        <h4 className="font-cinzel text-lg font-bold text-white">Baium (lvl 80)</h4>
                         <p className="text-sm text-white">Saturday 20:00 – 21:00</p>
                       </div>
                     </div>
@@ -546,7 +556,7 @@ function InformacoesServidor() {
                     <div className="relative bg-[#383838] rounded-lg overflow-hidden" style={{ height: '122px' }}>
                       <img src="/icon/Frame-47093-1.png" alt="Antharas" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                        <h4 className="text-lg font-bold text-white">Antharas (lvl 80)</h4>
+                        <h4 className="font-cinzel text-lg font-bold text-white">Antharas (lvl 80)</h4>
                         <p className="text-sm text-white">Every 2 Sundays (alternating with Valakas) 20:00 – 21:00</p>
                       </div>
                     </div>
@@ -554,7 +564,7 @@ function InformacoesServidor() {
                     <div className="relative bg-[#383838] rounded-lg overflow-hidden" style={{ height: '122px' }}>
                       <img src="/icon/Frame-47091-2.png" alt="Valakas" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                        <h4 className="text-lg font-bold text-white">Valakas (lvl 85)</h4>
+                        <h4 className="font-cinzel text-lg font-bold text-white">Valakas (lvl 85)</h4>
                         <p className="text-sm text-white">Every 2 Sundays (alternating with Antharas) 20:00 – 21:00</p>
                       </div>
                     </div>
@@ -562,7 +572,7 @@ function InformacoesServidor() {
                     <div className="relative bg-[#383838] rounded-lg overflow-hidden" style={{ height: '122px' }}>
                       <img src="/icon/Frame-47091-1-1.png" alt="Zaken" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                        <h4 className="text-lg font-bold text-white">Zaken (lvl 80)</h4>
+                        <h4 className="font-cinzel text-lg font-bold text-white">Zaken (lvl 80)</h4>
                         <p className="text-sm text-white">Monday, Wednesday and Friday 19:00 - 19:15</p>
                       </div>
                     </div>
@@ -570,7 +580,7 @@ function InformacoesServidor() {
                     <div className="relative bg-[#383838] rounded-lg overflow-hidden col-span-2" style={{ height: '122px' }}>
                       <img src="/icon/Frame-47094.png" alt="Frintezza" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                        <h4 className="text-lg font-bold text-white">Frintezza (lvl 85)</h4>
+                        <h4 className="font-cinzel text-lg font-bold text-white">Frintezza (lvl 85)</h4>
                         <p className="text-sm text-white mb-1">Need CC of 4 party and 7 people in each party min to join the lair, max is 5 party of 9 people each</p>
                         <p className="text-sm text-white">Monday, Wednesday and Friday 19:45 - 20:00</p>
                       </div>
@@ -598,12 +608,12 @@ function InformacoesServidor() {
                       className="w-[41px] h-[41px] relative z-10"
                     />
                   </div>
-                  <h3 className="text-3xl font-bold text-white">Quest rates</h3>
+                  <h3 className="font-cinzel text-3xl font-bold text-white">Quest rates</h3>
                 </div>
 
                 {/* Craft */}
                 <div className="pb-6 mb-6 border-b border-[#404040]">
-                  <h4 className="text-xl font-bold text-[#FCB755] mb-4">Craft</h4>
+                  <h4 className="font-cinzel text-xl font-bold text-[#FCB755] mb-4">Craft</h4>
                   
                   <div className="mb-4">
                     <h5 className="text-[#CCCCCC] font-semibold mb-2">Weapon recipes:</h5>
@@ -651,7 +661,7 @@ function InformacoesServidor() {
 
                 {/* Resources quests */}
                 <div className="border-b border-[#404040] pt-6 pb-6 mb-6">
-                  <h4 className="text-xl font-bold text-[#FCB755] mb-4">Resources quests</h4>
+                  <h4 className="font-cinzel text-xl font-bold text-[#FCB755] mb-4">Resources quests</h4>
                   <div className="flex items-start gap-3 mb-2">
                     <img src="/icon/etc_fang_red_i00-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
                     <ul className="text-[#B0B0B0] list-disc list-inside space-y-1">
@@ -669,7 +679,7 @@ function InformacoesServidor() {
 
                 {/* Quests for fabric */}
                 <div className="border-b border-[#404040] pt-6 pb-6 mb-6">
-                  <h4 className="text-xl font-bold text-[#FCB755] mb-4">Quests for fabric</h4>
+                  <h4 className="font-cinzel text-xl font-bold text-[#FCB755] mb-4">Quests for fabric</h4>
                   <div className="flex items-start gap-3 mb-2">
                     <img src="/icon/etc_leather_gray_i00-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
                     <ul className="text-[#B0B0B0] list-disc list-inside space-y-1">
@@ -680,7 +690,7 @@ function InformacoesServidor() {
 
                 {/* Beast farm */}
                 <div className="border-b border-[#404040] pt-6 pb-6 mb-6">
-                  <h4 className="text-xl font-bold text-[#FCB755] mb-4">Beast farm</h4>
+                  <h4 className="font-cinzel text-xl font-bold text-[#FCB755] mb-4">Beast farm</h4>
                   <div className="flex items-start gap-3 mb-2">
                     <img src="/icon/etc_pouch_yellow_i00-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
                     <ul className="text-[#B0B0B0] list-disc list-inside space-y-1">
@@ -691,7 +701,7 @@ function InformacoesServidor() {
 
                 {/* Other */}
                 <div className="pt-6 mb-6">
-                  <h4 className="text-xl font-bold text-[#FCB755] mb-4">Other</h4>
+                  <h4 className="font-cinzel text-xl font-bold text-[#FCB755] mb-4">Other</h4>
                   
                   <div className="mb-6 pb-6 border-b border-[#404040]">
                     <h5 className="text-[#CCCCCC] font-semibold mb-2">Catacomb quests:</h5>
@@ -770,7 +780,7 @@ function InformacoesServidor() {
                       className="w-[41px] h-[41px] relative z-10"
                     />
                   </div>
-                  <h3 className="text-3xl font-bold text-white">Mission System
+                  <h3 className="font-cinzel text-3xl font-bold text-white">Mission System
                   </h3>
                 </div>
                 <h5 className="text-[#CCCCCC] font-semibold mb-2">Daily and Weekly missions
@@ -794,11 +804,11 @@ function InformacoesServidor() {
                     />
                   </div>
                   <div>
-                    <h3 className="text-3xl font-bold text-white">Soul Crystals</h3>
+                    <h3 className="font-cinzel text-3xl font-bold text-white">Soul Crystals</h3>
                     <p className="text-sm text-[#A0A0A0] mt-1 underline">Any other method not listed here works by default/retail</p>
                   </div>
                 </div>
-                <h4 className="text-xl font-bold text-[#CCCCCC] mb-4">Level up crystals to 11, 12, 13</h4>
+                <h4 className="font-cinzel text-xl font-bold text-[#CCCCCC] mb-4">Level up crystals to 11, 12, 13</h4>
                 <ul className="text-[#B0B0B0] list-disc list-inside space-y-2">
                   <li>All epics can level up crystals for the whole party (Queen Ant, Core, Orfen, Zaken, Baium, Antharas, Valakas, Frintezza).</li>
                   <li>Bosses in PVP zone: Master Anays, High Priest Van Halter.</li>
@@ -823,9 +833,9 @@ function InformacoesServidor() {
                       className="w-[41px] h-[41px] relative z-10"
                     />
                   </div>
-                  <h3 className="text-3xl font-bold text-white">Divine Inspiration Books</h3>
+                  <h3 className="font-cinzel text-3xl font-bold text-white">Divine Inspiration Books</h3>
                 </div>
-                <h4 className="text-xl font-bold text-[#CCCCCC] mb-4">3rd and 4th book</h4>
+                <h4 className="font-cinzel text-xl font-bold text-[#CCCCCC] mb-4">3rd and 4th book</h4>
                 <ul className="text-[#B0B0B0] list-disc list-inside space-y-2">
                   <li>Epics (Queen Ant, Core, Orfen, Zaken)</li>
                   <li>Bosses in PVP zone (Master Anays, High Priest Van Halter, Queen Shyeed, Uruka)</li>
@@ -850,7 +860,7 @@ function InformacoesServidor() {
                     />
                   </div>
                   <div>
-                    <h3 className="text-3xl font-bold text-white">Special NPCS</h3>
+                    <h3 className="font-cinzel text-3xl font-bold text-white">Special NPCS</h3>
                     <p className="text-sm text-[#A0A0A0] mt-1">One NPC Maria</p>
                   </div>
                 </div>
@@ -888,7 +898,7 @@ function InformacoesServidor() {
                     />
                   </div>
                   <div>
-                    <h3 className="text-3xl font-bold text-white">Olympiads</h3>
+                    <h3 className="font-cinzel text-3xl font-bold text-white">Olympiads</h3>
                     <p className="text-sm text-[#A0A0A0] mt-1">Cycle: 7 days</p>
                   </div>
                 </div>
@@ -923,12 +933,12 @@ function InformacoesServidor() {
                       className="w-[41px] h-[41px] relative z-10"
                     />
                   </div>
-                  <h3 className="text-3xl font-bold text-white">Sieges and Clan Halls</h3>
+                  <h3 className="font-cinzel text-3xl font-bold text-white">Sieges and Clan Halls</h3>
                 </div>
 
                 {/* First sieges */}
                 <div className="mb-6">
-                  <h4 className="text-xl font-bold text-white mb-2">First sieges</h4>
+                  <h4 className="font-cinzel text-xl font-bold text-white mb-2">First sieges</h4>
                   <p className="text-[#A0A0A0] text-sm mb-3">January 25th</p>
                   <ul className="text-[#B0B0B0] list-disc list-inside space-y-1">
                     <li>January 25th: Rune (A), Gludio (B) at 18:00 UTC</li>
@@ -938,7 +948,7 @@ function InformacoesServidor() {
                   </ul>
                 </div>
                 <div className="border-t border-[#404040] pt-6 pb-6 mb-6">
-                  <h4 className="text-xl font-bold text-white mb-3">Clan Hall bids and Clan Hall Sieges</h4>
+                  <h4 className="font-cinzel text-xl font-bold text-white mb-3">Clan Hall bids and Clan Hall Sieges</h4>
                   <ul className="text-[#B0B0B0] list-disc list-inside space-y-1">
                     <li>First bids for Clan halls on January 26th</li>
                     <li>Devastated Castle: Mondays at 17:00</li>
@@ -953,7 +963,7 @@ function InformacoesServidor() {
                 {/* Rewards for conquering castles */}
                 <div className="mb-6 flex flex-col md:flex-row gap-4 md:gap-8 items-center md:items-center">
                   <div className="flex-shrink-0 md:self-center">
-                    <h4 className="text-2xl font-bold text-white text-center md:text-left">Rewards</h4>
+                    <h4 className="font-cinzel text-2xl font-bold text-white text-center md:text-left">Rewards</h4>
                     <p className="text-[#A0A0A0] mt-1 text-center md:text-left">for conquering castles!</p>
                   </div>
                   <div className="flex-1 flex flex-col gap-3 min-w-0 max-w-full">
@@ -1048,14 +1058,14 @@ function InformacoesServidor() {
                       className="w-[41px] h-[41px] relative z-10"
                     />
                   </div>
-                  <h3 className="text-3xl font-bold text-white">Donations services</h3>
+                  <h3 className="font-cinzel text-3xl font-bold text-white">Donations services</h3>
                 </div>
 
                 {/* Character options */}
                 <div className="flex flex-col md:flex-row gap-4 md:gap-6 pb-6 mb-6 border-b border-[#404040]">
                   <div className="flex items-start gap-3 flex-shrink-0 md:w-48">
                     <img src="/icon/etc_complete_statue_i00-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
-                    <h4 className="text-xl font-bold text-[#FCB755]">Character options</h4>
+                    <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Character options</h4>
                   </div>
                   <ul className="text-[#B0B0B0] list-disc list-inside space-y-2 flex-1 min-w-0">
                     <li><span className="font-bold text-white">Vip 9€ 30 days:</span> increases rates, but you can vote for server and have the same bonus for <span className="text-[#FCB755] font-bold">FREE</span></li>
@@ -1070,7 +1080,7 @@ function InformacoesServidor() {
                 <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-6 pb-6 mb-6 border-b border-[#404040]">
                   <div className="flex items-start gap-3 flex-shrink-0 md:w-48">
                     <img src="/icon/skill0391-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
-                    <h4 className="text-xl font-bold text-[#FCB755]">Clan options</h4>
+                    <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Clan options</h4>
                   </div>
                   <ul className="text-[#B0B0B0] list-disc list-inside space-y-2 flex-1 min-w-0">
                     <li><span className="font-bold text-white">Change alliance name 5€</span></li>
@@ -1084,7 +1094,7 @@ function InformacoesServidor() {
                   <div className="flex items-start gap-3 flex-shrink-0 md:w-48">
                     <img src="/icon/accessary_scar_i00-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xl font-bold text-[#FCB755]">Cosmetics:</h4>
+                      <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Cosmetics:</h4>
                       <p className="text-sm text-[#A0A0A0] mt-0.5">(only visual, no stat bonus)</p>
                     </div>
                   </div>
@@ -1102,7 +1112,7 @@ function InformacoesServidor() {
                   <div className="flex items-start gap-3 flex-shrink-0 md:w-48">
                     <img src="/icon/etc_letter_envelope_i00-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xl font-bold text-[#FCB755]">Quests:</h4>
+                      <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Quests:</h4>
                       <p className="text-sm text-[#A0A0A0] mt-0.5">(all this quest can be done for free, all quest has increased rates to make them easier, but if someone feel lazy about doing it you can buy some of them)</p>
                     </div>
                   </div>
@@ -1130,13 +1140,13 @@ function InformacoesServidor() {
                       className="w-[41px] h-[41px] relative z-10"
                     />
                   </div>
-                  <h3 className="text-3xl font-bold text-white">Seven Signs</h3>
+                  <h3 className="font-cinzel text-3xl font-bold text-white">Seven Signs</h3>
                 </div>
 
                 {/* Quest Period */}
                 <div className="flex flex-col md:flex-row gap-4 md:gap-6 pb-6 mb-6 border-b border-[#404040]">
                   <div className="flex-shrink-0 md:w-40">
-                    <h4 className="text-xl font-bold text-[#FCB755]">Quest Period:</h4>
+                    <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Quest Period:</h4>
                   </div>
                   <div className="text-[#B0B0B0] flex-1 min-w-0">
                     <p className="font-bold text-white">Monday 18:00 – Friday 18:00</p>
@@ -1147,7 +1157,7 @@ function InformacoesServidor() {
                 {/* Reward Period */}
                 <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-6 pb-6 mb-6 border-b border-[#404040]">
                   <div className="flex-shrink-0 md:w-40">
-                    <h4 className="text-xl font-bold text-[#FCB755]">Reward Period:</h4>
+                    <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Reward Period:</h4>
                   </div>
                   <div className="text-[#B0B0B0] flex-1 min-w-0">
                     <p className="font-bold text-white">Friday 18:00 - Monday 18:00</p>
@@ -1158,7 +1168,7 @@ function InformacoesServidor() {
                 {/* Dawn or Dusk NPCs */}
                 <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-6 pb-6 mb-6 border-b border-[#404040]">
                   <div className="flex-shrink-0 md:w-40">
-                    <h4 className="text-xl font-bold text-[#FCB755]">Dawn or Dusk NPCs</h4>
+                    <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Dawn or Dusk NPCs</h4>
                     <p className="text-sm text-[#A0A0A0] mt-0.5">from monday to friday</p>
                   </div>
                   <div className="text-[#B0B0B0] flex-1 min-w-0">
@@ -1169,7 +1179,7 @@ function InformacoesServidor() {
                 {/* Mammon NPCs */}
                 <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-6 pb-6 mb-6 border-b border-[#404040]">
                   <div className="flex-shrink-0 md:w-40">
-                    <h4 className="text-xl font-bold text-[#FCB755]">Mammon NPCs</h4>
+                    <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Mammon NPCs</h4>
                     <p className="text-sm text-[#A0A0A0] mt-0.5">from Friday to Monday</p>
                   </div>
                   <div className="text-[#B0B0B0] flex-1 min-w-0">
@@ -1203,14 +1213,14 @@ function InformacoesServidor() {
                       className="w-[41px] h-[41px] relative z-10"
                     />
                   </div>
-                  <h3 className="text-3xl font-bold text-white">Enchant</h3>
+                  <h3 className="font-cinzel text-3xl font-bold text-white">Enchant</h3>
                 </div>
 
                 {/* Warrior weapons */}
                 <div className="flex flex-col md:flex-row gap-4 md:gap-6 pb-6 mb-6 border-b border-[#404040]">
                   <div className="flex items-start gap-3 flex-shrink-0 md:w-48">
                     <img src="/icon/weapon_heavens_divider_i00-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
-                    <h4 className="text-xl font-bold text-[#FCB755]">Warrior weapons:</h4>
+                    <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Warrior weapons:</h4>
                   </div>
                   <ul className="text-[#B0B0B0] list-disc list-inside space-y-2 flex-1 min-w-0">
                     <li>From <span className="font-bold text-white">+0 to +3</span>: 100 %</li>
@@ -1223,7 +1233,7 @@ function InformacoesServidor() {
                 <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-6 pb-6 mb-6 border-b border-[#404040]">
                   <div className="flex items-start gap-3 flex-shrink-0 md:w-48">
                     <img src="/icon/weapon_arcana_mace_i00-2.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
-                    <h4 className="text-xl font-bold text-[#FCB755]">Mage weapons:</h4>
+                    <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Mage weapons:</h4>
                   </div>
                   <ul className="text-[#B0B0B0] list-disc list-inside space-y-2 flex-1 min-w-0">
                     <li>From <span className="font-bold text-white">+0 to +3</span>: 100 %</li>
@@ -1236,7 +1246,7 @@ function InformacoesServidor() {
                 <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-6 pb-6 mb-6 border-b border-[#404040]">
                   <div className="flex items-start gap-3 flex-shrink-0 md:w-48">
                     <img src="/icon/armor_t77_ul_i00-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
-                    <h4 className="text-xl font-bold text-[#FCB755]">Armors (full body):</h4>
+                    <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Armors (full body):</h4>
                   </div>
                   <ul className="text-[#B0B0B0] list-disc list-inside space-y-2 flex-1 min-w-0">
                     <li>From <span className="font-bold text-white">+0 to +4</span>: 100 %</li>
@@ -1256,7 +1266,7 @@ function InformacoesServidor() {
                       <img src="/icon/armor_t79_u_i00-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
                       <img src="/icon/Accessory_tateossian_necklace_i00-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
                     </div>
-                    <h4 className="text-xl font-bold text-[#FCB755]">Armors and Accessory:</h4>
+                    <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Armors and Accessory:</h4>
                   </div>
                   <ul className="text-[#B0B0B0] list-disc list-inside space-y-2 flex-1 min-w-0">
                     <li>From <span className="font-bold text-white">+0 to +3</span>: 100 %</li>
@@ -1285,7 +1295,7 @@ function InformacoesServidor() {
                       className="w-[41px] h-[41px] relative z-10"
                     />
                   </div>
-                  <h3 className="text-3xl font-bold text-white">Voice Commands</h3>
+                  <h3 className="font-cinzel text-3xl font-bold text-white">Voice Commands</h3>
                 </div>
 
                 <div className="border-t border-[#404040]">

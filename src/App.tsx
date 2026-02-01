@@ -5,6 +5,8 @@ import Downloads from './components/Downloads'
 import InformacoesServidor from './components/InformacoesServidor'
 import Account from './components/Account'
 import Dashboard from './components/Dashboard'
+import Regras from './components/Regras'
+import Footer from './components/Footer'
 import SocialIcons from './components/SocialIcons'
 import {
   getScrollTopToCenterSection,
@@ -50,6 +52,7 @@ function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [accountName, setAccountName] = useState('')
   const [showDashboard, setShowDashboard] = useState(false)
+  const [showRegras, setShowRegras] = useState(() => window.location.hash === '#regras')
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches)
 
   useEffect(() => {
@@ -70,9 +73,10 @@ function App() {
     targetScrollRef.current = getScrollTopToCenterSection(main, element)
   }
 
-  // Scroll suave contínuo: RAF lerp + wheel + snap ao parar (apenas desktop; no mobile scroll livre)
+  // Scroll suave contínuo: RAF lerp + wheel + snap ao parar (apenas desktop; no mobile scroll livre) — só na página principal
   useEffect(() => {
     if (showDashboard && isLoggedIn) return
+    if (showRegras) return
     if (isMobile) return
     const main = mainRef.current
     if (!main) return
@@ -173,7 +177,7 @@ function App() {
       cancelAnimationFrame(rafId)
       clearTimeout(snapTimeoutId)
     }
-  }, [showDashboard, isLoggedIn, isMobile])
+  }, [showDashboard, showRegras, isLoggedIn, isMobile])
 
   // Check if user is logged in on mount (from localStorage or session)
   useEffect(() => {
@@ -214,14 +218,16 @@ function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash
+      setShowRegras(hash === '#regras')
       if (hash === '#account' && isLoggedIn) {
         setShowDashboard(true)
       } else if (hash === '#dashboard' && isLoggedIn) {
         setShowDashboard(true)
       } else if (hash === '#account' && !isLoggedIn) {
         setShowDashboard(false)
+      } else if (hash === '#regras') {
+        setShowDashboard(false)
       } else if (hash && hash !== '#account' && hash !== '#dashboard') {
-        // If clicking other links, go back to main page
         setShowDashboard(false)
       }
     }
@@ -234,6 +240,29 @@ function App() {
     }
   }, [isLoggedIn])
 
+  // Ao exibir a página principal com hash de seção, rolar até a seção
+  useEffect(() => {
+    if (showDashboard || showRegras || isMobile) return
+    const hash = window.location.hash
+    if (hash && mainRef.current) {
+      const el = document.querySelector(hash) as HTMLElement | null
+      if (el) scrollToSection(hash)
+    }
+  }, [showDashboard, showRegras, isMobile])
+
+  // If showing Regras page (hash #regras)
+  if (showRegras) {
+    return (
+      <div className="h-screen bg-dark-2 flex flex-col overflow-hidden">
+        <Header isLoggedIn={isLoggedIn} onDashboardClick={handleAccessDashboard} onScrollToSection={scrollToSection} />
+        <main className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden scroll-smooth bg-dark-2">
+          <Regras />
+          <Footer />
+        </main>
+      </div>
+    )
+  }
+
   // If showing dashboard, render it as a separate page
   if (showDashboard && isLoggedIn) {
     return (
@@ -241,6 +270,7 @@ function App() {
         <Header isLoggedIn={isLoggedIn} onDashboardClick={handleAccessDashboard} />
         <main className="flex-1 overflow-y-auto scroll-smooth bg-[#1A1A1A]">
           <Dashboard accountName={accountName} onLogout={handleLogout} />
+          <Footer />
         </main>
       </div>
     )
@@ -261,6 +291,7 @@ function App() {
           isLoggedIn={isLoggedIn}
           onAccessDashboard={handleAccessDashboard}
         />
+        <Footer onNavigate={scrollToSection} />
       </main>
       <div className="absolute top-0 left-0 right-0 z-50 pointer-events-none [&>*]:pointer-events-auto">
         <Header isLoggedIn={isLoggedIn} onDashboardClick={handleAccessDashboard} onScrollToSection={scrollToSection} />
