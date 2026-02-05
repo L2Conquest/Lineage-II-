@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 function InformacoesServidor() {
-  const [activeSection, setActiveSection] = useState('server-info')
+  const [activeSection, setActiveSection] = useState('rates')
 
   const sections = [
     { id: 'rates', label: 'Rates', icon: 'action227-1' },
@@ -90,7 +90,7 @@ function InformacoesServidor() {
                       />
                       <h4 className="font-cinzel text-lg font-bold text-white">EXP/SP x25</h4>
                     </div>
-                    <p className="text-sm text-[#B0B0B0]">x7 (without vote reward or vip)</p>
+                    <p className="text-sm text-[#B0B0B0]">x7 (without  vip)</p>
                   </div>
                   
                   <div className="bg-[#383838] p-4 rounded-lg transition-all">
@@ -102,7 +102,7 @@ function InformacoesServidor() {
                       />
                       <h4 className="font-cinzel text-lg font-bold text-white">Adena x5</h4>
                     </div>
-                    <p className="text-sm text-[#B0B0B0]">x3 (without vote reward or vip)</p>
+                    <p className="text-sm text-[#B0B0B0]">x3 (without  vip)</p>
                   </div>
                   
                   <div className="bg-[#383838] p-4 rounded-lg transition-all">
@@ -114,7 +114,7 @@ function InformacoesServidor() {
                       />
                       <h4 className="font-cinzel text-lg font-bold text-white">Drop x5</h4>
                     </div>
-                    <p className="text-sm text-[#B0B0B0]">x3 (without vote reward or vip)</p>
+                    <p className="text-sm text-[#B0B0B0]">x3 (without  vip)</p>
                   </div>
                   
                   <div className="bg-[#383838] p-4 rounded-lg transition-all">
@@ -126,7 +126,7 @@ function InformacoesServidor() {
                       />
                       <h4 className="font-cinzel text-lg font-bold text-white">Spoil x5</h4>
                     </div>
-                    <p className="text-sm text-[#B0B0B0]">x3 (without vote reward or vip)</p>
+                    <p className="text-sm text-[#B0B0B0]">x3 (without  vip)</p>
                   </div>
                 </div>
 
@@ -142,7 +142,7 @@ function InformacoesServidor() {
                         />
                         <h4 className="font-cinzel text-lg font-bold text-white">RB EXP/SP x10</h4>
                       </div>
-                      <p className="text-sm text-[#B0B0B0]">x7 (without vote reward or vip)</p>
+                      <p className="text-sm text-[#B0B0B0]">x7 (without  vip)</p>
                     </div>
                     
                     <div className="bg-[#383838] p-4 rounded-lg transition-all">
@@ -154,7 +154,7 @@ function InformacoesServidor() {
                         />
                         <h4 className="font-cinzel text-lg font-bold text-white">RB Drop x5</h4>
                       </div>
-                      <p className="text-sm text-[#B0B0B0]">x3 (without vote reward or vip)</p>
+                      <p className="text-sm text-[#B0B0B0]">x3 (without  vip)</p>
                     </div>
                     
                     <div className="bg-[#383838] p-4 rounded-lg transition-all">
