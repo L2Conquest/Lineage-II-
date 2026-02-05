@@ -79,94 +79,61 @@ function InformacoesServidor() {
                   </div>
                   <h3 className="font-cinzel text-3xl font-bold text-white">Server Rates</h3>
                 </div>
-                {/* Main Rates */}
+                {/* Main Rates - ícones e textos alinhados em coluna */}
                 <div className="grid md:grid-cols-4 gap-4 mb-8">
-                  <div className="bg-[#383838] p-4 rounded-lg transition-all">
-                    <div className="flex items-center gap-2 mb-2">
-                      <img 
-                        src="/icon/etc_recall_exp_scroll-1.png" 
-                        alt="EXP/SP"
-                        className="w-[41px] h-[41px]"
-                      />
-                      <h4 className="font-cinzel text-lg font-bold text-white">EXP/SP x25</h4>
+                  <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
+                    <img src="/icon/etc_recall_exp_scroll-1.png" alt="EXP/SP" className="w-[41px] h-[41px] flex-shrink-0" />
+                    <div className="flex flex-col min-w-0">
+                      <h4 className="font-cinzel text-lg font-bold text-white">EXP/SP x30</h4>
+                      <p className="text-sm text-[#B0B0B0]">x25 (without  vip)</p>
                     </div>
-                    <p className="text-sm text-[#B0B0B0]">x7 (without  vip)</p>
                   </div>
-                  
-                  <div className="bg-[#383838] p-4 rounded-lg transition-all">
-                    <div className="flex items-center gap-2 mb-2">
-                      <img 
-                        src="/icon/etc_adena_i00-1.png" 
-                        alt="Adena"
-                        className="w-[41px] h-[41px]"
-                      />
+                  <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
+                    <img src="/icon/etc_adena_i00-1.png" alt="Adena" className="w-[41px] h-[41px] flex-shrink-0" />
+                    <div className="flex flex-col min-w-0">
                       <h4 className="font-cinzel text-lg font-bold text-white">Adena x5</h4>
+                      <p className="text-sm text-[#B0B0B0]">x3 (without  vip)</p>
                     </div>
-                    <p className="text-sm text-[#B0B0B0]">x3 (without  vip)</p>
                   </div>
-                  
-                  <div className="bg-[#383838] p-4 rounded-lg transition-all">
-                    <div className="flex items-center gap-2 mb-2">
-                      <img 
-                        src="/icon/skill4270_3-1.png" 
-                        alt="Drop"
-                        className="w-[41px] h-[41px]"
-                      />
+                  <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
+                    <img src="/icon/skill4270_3-1.png" alt="Drop" className="w-[41px] h-[41px] flex-shrink-0" />
+                    <div className="flex flex-col min-w-0">
                       <h4 className="font-cinzel text-lg font-bold text-white">Drop x5</h4>
+                      <p className="text-sm text-[#B0B0B0]">x3 (without  vip)</p>
                     </div>
-                    <p className="text-sm text-[#B0B0B0]">x3 (without  vip)</p>
                   </div>
-                  
-                  <div className="bg-[#383838] p-4 rounded-lg transition-all">
-                    <div className="flex items-center gap-2 mb-2">
-                      <img 
-                        src="/icon/skill0254-1.png" 
-                        alt="Spoil"
-                        className="w-[41px] h-[41px]"
-                      />
+                  <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
+                    <img src="/icon/skill0254-1.png" alt="Spoil" className="w-[41px] h-[41px] flex-shrink-0" />
+                    <div className="flex flex-col min-w-0">
                       <h4 className="font-cinzel text-lg font-bold text-white">Spoil x5</h4>
+                      <p className="text-sm text-[#B0B0B0]">x3 (without  vip)</p>
                     </div>
-                    <p className="text-sm text-[#B0B0B0]">x3 (without  vip)</p>
                   </div>
                 </div>
 
-                {/* Raid Boss Rates */}
+                {/* Raid Boss Rates - ícones e textos alinhados em coluna */}
                 <div className="border-t border-[#383838] pt-6">
                   <div className="grid md:grid-cols-3 gap-4">
-                    <div className="bg-[#383838] p-4 rounded-lg transition-all">
-                      <div className="flex items-center gap-2 mb-2">
-                        <img 
-                          src="/icon/skillraid_0.png" 
-                          alt="RB EXP/SP"
-                          className="w-[41px] h-[41px]"
-                        />
+                    <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
+                      <img src="/icon/skillraid_0.png" alt="RB EXP/SP" className="w-[41px] h-[41px] flex-shrink-0" />
+                      <div className="flex flex-col min-w-0">
                         <h4 className="font-cinzel text-lg font-bold text-white">RB EXP/SP x10</h4>
+                        <p className="text-sm text-[#B0B0B0]">x7 (without  vip)</p>
                       </div>
-                      <p className="text-sm text-[#B0B0B0]">x7 (without  vip)</p>
                     </div>
-                    
-                    <div className="bg-[#383838] p-4 rounded-lg transition-all">
-                      <div className="flex items-center gap-2 mb-2">
-                        <img 
-                          src="/icon/skillraid_0.png" 
-                          alt="RB Drop"
-                          className="w-[41px] h-[41px]"
-                        />
+                    <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
+                      <img src="/icon/skillraid_0.png" alt="RB Drop" className="w-[41px] h-[41px] flex-shrink-0" />
+                      <div className="flex flex-col min-w-0">
                         <h4 className="font-cinzel text-lg font-bold text-white">RB Drop x5</h4>
+                        <p className="text-sm text-[#B0B0B0]">x3 (without  vip)</p>
                       </div>
-                      <p className="text-sm text-[#B0B0B0]">x3 (without  vip)</p>
                     </div>
-                    
-                    <div className="bg-[#383838] p-4 rounded-lg transition-all">
-                      <div className="flex items-center gap-2 mb-2">
-                        <img 
-                          src="/icon/skillraid_0.png" 
-                          alt="Epic RB Drop"
-                          className="w-[41px] h-[41px]"
-                        />
+                    <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
+                      <img src="/icon/skillraid_0.png" alt="Epic RB Drop" className="w-[41px] h-[41px] flex-shrink-0" />
+                      <div className="flex flex-col min-w-0">
                         <h4 className="font-cinzel text-lg font-bold text-white">Epic RB Drop x1</h4>
+                        <p className="text-sm text-[#B0B0B0]">No bonuses available</p>
                       </div>
-                      <p className="text-sm text-[#B0B0B0]">No bonuses available</p>
                     </div>
                   </div>
                 </div>
