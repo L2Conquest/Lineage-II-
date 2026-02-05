@@ -162,6 +162,13 @@ function App() {
       rafId = requestAnimationFrame(step)
     }
 
+    // Sincroniza target com a posição real quando o usuário interage com a barra de scroll (arrastar, setas)
+    const onMainScroll = () => {
+      const el = mainRef.current
+      if (el) targetScrollRef.current = el.scrollTop
+    }
+    main.addEventListener('scroll', onMainScroll, { passive: true })
+
     document.body.addEventListener('wheel', onWheel, { passive: false })
     document.body.addEventListener('touchstart', onTouchStart, { passive: true })
     document.body.addEventListener('touchmove', onTouchMove, { passive: false })
@@ -170,6 +177,7 @@ function App() {
     rafId = requestAnimationFrame(step)
 
     return () => {
+      main.removeEventListener('scroll', onMainScroll)
       document.body.removeEventListener('wheel', onWheel)
       document.body.removeEventListener('touchstart', onTouchStart)
       document.body.removeEventListener('touchmove', onTouchMove)

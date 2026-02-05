@@ -4,18 +4,14 @@ function InformacoesServidor() {
   const [activeSection, setActiveSection] = useState('server-info')
 
   const sections = [
-    { id: 'server-info', label: 'Server info', icon: 'action_partyunion-1' },
     { id: 'rates', label: 'Rates', icon: 'action227-1' },
     { id: 'features-changes', label: 'Features and changes', icon: 'action116-1' },
     { id: 'rb-respawn', label: 'RB Respawn', icon: 'Action052-1' },
     { id: 'quest-rates', label: 'Quest rates', icon: 'action007-1' },
-    { id: 'special-quests', label: 'Special Quests', icon: 'action058-1' },
     { id: 'soul-crystals', label: 'Soul Crystals', icon: 'action114-1' },
     { id: 'inspiration-books', label: 'Inspiration Books', icon: 'Action053-2' },
     { id: 'special-npcs', label: 'Special NPCS', icon: 'action064-1' },
     { id: 'olympiads', label: 'Olympiads', icon: 'action117-1' },
-    { id: 'sieges-clan-halls', label: 'Sieges & Clan Halls', icon: 'action049-1' },
-    { id: 'donations-services', label: 'Donations services', icon: 'action050-2' },
     { id: 'seven-signs', label: 'Seven Signs', icon: 'action045-1' },
     { id: 'enchant', label: 'Enchant', icon: 'action045-1' },
     { id: 'voice-commands', label: 'Voice Commands', icon: 'action045-1' },
@@ -36,7 +32,7 @@ function InformacoesServidor() {
       <div className="flex-shrink-0 py-3 sm:py-4 px-3 sm:px-4 relative z-10">
       </div>
       <div className="flex flex-1 min-h-0 container mx-auto px-3 sm:px-4 overflow-hidden relative z-10">
-        <div className="flex flex-col md:flex-row flex-1 min-h-0 max-w-7xl mx-auto gap-4 md:gap-6 mt-16 md:mt-20 overflow-hidden">
+        <div className="flex flex-col md:flex-row flex-1 min-h-0 w-full mx-auto gap-4 md:gap-6 mt-16 md:mt-20 overflow-hidden">
           {/* Sidebar */}
           <aside className="flex-shrink-0 w-full md:w-72 overflow-x-auto md:overflow-y-auto overflow-y-hidden font-cinzel">
             <div className="p-3 md:p-8 min-w-0">
@@ -67,59 +63,6 @@ function InformacoesServidor() {
 
             {/* Content - apenas o card selecionado, com transição */}
             <div className="informacoes-cards flex-1 min-h-0 min-w-0 relative p-3 sm:p-4 md:p-8 rounded-lg overflow-hidden font-inter">
-              {/* Server info */}
-              <div
-                id="server-info"
-                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'server-info' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
-              >
-                <div className="flex items-center gap-3 mb-6 bg-[#383838] p-4 rounded-lg">
-                  <div className="relative flex items-center justify-center">
-                    <div className="absolute w-[41px] h-[41px] bg-[#2A2A2A] rounded-full"></div>
-                    <img 
-                      src="/icon/action_partyunion-1.png" 
-                      alt="Server info"
-                      className="w-[41px] h-[41px] relative z-10"
-                    />
-                  </div>
-                  <h3 className="font-cinzel text-3xl font-bold text-white">Server info</h3>
-                </div>
-                <p className="text-[#B0B0B0] mb-6">Server time is: UTC +0</p>
-                <p className="text-[#CCCCCC] mb-8">
-                  Eternal is our main interlude midrate server <span className="text-[#FCB755] font-bold">without wipes</span>.
-                </p>
-                
-                <div className="bg-[#383838] p-4 rounded-lg mb-4">
-                  <h4 className="font-cinzel text-xl font-bold text-white">Aegis Eternal 2025 agenda</h4>
-                </div>
-                <div className="space-y-3 mb-8">
-                  <div className="bg-[#383838] p-4 rounded-lg">
-                    <p className="text-[#B0B0B0]">Winter server opening <span className="text-white">16 January 2026</span></p>
-                  </div>
-                  <div className="bg-[#383838] p-4 rounded-lg">
-                    <p className="text-[#B0B0B0]">Summer server opening <span className="text-white">10 July 2026</span></p>
-                  </div>
-                </div>
-                
-                <div className="bg-[#383838] p-4 rounded-lg mb-4">
-                  <h4 className="font-cinzel text-xl font-bold text-white">Aegis Eternal Interlude</h4>
-                </div>
-                <div className="text-[#B0B0B0] space-y-3 leading-relaxed">
-                  <p>
-                    Welcome to Aegis Eternal Interlude, a midrate server designed to provide an authentic Lineage 2 experience 
-                    with balanced progression and engaging gameplay.
-                  </p>
-                  <p>
-                    Our server features carefully tuned rates that allow for meaningful progression while maintaining the classic 
-                    Lineage 2 challenge. Experience the world of Aden with enhanced features and quality-of-life improvements 
-                    that make your journey more enjoyable.
-                  </p>
-                  <p>
-                    Join our community and embark on epic adventures, participate in sieges, compete in Olympiads, and explore 
-                    all the content that makes Lineage 2 Interlude one of the most beloved chronicles.
-                  </p>
-                </div>
-              </div>
-
               {/* Rates */}
               <div
                 id="rates"
@@ -134,7 +77,7 @@ function InformacoesServidor() {
                       className="w-[41px] h-[41px] relative z-10"
                     />
                   </div>
-                  <h3 className="font-cinzel text-3xl font-bold text-white">Rates</h3>
+                  <h3 className="font-cinzel text-3xl font-bold text-white">Server Rates</h3>
                 </div>
                 {/* Main Rates */}
                 <div className="grid md:grid-cols-4 gap-4 mb-8">
@@ -145,7 +88,7 @@ function InformacoesServidor() {
                         alt="EXP/SP"
                         className="w-[41px] h-[41px]"
                       />
-                      <h4 className="font-cinzel text-lg font-bold text-white">EXP/SP x10</h4>
+                      <h4 className="font-cinzel text-lg font-bold text-white">EXP/SP x25</h4>
                     </div>
                     <p className="text-sm text-[#B0B0B0]">x7 (without vote reward or vip)</p>
                   </div>
@@ -157,7 +100,7 @@ function InformacoesServidor() {
                         alt="Adena"
                         className="w-[41px] h-[41px]"
                       />
-                      <h4 className="font-cinzel text-lg font-bold text-white">Adena x4.5</h4>
+                      <h4 className="font-cinzel text-lg font-bold text-white">Adena x5</h4>
                     </div>
                     <p className="text-sm text-[#B0B0B0]">x3 (without vote reward or vip)</p>
                   </div>
@@ -169,7 +112,7 @@ function InformacoesServidor() {
                         alt="Drop"
                         className="w-[41px] h-[41px]"
                       />
-                      <h4 className="font-cinzel text-lg font-bold text-white">Drop x4.5</h4>
+                      <h4 className="font-cinzel text-lg font-bold text-white">Drop x5</h4>
                     </div>
                     <p className="text-sm text-[#B0B0B0]">x3 (without vote reward or vip)</p>
                   </div>
@@ -181,7 +124,7 @@ function InformacoesServidor() {
                         alt="Spoil"
                         className="w-[41px] h-[41px]"
                       />
-                      <h4 className="font-cinzel text-lg font-bold text-white">Spoil x4.5</h4>
+                      <h4 className="font-cinzel text-lg font-bold text-white">Spoil x5</h4>
                     </div>
                     <p className="text-sm text-[#B0B0B0]">x3 (without vote reward or vip)</p>
                   </div>
@@ -197,9 +140,9 @@ function InformacoesServidor() {
                           alt="RB EXP/SP"
                           className="w-[41px] h-[41px]"
                         />
-                        <h4 className="font-cinzel text-lg font-bold text-white">RB EXP/SP x5</h4>
+                        <h4 className="font-cinzel text-lg font-bold text-white">RB EXP/SP x10</h4>
                       </div>
-                      <p className="text-sm text-[#B0B0B0]">x3 (without vote reward or vip)</p>
+                      <p className="text-sm text-[#B0B0B0]">x7 (without vote reward or vip)</p>
                     </div>
                     
                     <div className="bg-[#383838] p-4 rounded-lg transition-all">
@@ -209,9 +152,9 @@ function InformacoesServidor() {
                           alt="RB Drop"
                           className="w-[41px] h-[41px]"
                         />
-                        <h4 className="font-cinzel text-lg font-bold text-white">RB Drop x3</h4>
+                        <h4 className="font-cinzel text-lg font-bold text-white">RB Drop x5</h4>
                       </div>
-                      <p className="text-sm text-[#B0B0B0]">x2 (without vote reward or vip)</p>
+                      <p className="text-sm text-[#B0B0B0]">x3 (without vote reward or vip)</p>
                     </div>
                     
                     <div className="bg-[#383838] p-4 rounded-lg transition-all">
@@ -257,14 +200,6 @@ function InformacoesServidor() {
                     <p className="text-[#B0B0B0]">Skill Sweeper Festival added to Scavenger.</p>
                   </div>
                   <div className="flex items-start gap-3">
-                    <img src="/icon/skill1258-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
-                    <p className="text-[#B0B0B0]">Healing skills does not work on Raid Boss or Epic Boss.</p>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <img src="/icon/skill1409_0.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
-                    <p className="text-[#B0B0B0]">Cleanse doesn't work in Raid Boss or Epic Boss</p>
-                  </div>
-                  <div className="flex items-start gap-3">
                     <img src="/icon/skill1056-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
                     <p className="text-[#B0B0B0]">Cancel (all skills with cancel effect), removes buffs for 10 seconds, then the buffs return.</p>
                   </div>
@@ -283,18 +218,6 @@ function InformacoesServidor() {
                   <div className="flex items-start gap-3">
                     <img src="/icon/skill3123_0.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
                     <p className="text-[#B0B0B0]">Item Skill: Wild Magic passive: +100% → +50%</p>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <img src="/icon/skill0018_0.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
-                    <p className="text-[#B0B0B0]">Agression reuse time will depend on attack speed (doesn't apply in olympiad)</p>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <img src="/icon/skill0028_0.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
-                    <p className="text-[#B0B0B0]">Aura Hate reuse time will depend on attack speed (doesn't apply in olympiad)</p>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <img src="/icon/skill1287_0.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
-                    <p className="text-[#B0B0B0]">Seed of wind, water and fire can only be casted on party or CC members</p>
                   </div>
                   <div className="flex items-start gap-3">
                     <img src="/icon/skill1417_0.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
@@ -442,11 +365,9 @@ function InformacoesServidor() {
                 <div className="grid md:grid-cols-2 gap-4 mb-8">
                   <div className="bg-[#383838] p-4 rounded-lg">
                     <h4 className="font-cinzel text-lg font-bold text-white mb-2">Common Raids</h4>
-                    <p className="text-[#B0B0B0]">18h + 30m random</p>
                   </div>
                   <div className="bg-[#383838] p-4 rounded-lg">
                     <h4 className="font-cinzel text-lg font-bold text-white mb-2">Sub class Raids</h4>
-                    <p className="text-[#B0B0B0]">8h + 30m random</p>
                   </div>
                 </div>
 
@@ -456,7 +377,6 @@ function InformacoesServidor() {
                     <img src="/icon/Frame-47090.png" alt="Barakiel" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 p-4 flex flex-col justify-between">
                       <h4 className="font-cinzel text-lg font-bold text-white">Barakiel</h4>
-                      <p className="text-sm text-white">6h + 15min. random</p>
                     </div>
                   </div>
 
@@ -465,7 +385,6 @@ function InformacoesServidor() {
                     <div className="absolute inset-0 p-4 flex flex-col justify-between">
                       <h4 className="font-cinzel text-lg font-bold text-white">Anakim/Lilith</h4>
                       <p className="text-sm text-white mb-1">(only one appears depending wich team win seven signs)</p>
-                      <p className="text-sm text-white">18h + 30m random</p>
                     </div>
                   </div>
 
@@ -474,7 +393,7 @@ function InformacoesServidor() {
                     <div className="absolute inset-0 p-4 flex flex-col justify-between">
                       <h4 className="font-cinzel text-lg font-bold text-white">Ketra's Chief Brakki</h4>
                       <p className="text-sm text-white mb-1">(ls/enchants/bog/buff book, A/S items drop)</p>
-                      <p className="text-sm text-white">Every 4 hours (from HH:00 to HH:15)</p>
+
                     </div>
                   </div>
 
@@ -483,7 +402,7 @@ function InformacoesServidor() {
                     <div className="absolute inset-0 p-4 flex flex-col justify-between">
                       <h4 className="font-cinzel text-lg font-bold text-white">Varka's Chief Horus</h4>
                       <p className="text-sm text-white mb-1">(ls/enchants/bog/buff book, A/S items drop)</p>
-                      <p className="text-sm text-white">Every 4 hours (from HH:00 to HH:15)</p>
+
                     </div>
                   </div>
 
@@ -492,7 +411,7 @@ function InformacoesServidor() {
                     <div className="absolute inset-0 p-4 flex flex-col justify-between">
                       <h4 className="font-cinzel text-lg font-bold text-white">Ember</h4>
                       <p className="text-sm text-white mb-1">(ls/enchants/bog/buff book, A/S items drop)</p>
-                      <p className="text-sm text-white">Every 4 hours (from HH:00 to HH:15)</p>
+
                     </div>
                   </div>
 
@@ -501,7 +420,7 @@ function InformacoesServidor() {
                     <div className="absolute inset-0 p-4 flex flex-col justify-between">
                       <h4 className="font-cinzel text-lg font-bold text-white">Cherub Galaxia</h4>
                       <p className="text-sm text-white mb-1">(ls/enchants/bog/buff book, A/S items drop)</p>
-                      <p className="text-sm text-white">Every 4 hours (from HH:00 to HH:15)</p>
+
                     </div>
                   </div>
                 </div>
@@ -524,24 +443,24 @@ function InformacoesServidor() {
                     <div className="relative bg-[#383838] rounded-lg overflow-hidden" style={{ height: '122px' }}>
                       <img src="/icon/Frame-47090-1.png" alt="Queen Ant" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                        <h4 className="font-cinzel text-lg font-bold text-white">Queen Ant (lvl 80)</h4>
-                        <p className="text-sm text-white">Monday to Friday: 18:30 - 18:45</p>
+                        <h4 className="font-cinzel text-lg font-bold text-white">Queen Ant (lvl 40)</h4>
+
                       </div>
                     </div>
 
                     <div className="relative bg-[#383838] rounded-lg overflow-hidden" style={{ height: '122px' }}>
                       <img src="/icon/Frame-47088-1.png" alt="Core" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                        <h4 className="font-cinzel text-lg font-bold text-white">Core (lvl 80)</h4>
-                        <p className="text-sm text-white">Monday to Friday 19:00 - 19:15</p>
+                        <h4 className="font-cinzel text-lg font-bold text-white">Core (lvl 50)</h4>
+
                       </div>
                     </div>
 
                     <div className="relative bg-[#383838] rounded-lg overflow-hidden" style={{ height: '122px' }}>
                       <img src="/icon/Frame-47089-1.png" alt="Orfen" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                        <h4 className="font-cinzel text-lg font-bold text-white">Orfen (lvl 80)</h4>
-                        <p className="text-sm text-white">Monday to Friday 19:45 - 20:00</p>
+                        <h4 className="font-cinzel text-lg font-bold text-white">Orfen (lvl 50)</h4>
+
                       </div>
                     </div>
 
@@ -549,7 +468,7 @@ function InformacoesServidor() {
                       <img src="/icon/Frame-47092-1.png" alt="Baium" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 p-4 flex flex-col justify-between">
                         <h4 className="font-cinzel text-lg font-bold text-white">Baium (lvl 80)</h4>
-                        <p className="text-sm text-white">Saturday 20:00 – 21:00</p>
+
                       </div>
                     </div>
 
@@ -557,7 +476,6 @@ function InformacoesServidor() {
                       <img src="/icon/Frame-47093-1.png" alt="Antharas" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 p-4 flex flex-col justify-between">
                         <h4 className="font-cinzel text-lg font-bold text-white">Antharas (lvl 80)</h4>
-                        <p className="text-sm text-white">Every 2 Sundays (alternating with Valakas) 20:00 – 21:00</p>
                       </div>
                     </div>
 
@@ -565,7 +483,6 @@ function InformacoesServidor() {
                       <img src="/icon/Frame-47091-2.png" alt="Valakas" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 p-4 flex flex-col justify-between">
                         <h4 className="font-cinzel text-lg font-bold text-white">Valakas (lvl 85)</h4>
-                        <p className="text-sm text-white">Every 2 Sundays (alternating with Antharas) 20:00 – 21:00</p>
                       </div>
                     </div>
 
@@ -573,7 +490,6 @@ function InformacoesServidor() {
                       <img src="/icon/Frame-47091-1-1.png" alt="Zaken" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 p-4 flex flex-col justify-between">
                         <h4 className="font-cinzel text-lg font-bold text-white">Zaken (lvl 80)</h4>
-                        <p className="text-sm text-white">Monday, Wednesday and Friday 19:00 - 19:15</p>
                       </div>
                     </div>
 
@@ -582,7 +498,6 @@ function InformacoesServidor() {
                       <div className="absolute inset-0 p-4 flex flex-col justify-between">
                         <h4 className="font-cinzel text-lg font-bold text-white">Frintezza (lvl 85)</h4>
                         <p className="text-sm text-white mb-1">Need CC of 4 party and 7 people in each party min to join the lair, max is 5 party of 9 people each</p>
-                        <p className="text-sm text-white">Monday, Wednesday and Friday 19:45 - 20:00</p>
                       </div>
                     </div>
                   </div>
@@ -611,54 +526,6 @@ function InformacoesServidor() {
                   <h3 className="font-cinzel text-3xl font-bold text-white">Quest rates</h3>
                 </div>
 
-                {/* Craft */}
-                <div className="pb-6 mb-6 border-b border-[#404040]">
-                  <h4 className="font-cinzel text-xl font-bold text-[#FCB755] mb-4">Craft</h4>
-                  
-                  <div className="mb-4">
-                    <h5 className="text-[#CCCCCC] font-semibold mb-2">Weapon recipes:</h5>
-                    <div className="flex items-start gap-3 mb-2">
-                      <img src="/icon/etc_recipe_black_i00-2.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
-                      <ul className="text-[#B0B0B0] list-disc list-inside space-y-1">
-                        <li>Relics of the Old Empire <span className="font-bold text-white">x1</span></li>
-                        <li>Gather the Flames <span className="font-bold text-white">x1</span></li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="mb-4">
-                    <h5 className="text-[#CCCCCC] font-semibold mb-2">Armor recipes:</h5>
-                    <div className="flex items-start gap-3 mb-2">
-                      <img src="/icon/etc_recipe_black_i00-2.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
-                      <ul className="text-[#B0B0B0] list-disc list-inside space-y-1">
-                        <li>Alliance with Varka Silenos <span className="font-bold text-white">x1</span> (if you don't last hit the raid when doing alliance level 4 and 5 you will get a fragment, with 15 fragments you automatically get the quest item to fininsh the quest.).</li>
-                        <li>Alliance with Ketra Orcs <span className="font-bold text-white">x1</span> (if you don't last hit the raid when doing alliance level 4 and 5 you will get a fragment, with 15 fragments you automatically get the quest item to fininsh the quest.).</li>
-                        <li>War with Ketra <span className="font-bold text-white">x1</span></li>
-                        <li>War with Varka <span className="font-bold text-white">x1</span></li>
-                      </ul>
-                    </div>
-                    <div className="flex items-start gap-3 mb-2">
-                      <img src="/icon/etc_recipe_violet_i00-2.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
-                      <ul className="text-[#B0B0B0] list-disc list-inside space-y-1">
-                        <li>Gather the Exploration of the Giants' Cave Part 1 <span className="font-bold text-white">x1</span></li>
-                        <li>Exploration of the Giants' Cave Part 2 <span className="font-bold text-white">x1</span></li>
-                        <li>Whispers of Dream part 2 <span className="font-bold text-white">x2</span></li>
-                        <li>Legacy of Insolence <span className="font-bold text-white">x1</span></li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="mb-4">
-                    <h5 className="text-[#CCCCCC] font-semibold mb-2">Jewelry recipes:</h5>
-                    <div className="flex items-start gap-3 mb-2">
-                      <img src="/icon/etc_recipe_black_i00-2.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
-                      <ul className="text-[#B0B0B0] list-disc list-inside space-y-1">
-                        <li>The Finest Food <span className="font-bold text-white">x1</span></li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
                 {/* Resources quests */}
                 <div className="border-b border-[#404040] pt-6 pb-6 mb-6">
                   <h4 className="font-cinzel text-xl font-bold text-[#FCB755] mb-4">Resources quests</h4>
@@ -667,34 +534,6 @@ function InformacoesServidor() {
                     <ul className="text-[#B0B0B0] list-disc list-inside space-y-1">
                       <li>The Zero Hour <span className="font-bold text-white">x2</span></li>
                       <li>Golden Ram Mercenary <span className="font-bold text-white">x2</span></li>
-                    </ul>
-                  </div>
-                  <div className="flex items-start gap-3 mb-2">
-                    <img src="/icon/etc_gem_black_i00-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
-                    <ul className="text-[#B0B0B0] list-disc list-inside space-y-1">
-                      <li>An Ice Merchant dream <span className="font-bold text-white">x2</span></li>
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Quests for fabric */}
-                <div className="border-b border-[#404040] pt-6 pb-6 mb-6">
-                  <h4 className="font-cinzel text-xl font-bold text-[#FCB755] mb-4">Quests for fabric</h4>
-                  <div className="flex items-start gap-3 mb-2">
-                    <img src="/icon/etc_leather_gray_i00-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
-                    <ul className="text-[#B0B0B0] list-disc list-inside space-y-1">
-                      <li>Whispers of Dream part 1 <span className="font-bold text-white">x1</span></li>
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Beast farm */}
-                <div className="border-b border-[#404040] pt-6 pb-6 mb-6">
-                  <h4 className="font-cinzel text-xl font-bold text-[#FCB755] mb-4">Beast farm</h4>
-                  <div className="flex items-start gap-3 mb-2">
-                    <img src="/icon/etc_pouch_yellow_i00-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
-                    <ul className="text-[#B0B0B0] list-disc list-inside space-y-1">
-                      <li>Delicious Top Choice Meat <span className="font-bold text-white">x2</span></li>
                     </ul>
                   </div>
                 </div>
@@ -765,30 +604,6 @@ function InformacoesServidor() {
                   </div>
                 </div>
               </div>
-
-              {/* Special Quests */}
-              <div
-                id="special-quests"
-                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'special-quests' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
-              >
-                <div className="flex items-center gap-3 mb-6 bg-[#383838] p-4 rounded-lg">
-                  <div className="relative flex items-center justify-center">
-                    <div className="absolute w-[41px] h-[41px] bg-[#2A2A2A] rounded-full"></div>
-                    <img 
-                      src="/icon/action058-1.png" 
-                      alt="Special Quests"
-                      className="w-[41px] h-[41px] relative z-10"
-                    />
-                  </div>
-                  <h3 className="font-cinzel text-3xl font-bold text-white">Mission System
-                  </h3>
-                </div>
-                <h5 className="text-[#CCCCCC] font-semibold mb-2">Daily and Weekly missions
-               :</h5>
-
-                <p className="text-[#B0B0B0]">You can earn valuable rewards by completing missions every day. Some missions are PVP related while others are PVE. There are some missions about particiaption in olympiads, sieges and epic bosses too.</p>
-              </div>
-
               {/* Soul Crystals */}
               <div
                 id="soul-crystals"
@@ -903,229 +718,15 @@ function InformacoesServidor() {
                   </div>
                 </div>
                 <div className="space-y-3 text-[#B0B0B0] mb-6">
-                  <p><span className="text-[#CCCCCC]">First cycle starts:</span> <span className="font-bold text-white">February 9th</span></p>
-                  <p><span className="text-[#CCCCCC]">Period:</span> <span className="font-bold text-white">Monday - Friday from 20:30 to 21:30</span></p>
-                  <p><span className="text-[#CCCCCC]">Limit of Combats:</span> <span className="font-bold text-white">15 per day</span></p>
+                  <p><span className="text-[#CCCCCC]">First cycle starts:</span> <span className="font-bold text-white">01/05</span></p>
+                  <p><span className="text-[#CCCCCC]">Period:</span> <span className="font-bold text-white">Segunda, Quarta e Sábado</span></p>
+                  <p><span className="text-[#CCCCCC]">Limit of Combats:</span> <span className="font-bold text-white">20 per day</span></p>
                   <p><span className="text-[#CCCCCC]">Daily Mission:</span> <span className="text-white">Reward for participate in 10 combats (win or lose)</span></p>
+                  <p><span className="text-[#CCCCCC]">Limite Enchant Olly:</span> <span className="text-white">+8</span></p>
                 </div>
                 <div className="border-t border-[#404040] pt-6">
-                  <div className="flex items-center gap-2">
-                    <img src="/icon/accessory_crown_i00_0.png" alt="" className="w-[35px] h-[35px] flex-shrink-0" />
-                    <div>
-                      <p className="font-bold text-white">First Heros</p>
-                      <p className="text-sm text-[#A0A0A0]">February 16th</p>
-                    </div>
-                  </div>
                 </div>
               </div>
-
-              {/* Sieges & Clan Halls */}
-              <div
-                id="sieges-clan-halls"
-                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'sieges-clan-halls' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
-              >
-                <div className="flex items-center gap-3 mb-6 bg-[#383838] p-4 rounded-lg">
-                  <div className="relative flex items-center justify-center">
-                    <div className="absolute w-[41px] h-[41px] bg-[#2A2A2A] rounded-full"></div>
-                    <img 
-                      src="/icon/action049-1.png" 
-                      alt="Sieges & Clan Halls"
-                      className="w-[41px] h-[41px] relative z-10"
-                    />
-                  </div>
-                  <h3 className="font-cinzel text-3xl font-bold text-white">Sieges and Clan Halls</h3>
-                </div>
-
-                {/* First sieges */}
-                <div className="mb-6">
-                  <h4 className="font-cinzel text-xl font-bold text-white mb-2">First sieges</h4>
-                  <p className="text-[#A0A0A0] text-sm mb-3">January 25th</p>
-                  <ul className="text-[#B0B0B0] list-disc list-inside space-y-1">
-                    <li>January 25th: Rune (A), Gludio (B) at 18:00 UTC</li>
-                    <li>February 1st: Goddard (A), Dion (B), Oren (B) at 18:00 UTC</li>
-                    <li>February 8th: Giran (A), Innadril (B), Schuttgart (B) at 18:00 UTC</li>
-                    <li>February 15th: Aden (S) at 18:00 UTC</li>
-                  </ul>
-                </div>
-                <div className="border-t border-[#404040] pt-6 pb-6 mb-6">
-                  <h4 className="font-cinzel text-xl font-bold text-white mb-3">Clan Hall bids and Clan Hall Sieges</h4>
-                  <ul className="text-[#B0B0B0] list-disc list-inside space-y-1">
-                    <li>First bids for Clan halls on January 26th</li>
-                    <li>Devastated Castle: Mondays at 17:00</li>
-                    <li>Fortress of the Dead: Tuesdays at 21:00</li>
-                    <li>Bandit Stronghold: Wednesdays at 17:00</li>
-                    <li>Wild Beast Reserve: Thursdays at 18:00</li>
-                    <li>Fortress of Resistance: Fridays at 17:00</li>
-                    <li>Rainbow Springs Chateau: Fridays at 21:00</li>
-                  </ul>
-                </div>
-
-                {/* Rewards for conquering castles */}
-                <div className="mb-6 flex flex-col md:flex-row gap-4 md:gap-8 items-center md:items-center">
-                  <div className="flex-shrink-0 md:self-center">
-                    <h4 className="font-cinzel text-2xl font-bold text-white text-center md:text-left">Rewards</h4>
-                    <p className="text-[#A0A0A0] mt-1 text-center md:text-left">for conquering castles!</p>
-                  </div>
-                  <div className="flex-1 flex flex-col gap-3 min-w-0 max-w-full">
-                    <div className="relative rounded-lg overflow-hidden w-full aspect-[785/135] max-h-[135px] bg-cover bg-center shrink-0" style={{ backgroundImage: 'url(/icon/Frame-47094-1.png)' }}>
-                      <div className="relative p-3 flex flex-col justify-center h-full">
-                        <p className="font-bold text-white text-base">B grade Castles</p>
-                        <div className="flex items-center gap-2 mt-1">
-                          <img src="/icon/etc_coin_of_fair_i00-1.png" alt="" className="w-6 h-6 flex-shrink-0" />
-                          <span className="text-white font-bold text-sm">25,000</span>
-                          <span className="text-[#CCCCCC] text-sm">Festival Adena</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="relative rounded-lg overflow-hidden w-full aspect-[785/135] max-h-[135px] bg-cover bg-center shrink-0" style={{ backgroundImage: 'url(/icon/Frame-47095.png)' }}>
-                      <div className="relative p-3 flex flex-col justify-center h-full">
-                        <p className="font-bold text-white text-base">A grade Castles</p>
-                        <div className="flex items-center gap-2 mt-1">
-                          <img src="/icon/etc_coin_of_fair_i00-1.png" alt="" className="w-6 h-6 flex-shrink-0" />
-                          <span className="text-white font-bold text-sm">100,000</span>
-                          <span className="text-[#CCCCCC] text-sm">Festival Adena</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="relative rounded-lg overflow-hidden w-full aspect-[785/135] max-h-[135px] bg-cover bg-center shrink-0" style={{ backgroundImage: 'url(/icon/Frame-47096.png)' }}>
-                      <div className="relative p-3 flex flex-col justify-center h-full">
-                        <p className="font-bold text-white text-base">S Grade Castles</p>
-                        <div className="flex items-center gap-2 mt-1">
-                          <img src="/icon/etc_coin_of_fair_i00-1.png" alt="" className="w-6 h-6 flex-shrink-0" />
-                          <span className="text-white font-bold text-sm">250,000</span>
-                          <span className="text-[#CCCCCC] text-sm">Festival Adena</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Castle Blacksmith NPC - Exchange */}
-                <div className="border-t border-[#404040] pt-6 pb-6 mb-6">
-                  <p className="text-white mb-6">You can exchange Festival Adena<br />in the Castle Blacksmith NPC for valuable items:</p>
-                  <div className="flex flex-col md:flex-row gap-6 items-center md:items-start">
-                    <div className="flex-shrink-0">
-                      <img 
-                        src="/icon/7288636a-602d-472d-97ca-0ff11f07b785_waifu2x_art_noise1_scale-1.png" 
-                        alt="Castle Blacksmith NPC" 
-                        className="max-w-[200px] h-auto object-contain"
-                      />
-                    </div>
-                    <div className="flex-1 space-y-4">
-                      <div className="flex items-start gap-3">
-                        <img src="/icon/etc_raid_f_i00-1.png" alt="" className="w-10 h-10 flex-shrink-0 mt-0.5" />
-                        <div>
-                          <p className="font-bold text-white">5,000 Festival Adena</p>
-                          <p className="text-[#B0B0B0]">Clan Skill Eggs</p>
-                        </div>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <img src="/icon/etc_blessed_scrl_of_ench_wp_s_i05-1.png" alt="" className="w-10 h-10 flex-shrink-0 mt-0.5" />
-                        <div>
-                          <p className="font-bold text-white">From 10,000 to 25,000 Festival Adena</p>
-                          <p className="text-[#B0B0B0]">Blessed Enchants (A/S)</p>
-                        </div>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <img src="/icon/etc_mineral_unique_i03-2.png" alt="" className="w-10 h-10 flex-shrink-0 mt-0.5" />
-                        <div>
-                          <p className="font-bold text-white">From 1,000 to 5,000 Festival Adena</p>
-                          <p className="text-[#B0B0B0]">Life Stones (normal, mid, high, top):</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Info note */}
-                <div className="flex items-center gap-2 p-3 rounded-lg bg-[#383838]">
-                  <img src="/icon/info.png" alt="" className="w-6 h-6 flex-shrink-0" />
-                  <p className="text-[#B0B0B0] text-sm">Every Sunday some castles will be available for siege, the full rotation lasts 4 weeks.</p>
-                </div>
-              </div>
-
-              {/* Donations Services */}
-              <div
-                id="donations-services"
-                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'donations-services' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
-              >
-                <div className="flex items-center gap-3 mb-6 bg-[#383838] p-4 rounded-lg">
-                  <div className="relative flex items-center justify-center">
-                    <div className="absolute w-[41px] h-[41px] bg-[#2A2A2A] rounded-full"></div>
-                    <img 
-                      src="/icon/action050-2.png" 
-                      alt="Donations services"
-                      className="w-[41px] h-[41px] relative z-10"
-                    />
-                  </div>
-                  <h3 className="font-cinzel text-3xl font-bold text-white">Donations services</h3>
-                </div>
-
-                {/* Character options */}
-                <div className="flex flex-col md:flex-row gap-4 md:gap-6 pb-6 mb-6 border-b border-[#404040]">
-                  <div className="flex items-start gap-3 flex-shrink-0 md:w-48">
-                    <img src="/icon/etc_complete_statue_i00-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
-                    <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Character options</h4>
-                  </div>
-                  <ul className="text-[#B0B0B0] list-disc list-inside space-y-2 flex-1 min-w-0">
-                    <li><span className="font-bold text-white">Vip 9€ 30 days:</span> increases rates, but you can vote for server and have the same bonus for <span className="text-[#FCB755] font-bold">FREE</span></li>
-                    <li><span className="font-bold text-white">Change name 5€</span></li>
-                    <li><span className="font-bold text-white">Change sex 5€</span></li>
-                    <li><span className="font-bold text-white">200 recs 5€</span></li>
-                    <li><span className="font-bold text-white">Change pet name 5€</span></li>
-                  </ul>
-                </div>
-
-                {/* Clan options */}
-                <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-6 pb-6 mb-6 border-b border-[#404040]">
-                  <div className="flex items-start gap-3 flex-shrink-0 md:w-48">
-                    <img src="/icon/skill0391-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
-                    <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Clan options</h4>
-                  </div>
-                  <ul className="text-[#B0B0B0] list-disc list-inside space-y-2 flex-1 min-w-0">
-                    <li><span className="font-bold text-white">Change alliance name 5€</span></li>
-                    <li><span className="font-bold text-white">Change clan name 5€</span></li>
-                    <li><span className="font-bold text-white">Change clan leader 5€</span></li>
-                  </ul>
-                </div>
-
-                {/* Cosmetics */}
-                <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-6 pb-6 mb-6 border-b border-[#404040]">
-                  <div className="flex items-start gap-3 flex-shrink-0 md:w-48">
-                    <img src="/icon/accessary_scar_i00-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Cosmetics:</h4>
-                      <p className="text-sm text-[#A0A0A0] mt-0.5">(only visual, no stat bonus)</p>
-                    </div>
-                  </div>
-                  <ul className="text-[#B0B0B0] list-disc list-inside space-y-2 flex-1 min-w-0">
-                    <li><span className="font-bold text-white">Title Color: 5€, 9€</span> (depending of the color)</li>
-                    <li><span className="font-bold text-white">Hair accesories: 5€, 9€ y 14€</span> (common, rare, epic)</li>
-                    <li><span className="font-bold text-white">Capes: 9€, 14€</span> (common, rare)</li>
-                    <li><span className="font-bold text-white">Mounts: 14€</span> mounts will work like strider, no speed skill not additional bonus.</li>
-                    <li><span className="font-bold text-white">Costumes/Suits: 9€, 14€</span></li>
-                  </ul>
-                </div>
-
-                {/* Quests */}
-                <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-6 mb-0">
-                  <div className="flex items-start gap-3 flex-shrink-0 md:w-48">
-                    <img src="/icon/etc_letter_envelope_i00-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Quests:</h4>
-                      <p className="text-sm text-[#A0A0A0] mt-0.5">(all this quest can be done for free, all quest has increased rates to make them easier, but if someone feel lazy about doing it you can buy some of them)</p>
-                    </div>
-                  </div>
-                  <ul className="text-[#B0B0B0] list-disc list-inside space-y-2 flex-1 min-w-0">
-                    <li><span className="font-bold text-white">3rd class quest: 9€</span></li>
-                    <li><span className="font-bold text-white">Subclass: 14€</span> (available from 2nd day of server)</li>
-                    <li><span className="font-bold text-white">Nobless (caradine letter, need to kill barakiel): 14€</span> (available from 2nd day of server)</li>
-                    <li><span className="font-bold text-white">Pk scroll (removes 5 pk): 5€</span></li>
-                    <li><span className="font-bold text-white">Portal stone, Floating Stone, Blood Fabric, Magic Field Removal Scroll: 5€</span> (x5 items)</li>
-                  </ul>
-                </div>
-              </div>
-
               {/* Seven Signs */}
               <div
                 id="seven-signs"
@@ -1169,10 +770,9 @@ function InformacoesServidor() {
                 <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-6 pb-6 mb-6 border-b border-[#404040]">
                   <div className="flex-shrink-0 md:w-40">
                     <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Dawn or Dusk NPCs</h4>
-                    <p className="text-sm text-[#A0A0A0] mt-0.5">from monday to friday</p>
                   </div>
                   <div className="text-[#B0B0B0] flex-1 min-w-0">
-                    <p>To be able to join catacombs and necropolis you need to register in the <span className="font-bold text-white">Dawn or Dusk NPCs</span></p>
+                    <p>To be able to join catacombs and necropolis you need to register in the <span className="font-bold text-white">Dawn or Dusk NPCs</span> from monday to friday</p>
                   </div>
                 </div>
 
@@ -1180,22 +780,10 @@ function InformacoesServidor() {
                 <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-6 pb-6 mb-6 border-b border-[#404040]">
                   <div className="flex-shrink-0 md:w-40">
                     <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Mammon NPCs</h4>
-                    <p className="text-sm text-[#A0A0A0] mt-0.5">from Friday to Monday</p>
                   </div>
                   <div className="text-[#B0B0B0] flex-1 min-w-0">
-                    <p>in Giran Town and all players will be able to use it regardless of the 7s results.</p>
+                    <p>in Giran Town and all players will be able to use it regardless of the 7s results from Friday to Monday.</p>
                   </div>
-                </div>
-
-                {/* Info note */}
-                <div className="flex items-start gap-2 pt-6">
-                  <img src="/icon/info.png" alt="" className="w-6 h-6 flex-shrink-0 mt-0.5" />
-                  <ul className="text-[#B0B0B0] text-sm list-disc list-inside space-y-1">
-                    <li>Necropolis and catacombs open on Monday January 19th</li>
-                    <li>First mammon appears on Friday January 23th but it won&apos;t offer A/S grade services.</li>
-                    <li>A grade mammon services will be available from January 30th.</li>
-                    <li>S grade mammon services will be available from February 13th.</li>
-                  </ul>
                 </div>
               </div>
 
@@ -1219,33 +807,33 @@ function InformacoesServidor() {
                 {/* Warrior weapons */}
                 <div className="flex flex-col md:flex-row gap-4 md:gap-6 pb-6 mb-6 border-b border-[#404040]">
                   <div className="flex items-start gap-3 flex-shrink-0 md:w-48">
-                    <img src="/icon/weapon_heavens_divider_i00-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
+                    <img src="/icon/weapon_sword_of_ipos_i00.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
                     <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Warrior weapons:</h4>
                   </div>
                   <ul className="text-[#B0B0B0] list-disc list-inside space-y-2 flex-1 min-w-0">
                     <li>From <span className="font-bold text-white">+0 to +3</span>: 100 %</li>
-                    <li>From <span className="font-bold text-white">+3 to +15</span>: 70 %</li>
-                    <li>From <span className="font-bold text-white">+15 to +16</span>: 35 %</li>
+                    <li>From <span className="font-bold text-white">+3 to +8</span>: 50 %</li>
+                    <li>From <span className="font-bold text-white">+15 to +12</span>: 30 %</li>
                   </ul>
                 </div>
 
                 {/* Mage weapons */}
                 <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-6 pb-6 mb-6 border-b border-[#404040]">
                   <div className="flex items-start gap-3 flex-shrink-0 md:w-48">
-                    <img src="/icon/weapon_arcana_mace_i00-2.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
+                    <img src="/icon/weapon_crystal_of_deamon_i00.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
                     <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Mage weapons:</h4>
                   </div>
                   <ul className="text-[#B0B0B0] list-disc list-inside space-y-2 flex-1 min-w-0">
                     <li>From <span className="font-bold text-white">+0 to +3</span>: 100 %</li>
-                    <li>From <span className="font-bold text-white">+3 to +15</span>: 40 %</li>
-                    <li>From <span className="font-bold text-white">+15 to +16</span>: 20 %</li>
+                    <li>From <span className="font-bold text-white">+3 to +8</span>: 40 %</li>
+                    <li>From <span className="font-bold text-white">+15 to +12</span>: 20 %</li>
                   </ul>
                 </div>
 
                 {/* Armors (full body) */}
                 <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-6 pb-6 mb-6 border-b border-[#404040]">
                   <div className="flex items-start gap-3 flex-shrink-0 md:w-48">
-                    <img src="/icon/armor_t77_ul_i00-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
+                    <img src="/icon/armor_t77_ul_i00.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
                     <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Armors (full body):</h4>
                   </div>
                   <ul className="text-[#B0B0B0] list-disc list-inside space-y-2 flex-1 min-w-0">

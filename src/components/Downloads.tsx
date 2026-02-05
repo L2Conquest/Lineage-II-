@@ -8,17 +8,17 @@ function Downloads() {
         aria-hidden
       />
       <div className="container relative z-10 mx-auto px-4 sm:px-6 w-full h-full">
-        <div className="flex flex-col items-end justify-center h-full min-h-0">
+        <div className="flex flex-col items-center justify-center h-full min-h-0">
 
-          {/* Conteúdo - à direita */}
-          <div className="flex flex-col items-end w-full max-w-2xl">
+          {/* Conteúdo centralizado - deslocado 200px à direita */}
+          <div className="flex flex-col items-center w-full max-w-2xl ml-[400px]">
             {/* Título */}
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold text-right mb-6 sm:mb-8 md:mb-12 text-white">
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold text-center w-full mb-6 sm:mb-8 md:mb-12 text-white">
               Install Aegis
             </h2>
             
             {/* Botões de download */}
-            <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full sm:w-auto sm:justify-end">
+            <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full sm:w-auto justify-center">
             <a
               href="#"
               className="flex-1 bg-dark-2 border-2 border-white/30 rounded-lg p-6 hover:border-white hover:bg-dark-3 transition-all text-center group"
