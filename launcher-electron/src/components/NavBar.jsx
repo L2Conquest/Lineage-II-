@@ -1,4 +1,6 @@
 import React from 'react';
+import WindowControls from './WindowControls';
+import SettingsButton from './SettingsButton';
 
 const NAV_ITEMS = [
   { label: 'News', href: '#' },
@@ -6,26 +8,29 @@ const NAV_ITEMS = [
   { label: 'Discord', href: '#' },
 ];
 
-function NavBar() {
+function NavBar({ onOpenSettings }) {
   return (
-    <header className="launcher-header">
-      <nav className="launcher-nav">
-        {NAV_ITEMS.map(({ label, href }, index) => (
-          <React.Fragment key={label}>
-            <a
-              href={href}
-              className="nav-item"
-              target={href.startsWith('http') ? '_blank' : undefined}
-              rel={href.startsWith('http') ? 'noreferrer' : undefined}
-            >
-              {label.toUpperCase()}
-            </a>
-            {index < NAV_ITEMS.length - 1 && (
-              <span className="nav-pipe" aria-hidden>|</span>
-            )}
-          </React.Fragment>
+    <header className="relative z-[2] w-full h-12 flex items-stretch justify-between border-b border-[rgba(252,183,85,0.3)] bg-[rgba(10,10,12,0.75)]">
+      <div className="flex-1 min-w-0" aria-hidden />
+      <nav className="flex items-center justify-center gap-12 shrink-0 px-6">
+        {NAV_ITEMS.map(({ label, href }) => (
+          <a
+            key={label}
+            href={href}
+            className="group relative bg-transparent py-2 px-3 text-xs font-cinzel uppercase tracking-[0.22em] text-cream no-drag cursor-pointer no-underline after:content-[''] after:absolute after:left-3 after:right-3 after:bottom-1 after:h-0.5 after:bg-nav-underline after:max-w-0 after:mx-auto after:transition-[max-width] after:duration-150 after:ease-out hover:after:max-w-[calc(100%-24px)] focus-visible:after:max-w-[calc(100%-24px)]"
+            target={href.startsWith('http') ? '_blank' : undefined}
+            rel={href.startsWith('http') ? 'noreferrer' : undefined}
+          >
+            {label.toUpperCase()}
+          </a>
         ))}
       </nav>
+      <div className="flex-1 flex justify-end items-center min-w-0 gap-0">
+        {onOpenSettings && (
+          <SettingsButton onClick={onOpenSettings} className="w-10 h-12 rounded-none" />
+        )}
+        <WindowControls />
+      </div>
     </header>
   );
 }
