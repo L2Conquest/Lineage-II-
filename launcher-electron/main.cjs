@@ -1,5 +1,8 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, Menu } = require('electron');
 const path = require('path');
+
+// Remove menu da aplicação (File, Edit, View, etc.)
+Menu.setApplicationMenu(null);
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -9,15 +12,33 @@ function createWindow() {
     fullscreenable: false,
     backgroundColor: '#000000',
     title: 'L2 Aegis Launcher',
-    titleBarStyle: 'hiddenInset',
+    frame: false,
+    show: true,
     webPreferences: {
       nodeIntegration: true,
       contextIsolation: false,
     },
   });
 
-  const distIndex = path.join(__dirname, 'dist', 'index.html');
-  win.loadFile(distIndex);
+  const isDev = process.env.ELECTRON_DEV === '1';
+  const vitePort = 5174;
+
+  if (isDev) {
+    win.loadURL(`http://localhost:${vitePort}`).catch((err) => {
+      console.error('Dev server não está rodando. Execute "npm run dev" antes de "npm run dev:electron".', err);
+    });
+    win.webContents.once('did-finish-load', () => {
+      win.webContents.openDevTools({ mode: 'detach' });
+    });
+  } else {
+    const distIndex = path.join(__dirname, 'dist', 'index.html');
+    win.loadFile(distIndex).catch((err) => {
+      console.error('Pasta dist/ não encontrada. Execute "npm run build" primeiro.', err);
+    });
+    win.webContents.once('did-finish-load', () => {
+      win.webContents.openDevTools({ mode: 'detach' });
+    });
+  }
 }
 
 app.whenReady().then(() => {
