@@ -10,8 +10,8 @@ function Downloads() {
       <div className="container relative z-10 mx-auto px-4 sm:px-6 w-full h-full">
         <div className="flex flex-col items-center justify-center h-full min-h-0">
 
-          {/* Conteúdo centralizado - deslocado 200px à direita */}
-          <div className="flex flex-col items-center w-full max-w-2xl ml-[400px]">
+          {/* Conteúdo centralizado - deslocado à direita apenas em telas grandes */}
+          <div className="flex flex-col items-center w-full max-w-2xl ml-0 lg:ml-[400px]">
             {/* Título */}
             <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold text-center w-full mb-6 sm:mb-8 md:mb-12 text-white">
               Install Aegis
