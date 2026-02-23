@@ -1,8 +1,13 @@
-const { app, BrowserWindow, Menu, ipcMain, dialog } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, dialog, shell } = require('electron');
 const path = require('path');
 
-// Remove menu da aplicação (File, Edit, View, etc.)
 Menu.setApplicationMenu(null);
+
+ipcMain.on('open-external', (_, url) => {
+  if (typeof url === 'string' && (url.startsWith('http://') || url.startsWith('https://'))) {
+    shell.openExternal(url);
+  }
+});
 
 ipcMain.on('window-close', () => {
   const w = BrowserWindow.getFocusedWindow();
@@ -19,12 +24,14 @@ ipcMain.handle('open-folder-dialog', async () => {
   if (!w) return null;
   const { canceled, filePaths } = await dialog.showOpenDialog(w, {
     properties: ['openDirectory'],
-    title: 'Selecionar pasta do jogo',
+    title: 'Select game folder',
   });
   return canceled || filePaths.length === 0 ? null : filePaths[0];
 });
 
 function createWindow() {
+  const iconPath = path.join(__dirname, '..', 'public', 'favicon.png');
+
   const win = new BrowserWindow({
     width: 1000,
     height: 500,
@@ -32,6 +39,7 @@ function createWindow() {
     fullscreenable: false,
     backgroundColor: '#000000',
     title: 'L2 Aegis Launcher',
+    icon: iconPath,
     frame: false,
     show: true,
     webPreferences: {
@@ -45,7 +53,7 @@ function createWindow() {
 
   if (isDev) {
     win.loadURL(`http://localhost:${vitePort}`).catch((err) => {
-      console.error('Dev server não está rodando. Execute "npm run dev" antes de "npm run dev:electron".', err);
+      console.error('Dev server is not running. Run "npm run dev" before "npm run dev:electron".', err);
     });
     win.webContents.once('did-finish-load', () => {
       win.webContents.openDevTools({ mode: 'detach' });
@@ -53,7 +61,7 @@ function createWindow() {
   } else {
     const distIndex = path.join(__dirname, 'dist', 'index.html');
     win.loadFile(distIndex).catch((err) => {
-      console.error('Pasta dist/ não encontrada. Execute "npm run build" primeiro.', err);
+      console.error('dist/ folder not found. Run "npm run build" first.', err);
     });
     win.webContents.once('did-finish-load', () => {
       win.webContents.openDevTools({ mode: 'detach' });

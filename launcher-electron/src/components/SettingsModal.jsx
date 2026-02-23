@@ -29,7 +29,7 @@ function SettingsModal({
       const path = await ipc.invoke('open-folder-dialog');
       if (path) onGamePathChange(path);
     } catch (err) {
-      console.error('Erro ao selecionar pasta:', err);
+      console.error('Error selecting folder:', err);
     }
   };
 
@@ -50,12 +50,12 @@ function SettingsModal({
       >
         <div className="flex items-center justify-between border-b border-[rgba(252,183,85,0.25)] pb-3 mb-4">
           <h2 id="settings-title" className="text-sm font-cinzel uppercase tracking-widest text-cream-light">
-            Configurações
+            Settings
           </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fechar"
+            aria-label="Close"
             className="p-1 text-cream/70 hover:text-cream transition-colors"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -67,14 +67,14 @@ function SettingsModal({
         <div className="space-y-4">
           <div>
             <label className="block text-xs font-cinzel uppercase tracking-wider text-cream/90 mb-2">
-              Definir pasta do jogo
+              Set game folder
             </label>
             <div className="flex gap-2">
               <input
                 type="text"
                 readOnly
                 value={gamePath || ''}
-                placeholder="Nenhuma pasta selecionada"
+                placeholder="No folder selected"
                 className="flex-1 min-w-0 rounded border border-[rgba(252,183,85,0.3)] bg-dark-2/80 px-3 py-2 text-xs text-cream placeholder-cream/40 focus:border-gold-light focus:outline-none"
               />
               <button
@@ -82,7 +82,7 @@ function SettingsModal({
                 onClick={handleSelectFolder}
                 className="shrink-0 rounded border border-[rgba(252,183,85,0.5)] bg-[rgba(198,143,50,0.15)] px-3 py-2 text-xs font-cinzel uppercase tracking-wider text-gold-light hover:bg-[rgba(198,143,50,0.25)] transition-colors"
               >
-                Selecionar
+                Select
               </button>
             </div>
           </div>
@@ -95,7 +95,7 @@ function SettingsModal({
               className="h-4 w-4 rounded border-[rgba(252,183,85,0.5)] bg-dark-2 text-gold focus:ring-gold-light"
             />
             <span className="text-xs font-cinzel uppercase tracking-wider text-cream/90">
-              Atualizar jogo automaticamente
+              Update game automatically
             </span>
           </label>
 
@@ -107,7 +107,7 @@ function SettingsModal({
               className="h-4 w-4 rounded border-[rgba(252,183,85,0.5)] bg-dark-2 text-gold focus:ring-gold-light"
             />
             <span className="text-xs font-cinzel uppercase tracking-wider text-cream/90">
-              Minimizar launcher ao iniciar o jogo
+              Minimize launcher when starting game
             </span>
           </label>
         </div>

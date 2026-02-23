@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { VideoBackground, NavBar, ActionBar, SocialIcons, SettingsModal } from './components';
+import { VideoBackground, NavBar, ActionBar, SettingsModal } from './components';
 
 function App() {
   const [updaterProgress, setUpdaterProgress] = useState(0);
@@ -10,7 +10,7 @@ function App() {
   const [minimizeOnStart, setMinimizeOnStart] = useState(true);
 
   const handlePlay = () => {
-    // TODO: iniciar jogo / updater (usar gamePath, minimizeOnStart)
+    // TODO: start game / updater (use gamePath, minimizeOnStart)
   };
 
   const handleCancel = () => {
@@ -26,23 +26,14 @@ function App() {
         <main className="relative z-[2] flex flex-1 min-h-0 flex-col items-center justify-center gap-7">
           <div className="flex min-h-10 items-center justify-center" />
         </main>
-        <section className="flex-shrink-0 w-full h-[52px] flex items-center gap-6 px-5 border-t border-[rgba(252,183,85,0.25)] bg-[rgba(10,10,12,0.7)] no-drag">
-          <div className="flex items-center gap-3 shrink-0">
-            <p className="text-[10px] font-cinzel uppercase tracking-widest text-cream/90 whitespace-nowrap">
-              Acesse nossas redes sociais.
-            </p>
-            <SocialIcons />
-          </div>
-          <div className="flex-1 flex justify-center min-w-0">
-            <ActionBar
+        <section className="flex-shrink-0 w-full h-[52px] flex items-center justify-center px-5 border-t border-[rgba(252,183,85,0.25)] bg-[rgba(10,10,12,0.7)] no-drag">
+          <ActionBar
             onCancel={handleCancel}
             onPlay={handlePlay}
             progress={updaterProgress}
             isUpdating={isUpdating}
-            />
-          </div>
+          />
         </section>
-        <footer className="relative z-[2] h-11 flex items-center justify-center gap-4 px-4 pb-2 border-t border-[rgba(252,183,85,0.2)] bg-[rgba(10,10,12,0.5)] no-drag" />
       </div>
 
       <SettingsModal

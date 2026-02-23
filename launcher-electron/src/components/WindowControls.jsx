@@ -29,7 +29,7 @@ function WindowControls() {
       <button
         type="button"
         onClick={handleMinimize}
-        aria-label="Minimizar"
+        aria-label="Minimize"
         className="flex items-center justify-center w-10 h-12 text-cream/80 hover:bg-white/10 hover:text-cream transition-colors duration-150"
       >
         <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -39,7 +39,7 @@ function WindowControls() {
       <button
         type="button"
         onClick={handleClose}
-        aria-label="Fechar"
+        aria-label="Close"
         className="flex items-center justify-center w-10 h-12 text-cream/80 hover:bg-red-500/80 hover:text-white transition-colors duration-150"
       >
         <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>

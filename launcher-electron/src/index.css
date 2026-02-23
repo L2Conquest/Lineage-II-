@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Electron: região arrastável (Tailwind não expõe -webkit-app-region) */
+/* Electron: draggable region (Tailwind does not expose -webkit-app-region) */
 @layer components {
   .drag-region {
     -webkit-app-region: drag;
@@ -12,7 +12,7 @@
   }
 }
 
-/* Base para launcher: overflow e root */
+/* Base for launcher: overflow and root */
 @layer base {
   html,
   body {
