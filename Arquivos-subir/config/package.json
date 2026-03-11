@@ -1,0 +1,32 @@
+{
+  "name": "r2-uploader",
+  "version": "1.0.0",
+  "description": "Upload files to Cloudflare R2 using S3 API",
+  "main": "upload.js",
+  "type": "module",
+  "scripts": {
+    "upload": "node upload.js",
+    "upload-file": "node upload.js",
+    "upload-launcher": "node upload-launcher.js",
+    "upload-multiple": "node upload-multiple.js",
+    "generate-url": "node generate-url.js",
+    "generate-manifest": "node generate-manifest.js",
+    "download": "node download-sequencial.js",
+    "delete-all": "node delete-all-r2.js"
+  },
+  "keywords": [
+    "cloudflare",
+    "r2",
+    "s3",
+    "upload"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.490.0",
+    "@aws-sdk/lib-storage": "^3.490.0",
+    "@aws-sdk/s3-request-presigner": "^3.927.0",
+    "adm-zip": "^0.5.16",
+    "dotenv": "^16.3.1"
+  }
+}

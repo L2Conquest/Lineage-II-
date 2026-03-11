@@ -209,24 +209,12 @@ function InformacoesServidor() {
                   <h4 className="font-cinzel text-xl font-bold text-white mb-4">Castle and Residence Skills</h4>
                   <div className="space-y-3">
                     <div className="flex items-start gap-3">
-                      <img src="/icon/accessory_academy_i00_0.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
-                      <p className="text-[#B0B0B0]">Residence Blessing Lv. 1: Increases the following stats when owning a Clan Hall. CP/HP/MP +5%, P. atk / M. atk +2%, P. def / M. def +2%.</p>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <img src="/icon/accessory_academy_i00_0.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
-                      <p className="text-[#B0B0B0]">Residence Blessing Lv. 2: Increases the following stats when owning a Contestable Clan Hall CP/HP/MP +5%, P. atk and M. atk +5%, P. def and M. def +5%, Atk. Speed and Cast. Speed +3%.</p>
-                    </div>
-                    <div className="flex items-start gap-3">
                       <img src="/icon/accessory_crown_i00_0.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
                       <p className="text-[#B0B0B0]">Lord Blessing Lv. 1: Increases the following stats when owning a B Grade Castle. Clan Hall CP/HP/MP +5%, P. atk and M. atk +5%, P. def and M. def +5%, Atk. Speed and Cast. Speed +3%.</p>
                     </div>
                     <div className="flex items-start gap-3">
                       <img src="/icon/accessory_crown_i00_0.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
                       <p className="text-[#B0B0B0]">Lord Blessing Lv. 2: Increases the following stats when owning a A Grade Castle. Clan Hall CP/HP/MP +7%, P. atk and M. atk +5%, P. def and M. def +5%, Atk. Speed and Cast. Speed +4%.</p>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <img src="/icon/accessory_crown_i00_0.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
-                      <p className="text-[#B0B0B0]">Lord Blessing Lv. 3: Increases the following stats when owning a S Grade Castle. Clan Hall CP/HP/MP +10%, P. atk and M. atk +7%, P. def and M. def +7%, Atk. Speed and Cast. Speed +4%.</p>
                     </div>
                   </div>
                 </div>

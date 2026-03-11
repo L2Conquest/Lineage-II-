@@ -1,4 +1,32 @@
+import { useEffect, useState } from 'react'
+
+const LAUNCH_DATE = new Date('2026-04-17T00:00:00')
+
 function Hero() {
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 })
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+    const tick = () => {
+      const now = new Date()
+      const diff = LAUNCH_DATE.getTime() - now.getTime()
+      if (diff <= 0) {
+        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 })
+        return
+      }
+      setTimeLeft({
+        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+        minutes: Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
+        seconds: Math.floor((diff % (1000 * 60)) / 1000),
+      })
+    }
+    tick()
+    const id = setInterval(tick, 1000)
+    return () => clearInterval(id)
+  }, [])
+
   return (
     <section 
       id="inicio" 
@@ -19,13 +47,43 @@ function Hero() {
       <div className="absolute inset-0 z-0 bg-black/30"></div>
       
       {/* Textos sobrepostos */}
-      <div className="relative z-10 text-white px-4 sm:px-6 w-full flex items-center justify-between">
+      <div className="relative z-10 text-white px-4 sm:px-6 w-full flex flex-col sm:flex-row items-center justify-between gap-8">
         <div className="max-w-full">
           <h1 className="text-4xl sm:text-5xl md:text-5xl lg:text-7xl font-bold mb-4 tracking-wide text-white break-words">
             THE SHIELD
             <br />
             OF ADEN
           </h1>
+        </div>
+
+        {/* Contador regressivo de lançamento */}
+        <div className="flex flex-col items-center gap-3 shrink-0 mr-[200px]">
+          <span className="text-sm sm:text-base font-medium uppercase tracking-widest text-amber-400/90">
+            Lançamento
+          </span>
+          <div className="flex gap-2 sm:gap-3">
+            {mounted && (
+              <>
+                <div className="flex flex-col items-center min-w-[3rem] sm:min-w-[4rem] py-2 px-2 rounded-lg bg-black/50 border border-amber-500/40">
+                  <span className="text-xl sm:text-2xl font-bold tabular-nums text-white">{String(timeLeft.days).padStart(2, '0')}</span>
+                  <span className="text-[10px] sm:text-xs text-amber-400/80 uppercase">dias</span>
+                </div>
+                <div className="flex flex-col items-center min-w-[3rem] sm:min-w-[4rem] py-2 px-2 rounded-lg bg-black/50 border border-amber-500/40">
+                  <span className="text-xl sm:text-2xl font-bold tabular-nums text-white">{String(timeLeft.hours).padStart(2, '0')}</span>
+                  <span className="text-[10px] sm:text-xs text-amber-400/80 uppercase">horas</span>
+                </div>
+                <div className="flex flex-col items-center min-w-[3rem] sm:min-w-[4rem] py-2 px-2 rounded-lg bg-black/50 border border-amber-500/40">
+                  <span className="text-xl sm:text-2xl font-bold tabular-nums text-white">{String(timeLeft.minutes).padStart(2, '0')}</span>
+                  <span className="text-[10px] sm:text-xs text-amber-400/80 uppercase">min</span>
+                </div>
+                <div className="flex flex-col items-center min-w-[3rem] sm:min-w-[4rem] py-2 px-2 rounded-lg bg-black/50 border border-amber-500/40">
+                  <span className="text-xl sm:text-2xl font-bold tabular-nums text-white">{String(timeLeft.seconds).padStart(2, '0')}</span>
+                  <span className="text-[10px] sm:text-xs text-amber-400/80 uppercase">seg</span>
+                </div>
+              </>
+            )}
+          </div>
+          <span className="text-xs text-white/70">17 de abril de 2026</span>
         </div>
       </div>
     </section>

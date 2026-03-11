@@ -36,3 +36,5 @@ ui-debug.log*
 *.njsproj
 *.sln
 *.sw?
+launcher-electron-eldoria/
+launcher-electron/

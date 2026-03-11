@@ -4,7 +4,10 @@
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "arquivos-subir/**",
+      "launcher-electron-eldoria/**",
+      "launcher-electron/**"
     ],
     "rewrites": [
       {
