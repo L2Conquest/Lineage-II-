@@ -85,28 +85,28 @@ function InformacoesServidor() {
                     <img src="/icon/etc_recall_exp_scroll-1.png" alt="EXP/SP" className="w-[41px] h-[41px] flex-shrink-0" />
                     <div className="flex flex-col min-w-0">
                       <h4 className="font-cinzel text-lg font-bold text-white">EXP/SP x30</h4>
-                      <p className="text-sm text-[#B0B0B0]">x25 (without  vip)</p>
+                      <p className="text-sm text-[#B0B0B0]">x25 (without vip)</p>
                     </div>
                   </div>
                   <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
                     <img src="/icon/etc_adena_i00-1.png" alt="Adena" className="w-[41px] h-[41px] flex-shrink-0" />
                     <div className="flex flex-col min-w-0">
-                      <h4 className="font-cinzel text-lg font-bold text-white">Adena x5</h4>
-                      <p className="text-sm text-[#B0B0B0]">x3 (without  vip)</p>
+                      <h4 className="font-cinzel text-lg font-bold text-white">Adena x8</h4>
+                      <p className="text-sm text-[#B0B0B0]">x5 (without vip)</p>
                     </div>
                   </div>
                   <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
                     <img src="/icon/skill4270_3-1.png" alt="Drop" className="w-[41px] h-[41px] flex-shrink-0" />
                     <div className="flex flex-col min-w-0">
                       <h4 className="font-cinzel text-lg font-bold text-white">Drop x5</h4>
-                      <p className="text-sm text-[#B0B0B0]">x3 (without  vip)</p>
+                      <p className="text-sm text-[#B0B0B0]">x3 (without vip)</p>
                     </div>
                   </div>
                   <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
                     <img src="/icon/skill0254-1.png" alt="Spoil" className="w-[41px] h-[41px] flex-shrink-0" />
                     <div className="flex flex-col min-w-0">
                       <h4 className="font-cinzel text-lg font-bold text-white">Spoil x5</h4>
-                      <p className="text-sm text-[#B0B0B0]">x3 (without  vip)</p>
+                      <p className="text-sm text-[#B0B0B0]">x3 (without vip)</p>
                     </div>
                   </div>
                 </div>
@@ -118,14 +118,14 @@ function InformacoesServidor() {
                       <img src="/icon/skillraid_0.png" alt="RB EXP/SP" className="w-[41px] h-[41px] flex-shrink-0" />
                       <div className="flex flex-col min-w-0">
                         <h4 className="font-cinzel text-lg font-bold text-white">RB EXP/SP x10</h4>
-                        <p className="text-sm text-[#B0B0B0]">x7 (without  vip)</p>
+                        <p className="text-sm text-[#B0B0B0]">x7 (without vip)</p>
                       </div>
                     </div>
                     <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
                       <img src="/icon/skillraid_0.png" alt="RB Drop" className="w-[41px] h-[41px] flex-shrink-0" />
                       <div className="flex flex-col min-w-0">
-                        <h4 className="font-cinzel text-lg font-bold text-white">RB Drop x5</h4>
-                        <p className="text-sm text-[#B0B0B0]">x3 (without  vip)</p>
+                        <h4 className="font-cinzel text-lg font-bold text-white">RB Drop x3</h4>
+                        <p className="text-sm text-[#B0B0B0]">x1 (without vip)</p>
                       </div>
                     </div>
                     <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
@@ -173,10 +173,6 @@ function InformacoesServidor() {
                   <div className="flex items-start gap-3">
                     <img src="/icon/skill0455.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
                     <p className="text-[#B0B0B0]">Dances and Songs returns after 60 seconds when canceled by Symbol of Noise.</p>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <img src="/icon/skill1427-1.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
-                    <p className="text-[#B0B0B0]">FOI Works like GF chronicle (effect disappear on casting or hitting).</p>
                   </div>
                   <div className="flex items-start gap-3">
                     <img src="/icon/skill1398_0.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
@@ -263,14 +259,13 @@ function InformacoesServidor() {
                   <h4 className="font-cinzel text-xl font-bold text-white mb-4">Buffs</h4>
                   <div className="space-y-3">
                     <div>
-                      <p className="text-[#B0B0B0] mb-2">Buff slots 20+4 (buff duration 2h, selfbuffs retail)</p>
+                      <p className="text-[#B0B0B0] mb-2">Buff slots 24+4 (buff duration 4h, selfbuffs retail)</p>
                       <div className="flex items-center gap-2 mb-2">
                         <img src="/icon/buff24-1-300x51.png" alt="" className="h-12" />
                         <span className="text-white text-xl">+</span>
                         <img src="/icon/Buff4-1.png" alt="" className="h-12" />
                       </div>
                     </div>
-                    <p className="text-[#B0B0B0]">Malaria, flu, rheuma you can only get in Hot Springs, they work as debuffs, cleansable, no longer in the npcbuffer.</p>
                     <p className="text-[#B0B0B0]">Buff block skill– To avoid buffs from non party members.</p>
                   </div>
                 </div>
@@ -297,7 +292,6 @@ function InformacoesServidor() {
                     <li>Third class change QUEST.</li>
                     <li>Subclass QUEST (sub class raid boss respawn time is 8h + 1 random), once you have Pipete you can exchange for Red Pipete for <span className="text-[#FCB755] font-bold">FREE</span> in gmshop). This way everyone can make subclass without going to Baium.</li>
                     <li>Nobless QUEST, supplier of reagents quest (for monstone shard and hellfire oil) has been increased x3 rates.</li>
-                    <li>Barakiel, if you kill barakiel on this step of the quest you will get the staff, if you don't last hit the raid you will get a staff fragment instead, with 15 fragments you automatically get the staff and can finish the quest. This means that even failing barakiel you always progress.</li>
                   </ul>
                 </div>
 
@@ -434,7 +428,7 @@ function InformacoesServidor() {
                     <div className="relative bg-[#383838] rounded-lg overflow-hidden" style={{ height: '122px' }}>
                       <img src="/icon/Frame-47092-1.png" alt="Baium" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                        <h4 className="font-cinzel text-lg font-bold text-white">Baium (lvl 80)</h4>
+                        <h4 className="font-cinzel text-lg font-bold text-white">Baium (lvl 75)</h4>
 
                       </div>
                     </div>
@@ -464,16 +458,11 @@ function InformacoesServidor() {
                       <img src="/icon/Frame-47094.png" alt="Frintezza" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 p-4 flex flex-col justify-between">
                         <h4 className="font-cinzel text-lg font-bold text-white">Frintezza (lvl 85)</h4>
-                        <p className="text-sm text-white mb-1">Need CC of 4 party and 7 people in each party min to join the lair, max is 5 party of 9 people each</p>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Additional Info */}
-                <div className="border-t border-[#383838] pt-6">
-                  <p className="text-[#B0B0B0]">Queen ant, Core, Orfen and Zaken drops A/S grade items too.</p>
-                </div>
               </div>
 
               {/* Quest rates */}
@@ -595,7 +584,6 @@ function InformacoesServidor() {
                   <li>All epics can level up crystals for the whole party (Queen Ant, Core, Orfen, Zaken, Baium, Antharas, Valakas, Frintezza).</li>
                   <li>Bosses in PVP zone: Master Anays, High Priest Van Halter.</li>
                   <li>Anakim/Lilith, Uruka.</li>
-                  <li>You can get level 11, 12, 13 crystals from Event Shop by using Medals that you can earn in events.</li>
                   <li>You can level up crystals in Rift, but only 1 party can challenge Anakazel at the same time (if one party is in the boss, you need wait them to go out).</li>
                   <li>You can level up crystals in Primeval Island by killing tyrannosaurus with 10% chance for the person who cast the crystal and makes last hit.</li>
                 </ul>
@@ -621,8 +609,6 @@ function InformacoesServidor() {
                 <ul className="text-[#B0B0B0] list-disc list-inside space-y-2">
                   <li>Epics (Queen Ant, Core, Orfen, Zaken)</li>
                   <li>Bosses in PVP zone (Master Anays, High Priest Van Halter, Queen Shyeed, Uruka)</li>
-                  <li>You can buy all books in the Shop for adena</li>
-                  <li>You can exchange event medals (earn in events) for books</li>
                   <li>Rest is retail (bosses, olympiad, black market of mammon...)</li>
                 </ul>
               </div>
@@ -643,24 +629,23 @@ function InformacoesServidor() {
                   </div>
                   <div>
                     <h3 className="font-cinzel text-3xl font-bold text-white">Special NPCS</h3>
-                    <p className="text-sm text-[#A0A0A0] mt-1">One NPC Maria</p>
+                    <p className="text-sm text-[#A0A0A0] mt-1">One NPC Aegis</p>
                   </div>
                 </div>
-                <p className="text-[#CCCCCC] font-bold mb-6">All this is available in one NPC called Maria that you can find in every town</p>
+                <p className="text-[#CCCCCC] font-bold mb-6">All this is available in one NPC called Aegis that you can find in every town</p>
                 <div className="flex gap-6 flex-col md:flex-row">
                   <div className="flex-shrink-0">
                     <img 
                       src="/icon/Rectangle-12.png" 
-                      alt="Maria" 
+                      alt="Aegis" 
                       className="max-w-[200px] h-auto object-contain"
                     />
                   </div>
                   <div className="flex-1 space-y-4 text-[#B0B0B0]">
-                    <p><span className="font-bold text-[#FCB755]">Buffer:</span> all buffs, including pet buffs, resistances... Duration 2 hours.</p>
-                    <p><span className="font-bold text-[#FCB755]">Raid Information:</span> Time of dead and next respawn.</p>
-                    <p><span className="font-bold text-[#FCB755]">Shop:</span> up to C grade armors, jewels and weapons. Misc items and more!</p>
+                    <p><span className="font-bold text-[#FCB755]">Buffer:</span> all buffs, including pet buffs, resistances... Duration 4 hours.</p>
+                    <p><span className="font-bold text-[#FCB755]">Shop:</span> up to D, C and B grade armors, jewels and weapons. Misc items and more!</p>
                     <p><span className="font-bold text-[#FCB755]">Event shop:</span> you can purchase many valueable items like enchants, book of giants, life stones, Soul crystals.. Earn event medals by participating in events</p>
-                    <p><span className="font-bold text-[#FCB755]">Services:</span> Maria offers multiple services such as warehouse, clan warehouse, server information...</p>
+                    <p><span className="font-bold text-[#FCB755]">Services:</span> Aegis offers multiple services such as warehouse, clan warehouse, server information...</p>
                   </div>
                 </div>
               </div>
@@ -685,9 +670,7 @@ function InformacoesServidor() {
                   </div>
                 </div>
                 <div className="space-y-3 text-[#B0B0B0] mb-6">
-                  <p><span className="text-[#CCCCCC]">First cycle starts:</span> <span className="font-bold text-white">01/05</span></p>
                   <p><span className="text-[#CCCCCC]">Period:</span> <span className="font-bold text-white">Segunda, Quarta e Sábado</span></p>
-                  <p><span className="text-[#CCCCCC]">Limit of Combats:</span> <span className="font-bold text-white">20 per day</span></p>
                   <p><span className="text-[#CCCCCC]">Daily Mission:</span> <span className="text-white">Reward for participate in 10 combats (win or lose)</span></p>
                   <p><span className="text-[#CCCCCC]">Limite Enchant Olly:</span> <span className="text-white">+8</span></p>
                 </div>
@@ -771,29 +754,25 @@ function InformacoesServidor() {
                   <h3 className="font-cinzel text-3xl font-bold text-white">Enchant</h3>
                 </div>
 
-                {/* Warrior weapons */}
+                {/* Weapon Fight + Mage */}
                 <div className="flex flex-col md:flex-row gap-4 md:gap-6 pb-6 mb-6 border-b border-[#404040]">
                   <div className="flex items-start gap-3 flex-shrink-0 md:w-48">
                     <img src="/icon/weapon_sword_of_ipos_i00.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
-                    <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Warrior weapons:</h4>
+                    <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Weapon Fight + Mage:</h4>
                   </div>
-                  <ul className="text-[#B0B0B0] list-disc list-inside space-y-2 flex-1 min-w-0">
-                    <li>From <span className="font-bold text-white">+0 to +3</span>: 100 %</li>
-                    <li>From <span className="font-bold text-white">+3 to +8</span>: 50 %</li>
-                    <li>From <span className="font-bold text-white">+15 to +12</span>: 30 %</li>
-                  </ul>
-                </div>
-
-                {/* Mage weapons */}
-                <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-6 pb-6 mb-6 border-b border-[#404040]">
-                  <div className="flex items-start gap-3 flex-shrink-0 md:w-48">
-                    <img src="/icon/weapon_crystal_of_deamon_i00.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-0.5" />
-                    <h4 className="font-cinzel text-xl font-bold text-[#FCB755]">Mage weapons:</h4>
-                  </div>
-                  <ul className="text-[#B0B0B0] list-disc list-inside space-y-2 flex-1 min-w-0">
-                    <li>From <span className="font-bold text-white">+0 to +3</span>: 100 %</li>
-                    <li>From <span className="font-bold text-white">+3 to +8</span>: 40 %</li>
-                    <li>From <span className="font-bold text-white">+15 to +12</span>: 20 %</li>
+                  <ul className="text-[#B0B0B0] list-disc list-inside space-y-1 flex-1 min-w-0">
+                    <li>+1: <span className="font-bold text-white">100%</span></li>
+                    <li>+2: <span className="font-bold text-white">100%</span></li>
+                    <li>+3: <span className="font-bold text-white">100%</span></li>
+                    <li>+4: <span className="font-bold text-white">60%</span></li>
+                    <li>+5: <span className="font-bold text-white">52%</span></li>
+                    <li>+6: <span className="font-bold text-white">45%</span></li>
+                    <li>+7: <span className="font-bold text-white">40%</span></li>
+                    <li>+8: <span className="font-bold text-white">33%</span></li>
+                    <li>+9: <span className="font-bold text-white">28%</span></li>
+                    <li>+10: <span className="font-bold text-white">22%</span></li>
+                    <li>+11: <span className="font-bold text-white">18%</span></li>
+                    <li>+12: <span className="font-bold text-white">14%</span></li>
                   </ul>
                 </div>
 
@@ -863,44 +842,25 @@ function InformacoesServidor() {
                     <div className="text-[#B0B0B0] flex-1 min-w-0">auto potions menu.</div>
                   </div>
                   <div className="flex flex-col md:flex-row gap-2 md:gap-6 py-3 border-b border-[#404040]">
-                    <div className="flex-shrink-0 md:w-48"><code className="text-[#FCB755] font-mono text-sm">.cfg</code></div>
-                    <div className="text-[#B0B0B0] flex-1 min-w-0">opens a menu with many interesting settings</div>
+                    <div className="flex-shrink-0 md:w-48"><code className="text-[#FCB755] font-mono text-sm">.menu</code></div>
+                    <div className="text-[#B0B0B0] flex-1 min-w-0">
+                      <p className="font-medium text-white mb-1">Opens the quick command menu.</p>
+                      <p>Use this command to access various useful server features, settings, and shortcuts available for your character.</p>
+                    </div>
                   </div>
                   <div className="flex flex-col md:flex-row gap-2 md:gap-6 py-3 border-b border-[#404040]">
-                    <div className="flex-shrink-0 md:w-48"><code className="text-[#FCB755] font-mono text-sm">.exp</code></div>
-                    <div className="text-[#B0B0B0] flex-1 min-w-0">command to block the experience earning.</div>
+                    <div className="flex-shrink-0 md:w-48"><code className="text-[#FCB755] font-mono text-sm">.autofarm</code></div>
+                    <div className="text-[#B0B0B0] flex-1 min-w-0">
+                      <p className="font-medium text-white mb-1">Enables or disables the Auto Farm system.</p>
+                      <p>Allows your character to automatically hunt monsters using your configured skills and attacks.</p>
+                    </div>
                   </div>
                   <div className="flex flex-col md:flex-row gap-2 md:gap-6 py-3 border-b border-[#404040]">
-                    <div className="flex-shrink-0 md:w-48"><code className="text-[#FCB755] font-mono text-sm">.aoe</code></div>
-                    <div className="text-[#B0B0B0] flex-1 min-w-0">turns on and off the aoe skills animations for better performance during pvps</div>
-                  </div>
-                  <div className="flex flex-col md:flex-row gap-2 md:gap-6 py-3 border-b border-[#404040]">
-                    <div className="flex-shrink-0 md:w-48"><code className="text-[#FCB755] font-mono text-sm">.shots</code></div>
-                    <div className="text-[#B0B0B0] flex-1 min-w-0">turns on and off the shots animations for better performance during pvps</div>
-                  </div>
-                  <div className="flex flex-col md:flex-row gap-2 md:gap-6 py-3 border-b border-[#404040]">
-                    <div className="flex-shrink-0 md:w-48"><code className="text-[#FCB755] font-mono text-sm">.fastload</code></div>
-                    <div className="text-[#B0B0B0] flex-1 min-w-0">turns on and off faster load of characters around you but decreases performance</div>
-                  </div>
-                  <div className="flex flex-col md:flex-row gap-2 md:gap-6 py-3 border-b border-[#404040]">
-                    <div className="flex-shrink-0 md:w-48"><code className="text-[#FCB755] font-mono text-sm">.lock/.unlock</code></div>
-                    <div className="text-[#B0B0B0] flex-1 min-w-0">commands to limit your character trades/damaging actions when used by other players</div>
-                  </div>
-                  <div className="flex flex-col md:flex-row gap-2 md:gap-6 py-3 border-b border-[#404040]">
-                    <div className="flex-shrink-0 md:w-48"><code className="text-[#FCB755] font-mono text-sm">.castbar</code></div>
-                    <div className="text-[#B0B0B0] flex-1 min-w-0">command to show or hide the skill cast bar in the screen</div>
-                  </div>
-                  <div className="flex flex-col md:flex-row gap-2 md:gap-6 py-3 border-b border-[#404040]">
-                    <div className="flex-shrink-0 md:w-48"><code className="text-[#FCB755] font-mono text-sm">.chances</code></div>
-                    <div className="text-[#B0B0B0] flex-1 min-w-0">shows in debuff landrate in the system message window</div>
-                  </div>
-                  <div className="flex flex-col md:flex-row gap-2 md:gap-6 py-3 border-b border-[#404040]">
-                    <div className="flex-shrink-0 md:w-48"><code className="text-[#FCB755] font-mono text-sm">.suits / .agats / .cloaks /</code></div>
-                    <div className="text-[#B0B0B0] flex-1 min-w-0">disable or enable cosmetics</div>
-                  </div>
-                  <div className="flex flex-col md:flex-row gap-2 md:gap-6 py-3 border-b border-[#404040]">
-                    <div className="flex-shrink-0 md:w-48"><code className="text-[#FCB755] font-mono text-sm">.trycosmetic</code></div>
-                    <div className="text-[#B0B0B0] flex-1 min-w-0">allows to try all the cosmetics from the shop to see how they look before buying</div>
+                    <div className="flex-shrink-0 md:w-48"><code className="text-[#FCB755] font-mono text-sm">.repair</code></div>
+                    <div className="text-[#B0B0B0] flex-1 min-w-0">
+                      <p className="font-medium text-white mb-1">Fixes character-related issues.</p>
+                      <p>Use this command if your character gets stuck, bugged, or experiences any abnormal behavior. It attempts to restore your character to a normal state.</p>
+                    </div>
                   </div>
                 </div>
               </div>
