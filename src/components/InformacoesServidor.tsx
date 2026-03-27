@@ -12,6 +12,7 @@ function InformacoesServidor() {
     { id: 'inspiration-books', label: 'Inspiration Books', icon: 'Action053-2' },
     { id: 'special-npcs', label: 'Special NPCS', icon: 'action064-1' },
     { id: 'olympiads', label: 'Olympiads', icon: 'action117-1' },
+    { id: 'autofarm', label: 'Autofarm', icon: 'action227-1' },
     { id: 'seven-signs', label: 'Seven Signs', icon: 'action045-1' },
     { id: 'enchant', label: 'Enchant', icon: 'action045-1' },
     { id: 'voice-commands', label: 'Voice Commands', icon: 'action045-1' },
@@ -139,6 +140,35 @@ function InformacoesServidor() {
                 </div>
               </div>
 
+              {/* Autofarm */}
+              <div
+                id="autofarm"
+                className={`absolute inset-4 md:inset-8 rounded-lg p-6 overflow-y-auto bg-[#2A2A2A] transition-opacity duration-300 ease-in-out ${activeSection !== 'autofarm' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+              >
+                <div className="flex items-center gap-3 mb-6 bg-[#383838] p-4 rounded-lg">
+                  <div className="relative flex items-center justify-center">
+                    <div className="absolute w-[41px] h-[41px] bg-[#2A2A2A] rounded-full"></div>
+                    <img 
+                      src="/icon/action227-1.png" 
+                      alt="Autofarm"
+                      className="w-[41px] h-[41px] relative z-10"
+                    />
+                  </div>
+                  <h3 className="font-cinzel text-3xl font-bold text-white">Autofarm</h3>
+                </div>
+                <div className="flex flex-col sm:flex-row items-start gap-4">
+                  <img
+                    src="/icon/autofarm.jpeg"
+                    alt="Autofarm"
+                    className="w-full sm:w-64 h-auto rounded-lg object-cover flex-shrink-0"
+                  />
+                  <div className="flex flex-col gap-2">
+                    <h4 className="font-cinzel text-xl font-bold text-white">Autofarm is exclusive for VIP players.</h4>
+                    <p className="text-[#B0B0B0]">Use the autofarm assistant (image) or use the .autofarm command to access the settings.</p>
+                  </div>
+                </div>
+              </div>
+
               {/* Features and changes */}
               <div
                 id="features-changes"
@@ -201,6 +231,10 @@ function InformacoesServidor() {
                   <div className="flex items-start gap-3">
                     <img src="/icon/skill0050_0.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
                     <p className="text-[#B0B0B0]">Damage of Duelist and Grand Khavatari classes during PVP has been increased (doesn't apply in olympiad)</p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <img src="/icon/skill1416.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
+                    <p className="text-[#B0B0B0]">Pa'agrio's Fist won't take buffs slot.</p>
                   </div>
                 </div>
 
@@ -658,11 +692,20 @@ function InformacoesServidor() {
                   </div>
                 </div>
                 <div className="space-y-3 text-[#B0B0B0] mb-6">
-                  <p><span className="text-[#CCCCCC]">Period:</span> <span className="font-bold text-white">Segunda, Quarta e Sábado</span></p>
+                  <p><span className="text-[#CCCCCC]">Period:</span> <span className="font-bold text-white">Monday, Wednesday and Saturday</span></p>
                   <p><span className="text-[#CCCCCC]">Daily Mission:</span> <span className="text-white">Reward for participate in 10 combats (win or lose)</span></p>
+                  <p><span className="text-[#CCCCCC]">Hero Weapons:</span> <span className="text-white">The stats of Hero weapons have been adjusted to make them more useful and viable in gameplay.</span></p>
                   <p><span className="text-[#CCCCCC]">Limite Enchant Olly:</span> <span className="text-white">+8</span></p>
                 </div>
                 <div className="border-t border-[#404040] pt-6">
+                </div>
+                <div className="mb-6">
+                  <h4 className="font-cinzel text-xl font-bold text-[#FCB755] mb-3">Effect Winner Fight</h4>
+                  <img
+                    src="/icon/effect-winner.jpeg"
+                    alt="Effect Winner Fight"
+                    className="w-[200px] h-[350px] rounded-lg object-cover"
+                  />
                 </div>
               </div>
               {/* Seven Signs */}

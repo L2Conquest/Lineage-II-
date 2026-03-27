@@ -49,6 +49,14 @@ function Hero() {
       {/* Textos sobrepostos */}
       <div className="relative z-10 text-white px-4 sm:px-6 w-full flex flex-col sm:flex-row items-center justify-between gap-8">
         <div className="max-w-full">
+          <div className="flex flex-wrap gap-2 sm:gap-3 mb-4">
+            <span className="text-amber-400 font-semibold text-sm sm:text-base uppercase tracking-wider">
+              No Wipe
+            </span>
+            <span className="text-amber-400 font-semibold text-sm sm:text-base uppercase tracking-wider">
+              Mode Season
+            </span>
+          </div>
           <h1 className="text-4xl sm:text-5xl md:text-5xl lg:text-7xl font-bold mb-4 tracking-wide text-white break-words">
             THE SHIELD
             <br />
@@ -59,18 +67,18 @@ function Hero() {
         {/* Contador regressivo de lançamento */}
         <div className="flex flex-col items-center gap-3 shrink-0 mr-[200px]">
           <span className="text-sm sm:text-base font-medium uppercase tracking-widest text-amber-400/90">
-            Lançamento
+            Launch
           </span>
           <div className="flex gap-2 sm:gap-3">
             {mounted && (
               <>
                 <div className="flex flex-col items-center min-w-[3rem] sm:min-w-[4rem] py-2 px-2 rounded-lg bg-black/50 border border-amber-500/40">
                   <span className="text-xl sm:text-2xl font-bold tabular-nums text-white">{String(timeLeft.days).padStart(2, '0')}</span>
-                  <span className="text-[10px] sm:text-xs text-amber-400/80 uppercase">dias</span>
+                  <span className="text-[10px] sm:text-xs text-amber-400/80 uppercase">days</span>
                 </div>
                 <div className="flex flex-col items-center min-w-[3rem] sm:min-w-[4rem] py-2 px-2 rounded-lg bg-black/50 border border-amber-500/40">
                   <span className="text-xl sm:text-2xl font-bold tabular-nums text-white">{String(timeLeft.hours).padStart(2, '0')}</span>
-                  <span className="text-[10px] sm:text-xs text-amber-400/80 uppercase">horas</span>
+                  <span className="text-[10px] sm:text-xs text-amber-400/80 uppercase">hours</span>
                 </div>
                 <div className="flex flex-col items-center min-w-[3rem] sm:min-w-[4rem] py-2 px-2 rounded-lg bg-black/50 border border-amber-500/40">
                   <span className="text-xl sm:text-2xl font-bold tabular-nums text-white">{String(timeLeft.minutes).padStart(2, '0')}</span>
@@ -78,12 +86,12 @@ function Hero() {
                 </div>
                 <div className="flex flex-col items-center min-w-[3rem] sm:min-w-[4rem] py-2 px-2 rounded-lg bg-black/50 border border-amber-500/40">
                   <span className="text-xl sm:text-2xl font-bold tabular-nums text-white">{String(timeLeft.seconds).padStart(2, '0')}</span>
-                  <span className="text-[10px] sm:text-xs text-amber-400/80 uppercase">seg</span>
+                  <span className="text-[10px] sm:text-xs text-amber-400/80 uppercase">sec</span>
                 </div>
               </>
             )}
           </div>
-          <span className="text-xs text-white/70">17 de abril de 2026</span>
+          <span className="text-xs text-white/70">April 17, 2026</span>
         </div>
       </div>
     </section>

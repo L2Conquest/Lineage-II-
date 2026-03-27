@@ -23,17 +23,20 @@ function Downloads() {
             
             {/* Download buttons */}
             <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full sm:w-auto justify-center">
-              {/* Full game - ZIP served by worker/R2 */}
-              <a
-                href="https://downloads.l2aegisdev.workers.dev/fullgame/L2%20-%20Aegis.zip"
-                className="flex-1 bg-dark-2 border-2 border-white/30 rounded-lg p-6 hover:border-white hover:bg-dark-3 transition-all text-center group"
+              {/* Full game — download not yet available */}
+              <div
+                role="status"
+                aria-live="polite"
+                title="Full client download coming soon"
+                className="flex-1 bg-dark-2 border-2 border-white/20 rounded-lg p-6 text-center group cursor-not-allowed opacity-70 hover:border-white/40 transition-all"
               >
                 <div className="flex flex-col items-center gap-4">
                   <svg
-                    className="w-12 h-12 text-white group-hover:text-white transition-colors"
+                    className="w-12 h-12 text-white/70"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
+                    aria-hidden
                   >
                     <path
                       strokeLinecap="round"
@@ -43,15 +46,19 @@ function Downloads() {
                     />
                   </svg>
                   <div>
-                    <h3 className="text-xl font-bold mb-2 text-white group-hover:text-white transition-colors">
+                    <h3 className="text-xl font-bold mb-1 text-white/80">
                       Full Game
                     </h3>
-                    <p className="text-sm text-white/70">
+                    <p className="text-sm text-white/60">
                       Full client download (ZIP)
+                    </p>
+                    <p className="mt-2 text-xs text-amber-200/90 leading-snug max-w-[14rem] mx-auto">
+                      Coming soon — the full client will be available here once the
+                      package is finalized.
                     </p>
                   </div>
                 </div>
-              </a>
+              </div>
 
               {/* Launcher - temporarily disabled */}
               <a
