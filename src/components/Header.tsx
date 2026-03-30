@@ -12,6 +12,7 @@ function Header({ isLoggedIn = false, onDashboardClick, onScrollToSection }: Hea
   const navItems = [
     { name: 'Home', href: '#inicio', type: 'link' as const },
     { name: 'Server Info', href: '#informacoes', type: 'link' as const },
+    { name: 'Top Server', href: '#top-server', type: 'link' as const },
     { name: 'Downloads', href: '#downloads', type: 'install' as const },
     { name: 'Account', href: '#account', type: 'account' as const },
   ]

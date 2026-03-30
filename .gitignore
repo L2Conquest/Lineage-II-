@@ -38,3 +38,4 @@ ui-debug.log*
 *.sw?
 launcher-electron-eldoria/
 launcher-electron/
+templates/

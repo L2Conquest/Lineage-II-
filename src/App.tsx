@@ -3,6 +3,7 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import Downloads from './components/Downloads'
 import InformacoesServidor from './components/InformacoesServidor'
+import TopServer from './components/TopServer'
 import Account from './components/Account'
 import Dashboard from './components/Dashboard'
 import Regras from './components/Regras'
@@ -293,6 +294,7 @@ function App() {
       >
         <Hero />
         <InformacoesServidor />
+        <TopServer />
         <Downloads />
         <Account 
           onLogin={handleLogin} 
