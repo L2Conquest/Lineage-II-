@@ -92,7 +92,7 @@ function InformacoesServidor() {
                   <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
                     <img src="/icon/etc_adena_i00-1.png" alt="Adena" className="w-[41px] h-[41px] flex-shrink-0" />
                     <div className="flex flex-col min-w-0">
-                      <h4 className="font-cinzel text-lg font-bold text-white">Adena x8</h4>
+                      <h4 className="font-cinzel text-lg font-bold text-white">Adena x2</h4>
                       <p className="text-sm text-[#B0B0B0]">x5 (without vip)</p>
                     </div>
                   </div>
@@ -163,7 +163,7 @@ function InformacoesServidor() {
                     className="w-full sm:w-64 h-auto rounded-lg object-cover flex-shrink-0"
                   />
                   <div className="flex flex-col gap-2">
-                    <h4 className="font-cinzel text-xl font-bold text-white">Autofarm is exclusive for VIP players.</h4>
+                    <h4 className="font-cinzel text-xl font-bold text-white">Autofarm is free for all players.</h4>
                     <p className="text-[#B0B0B0]">Use the autofarm assistant (image) or use the .autofarm command to access the settings.</p>
                   </div>
                 </div>
