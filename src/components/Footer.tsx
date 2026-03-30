@@ -8,6 +8,7 @@ const Footer = ({ onNavigate }: FooterProps) => {
   const pageLinks = [
     { label: 'Início', href: '#inicio' },
     { label: 'Server Info', href: '#informacoes' },
+    { label: 'Top Server', href: '#top-server' },
     { label: 'Downloads', href: '#downloads' },
     { label: 'Account', href: '#account' },
     { label: 'Regras', href: '#regras' },
