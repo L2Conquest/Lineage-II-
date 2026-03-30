@@ -5,7 +5,20 @@ const API_BASE_URL = import.meta.env.VITE_TOP_SERVER_API_BASE_URL || '/api'
 
 async function request<T>(path: string): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`)
-  if (!response.ok) throw new Error(`Request failed: ${response.status}`)
+  if (!response.ok) {
+    const contentType = response.headers.get('content-type') || ''
+    if (contentType.includes('application/json')) {
+      const errBody = await response.json().catch(() => null)
+      const errMessage = errBody?.error || errBody?.message || `Request failed: ${response.status}`
+      throw new Error(errMessage)
+    }
+    throw new Error(`Request failed: ${response.status}`)
+  }
+  const contentType = response.headers.get('content-type') || ''
+  if (!contentType.includes('application/json')) {
+    const bodyPreview = await response.text()
+    throw new Error(`Expected JSON but received: ${bodyPreview.slice(0, 80)}`)
+  }
   return await response.json() as T
 }
 
@@ -13,7 +26,8 @@ export async function getRaidBossStatus(): Promise<{ raidBosses: RaidBossRankIte
   const data = await request<{ raidBosses: Array<{
     id: number
     name: string
-    status: 'Vivo' | null
+    status: 'alive' | 'dead' | 'Vivo' | null
+    spawnWindow?: string | null
     timeUntilRespawn?: { category?: string } | null
   }> }>('/stats/raid-boss-status')
 
@@ -21,8 +35,8 @@ export async function getRaidBossStatus(): Promise<{ raidBosses: RaidBossRankIte
     raidBosses: (data.raidBosses || []).map((item) => ({
       id: item.id,
       name: item.name,
-      status: item.status === 'Vivo' ? 'Vivo' : 'Morto',
-      respawnWindow: item.timeUntilRespawn?.category || undefined,
+      status: item.status === 'alive' || item.status === 'Vivo' ? 'alive' : 'dead',
+      respawnWindow: item.spawnWindow || item.timeUntilRespawn?.category || undefined,
     })),
   }
 }
@@ -48,14 +62,18 @@ export async function getBossJewelReport(): Promise<{ jewels: BossJewelRankItem[
   }
 
   return {
-    jewels: (data.data || []).map((item) => ({
-      itemType: item.item_type,
-      jewelName: JEWEL_NAMES[item.item_type] || `Jewel ${item.item_type}`,
-      ownerName: item.char_name || '-',
-      clanName: item.clan_name || '-',
-      location: item.location || '-',
-      status: item.status === 'auction' ? 'Auction' : 'Owned',
-    })),
+    jewels: (data.data || []).map((item) => {
+      const rawLoc = item.location || '-'
+      const location = rawLoc === 'PAPERDOLL' ? 'EQUIPED' : rawLoc
+      return {
+        itemType: item.item_type,
+        jewelName: JEWEL_NAMES[item.item_type] || `Jewel ${item.item_type}`,
+        ownerName: item.char_name || '-',
+        clanName: item.clan_name || '-',
+        location,
+        status: item.status === 'auction' ? 'Auction' : 'Owned',
+      }
+    }),
   }
 }
 

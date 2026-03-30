@@ -8,7 +8,7 @@ async function ensurePawnshopTable(db) {
       \`ownerId\` INT NOT NULL COMMENT 'FK: personagem vendedor (characters.obj_Id)',
       \`itemType\` INT NOT NULL COMMENT 'Tipo do item',
       \`price\` BIGINT NOT NULL COMMENT 'Preço listado',
-      \`currency\` VARCHAR(50) NOT NULL COMMENT 'Moeda usada (ex: ADENA, COIN)',
+      \`currency\` INT NOT NULL COMMENT 'Tipo de moeda',
       \`amount\` BIGINT NOT NULL DEFAULT 1 COMMENT 'Quantidade do item',
       \`enchantLevel\` INT NOT NULL DEFAULT 0 COMMENT 'Nível de enchant',
       \`createdAt\` BIGINT NOT NULL COMMENT 'Timestamp UNIX de criação',
@@ -20,6 +20,65 @@ async function ensurePawnshopTable(db) {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Itens listados no pawnshop';
   `;
   await db.execute(createTableSQL);
+}
+
+async function ensureBossJewelTrackingSchema(db) {
+  await db.execute(`
+    CREATE TABLE IF NOT EXISTS \`boss_jewel_history\` (
+      \`id\` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+      \`item_id\` INT UNSIGNED NOT NULL,
+      \`item_type\` MEDIUMINT UNSIGNED NOT NULL,
+      \`char_name\` VARCHAR(35) NOT NULL,
+      \`clan_name\` VARCHAR(45) DEFAULT NULL,
+      \`action\` ENUM('created', 'sold', 'destroyed', 'bought') NOT NULL,
+      \`action_date\` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      \`details\` TEXT DEFAULT NULL,
+      \`price\` INT UNSIGNED DEFAULT NULL,
+      \`currency\` INT UNSIGNED DEFAULT NULL,
+      \`buyer_name\` VARCHAR(35) DEFAULT NULL,
+      PRIMARY KEY (\`id\`),
+      KEY \`idx_item_id\` (\`item_id\`),
+      KEY \`idx_item_type\` (\`item_type\`),
+      KEY \`idx_char_name\` (\`char_name\`),
+      KEY \`idx_action\` (\`action\`),
+      KEY \`idx_action_date\` (\`action_date\`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  `);
+
+  await db.execute(`
+    CREATE TABLE IF NOT EXISTS \`boss_jewel_auction\` (
+      \`pawnshop_id\` INT UNSIGNED NOT NULL,
+      \`item_id\` INT UNSIGNED NOT NULL,
+      \`item_type\` MEDIUMINT UNSIGNED NOT NULL,
+      \`seller_name\` VARCHAR(35) NOT NULL,
+      \`seller_clan\` VARCHAR(45) DEFAULT NULL,
+      \`price\` INT UNSIGNED NOT NULL,
+      \`currency\` INT UNSIGNED NOT NULL,
+      \`enchant_level\` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+      \`listed_date\` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      \`expires_date\` TIMESTAMP NULL DEFAULT NULL,
+      PRIMARY KEY (\`pawnshop_id\`),
+      KEY \`idx_item_id\` (\`item_id\`),
+      KEY \`idx_item_type\` (\`item_type\`),
+      KEY \`idx_seller_name\` (\`seller_name\`),
+      KEY \`idx_price\` (\`price\`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  `);
+
+  const [columnRows] = await db.execute(`
+    SELECT COUNT(*) AS total
+    FROM information_schema.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE()
+      AND TABLE_NAME = 'items'
+      AND COLUMN_NAME = 'boss_jewel_created_at'
+  `);
+
+  if (Number(columnRows?.[0]?.total || 0) === 0) {
+    await db.execute(`
+      ALTER TABLE \`items\`
+      ADD COLUMN \`boss_jewel_created_at\` INT UNSIGNED NULL DEFAULT NULL
+    `);
+  }
 }
 
 const getEpicJewelReport = async (req, res) => {
@@ -49,6 +108,7 @@ const getEpicJewelReport = async (req, res) => {
   try {
     const db = initializeConnection();
     await ensurePawnshopTable(db);
+    await ensureBossJewelTrackingSchema(db);
 
     const page = parseInt(req.query.page, 10) || 1;
     const limit = parseInt(req.query.limit, 10) || 15;
@@ -64,7 +124,7 @@ const getEpicJewelReport = async (req, res) => {
     const itemTypeFilter = itemType ? [itemType] : epicJewelIds;
     const itemTypePlaceholder = itemTypeFilter.map(() => "?").join(",");
 
-    let ownedWhereClause = `i.item_type IN (${itemTypePlaceholder}) AND i.boss_jewel_created_at IS NOT NULL`;
+    let ownedWhereClause = `i.item_type IN (${itemTypePlaceholder})`;
     let auctionWhereClause = `p.itemType IN (${itemTypePlaceholder})`;
     const ownedParams = [...itemTypeFilter];
     const auctionParams = [...itemTypeFilter];
@@ -77,7 +137,7 @@ const getEpicJewelReport = async (req, res) => {
         SELECT 
           i.item_id, 
           i.item_type,
-          FROM_UNIXTIME(i.boss_jewel_created_at) as creation_time,
+          NULL as creation_time,
           i.location,
           CASE 
             WHEN i.location = 'CLANWH' THEN cs_clan.name
@@ -96,7 +156,7 @@ const getEpicJewelReport = async (req, res) => {
         LEFT JOIN clan_subpledges cs_clan ON i.owner_id = cs_clan.clan_id AND cs_clan.type = 0 AND i.location = 'CLANWH'
         WHERE ${ownedWhereClause}
         ${search ? `AND (CASE WHEN i.location = 'CLANWH' THEN cs_clan.name ELSE c.char_name END LIKE ? OR COALESCE(cs.name, cs_clan.name) LIKE ?)` : ""}
-        ORDER BY i.boss_jewel_created_at DESC
+        ORDER BY i.item_id DESC
         LIMIT ${safeLimit} OFFSET ${safeOffset};
       `;
 
@@ -212,7 +272,7 @@ const getEpicJewelReport = async (req, res) => {
       SELECT 
         i.item_id, 
         i.item_type,
-        FROM_UNIXTIME(i.boss_jewel_created_at) as creation_time,
+        NULL as creation_time,
         i.location,
         CASE 
           WHEN i.location = 'CLANWH' THEN cs_clan.name
@@ -225,7 +285,7 @@ const getEpicJewelReport = async (req, res) => {
         NULL as auction_date,
         NULL as original_item_id,
         NULL as pawnshop_id,
-        i.boss_jewel_created_at as sort_date
+        i.item_id as sort_date
       FROM items i
       LEFT JOIN characters c ON i.owner_id = c.obj_Id
       LEFT JOIN clan_subpledges cs ON c.clanid = cs.clan_id AND cs.type = 0

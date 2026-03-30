@@ -22,6 +22,30 @@ const RAID_BOSS_IDS = [
   25514, 25523, 25524, 25527, 29056, 29060,
 ];
 
+function getRaidBossDisplayTimezone() {
+  return (
+    process.env.RAID_BOSS_DISPLAY_TZ ||
+    process.env.LOCAL_RAID_BOSS_DISPLAY_TZ ||
+    "America/Sao_Paulo"
+  );
+}
+
+/** Horário central de nascimento a partir de adjustedTimestamp (s), ±15 min, ex.: 21:45-22:15 */
+function formatSpawnWindowPlusMinus15(adjustedTimestampSec) {
+  if (!adjustedTimestampSec || adjustedTimestampSec <= 0) return null;
+  const tz = getRaidBossDisplayTimezone();
+  const centerMs = adjustedTimestampSec * 1000;
+  const start = new Date(centerMs - 15 * 60 * 1000);
+  const end = new Date(centerMs + 15 * 60 * 1000);
+  const fmt = new Intl.DateTimeFormat("pt-BR", {
+    timeZone: tz,
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+  return `${fmt.format(start)}-${fmt.format(end)}`;
+}
+
 const RAID_BOSS_NAMES = {
   25001: "Greyclaw Kutus", 25004: "Turek Mercenary Captain", 25007: "Retreat Spider Cletu",
   25010: "Furious Thieles", 25013: "Ghost of Peasant Leader", 25016: "The 3rd Underwater Guardian",
@@ -138,27 +162,33 @@ const getRaidBossStatus = async (req, res) => {
         isAlive = currentHp !== null && currentHp > 0;
       }
 
+      const spawnWindow =
+        !isAlive && timeUntilRespawn?.timestamp
+          ? formatSpawnWindowPlusMinus15(timeUntilRespawn.timestamp)
+          : null;
+
       return {
         id: bossId,
         name: RAID_BOSS_NAMES[bossId] || `Boss ${bossId}`,
         timeUntilRespawn,
+        spawnWindow,
         currentHp,
         currentMp,
         isAlive,
-        status: isAlive ? "Vivo" : null,
+        status: isAlive ? "alive" : "dead",
       };
     });
 
-    const categoryOrder = { "00-04": 1, "05-09": 2, "10+": 3 };
+    // Mortos com respawn mais próximo no topo (timestamp menor primeiro); vivos por último
     raidBosses.sort((a, b) => {
-      if (a.isAlive && !b.isAlive) return -1;
-      if (!a.isAlive && b.isAlive) return 1;
+      if (!a.isAlive && b.isAlive) return -1;
+      if (a.isAlive && !b.isAlive) return 1;
       if (!a.isAlive && !b.isAlive) {
-        const catA = a.timeUntilRespawn?.category || "10+";
-        const catB = b.timeUntilRespawn?.category || "10+";
-        return (categoryOrder[catA] || 3) - (categoryOrder[catB] || 3);
+        const tA = a.timeUntilRespawn?.timestamp ?? Number.MAX_SAFE_INTEGER;
+        const tB = b.timeUntilRespawn?.timestamp ?? Number.MAX_SAFE_INTEGER;
+        return tA - tB;
       }
-      return 0;
+      return String(a.name).localeCompare(String(b.name));
     });
 
     return res.status(200).json({ success: true, raidBosses });

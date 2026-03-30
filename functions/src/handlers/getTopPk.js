@@ -19,7 +19,7 @@ exports.getTopPk = async (req, res) => {
       SELECT 
         c.char_name, 
         cs.name as clan_name,
-        c.classid as class_id,
+        c.base_class_id as class_id,
         COALESCE(c.pkkills, 0) as pkkills
       FROM characters c
       LEFT JOIN clan_subpledges cs ON c.clanid = cs.clan_id AND cs.type = 0

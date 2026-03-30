@@ -2,14 +2,19 @@ const mysql = require("mysql2/promise");
 
 let pool = null;
 
+function extractBlockedHostFromMessage(message = "") {
+  const match = message.match(/Host '([^']+)' is not allowed/i);
+  return match ? match[1] : null;
+}
+
 function initializeConnection() {
   if (pool) return pool;
 
-  const hostInput = (process.env.DB_HOST || "").trim();
-  const user = (process.env.DB_USER || "").trim();
-  const password = (process.env.DB_PASSWORD || "").trim();
-  const database = (process.env.DB_DATABASE || "").trim();
-  const portInput = (process.env.DB_PORT || "").trim();
+  const hostInput = (process.env.DB_HOST || process.env.LOCAL_DB_HOST || "").trim();
+  const user = (process.env.DB_USER || process.env.LOCAL_DB_USER || "").trim();
+  const password = (process.env.DB_PASSWORD || process.env.LOCAL_DB_PASSWORD || "").trim();
+  const database = (process.env.DB_DATABASE || process.env.LOCAL_DB_DATABASE || "").trim();
+  const portInput = (process.env.DB_PORT || process.env.LOCAL_DB_PORT || "").trim();
 
   let host = hostInput;
   let port = 3306;
@@ -33,6 +38,14 @@ function initializeConnection() {
     throw new Error("Database env vars are missing.");
   }
 
+  // Log seguro para ajudar a diagnosticar whitelist/firewall no MySQL.
+  console.log("[DB] Initializing pool", {
+    host,
+    port,
+    database,
+    user,
+  });
+
   pool = mysql.createPool({
     host,
     user,
@@ -43,6 +56,32 @@ function initializeConnection() {
     waitForConnections: true,
     queueLimit: 0,
     charset: "utf8mb4",
+    connectTimeout: 5000,
+  });
+
+  pool.on("connection", (connection) => {
+    console.log("[DB] Connection established", {
+      connectionThreadId: connection.threadId,
+      targetHost: host,
+      targetPort: port,
+      database,
+    });
+  });
+
+  pool.on("error", (error) => {
+    const blockedHost = extractBlockedHostFromMessage(
+      error?.sqlMessage || error?.message || ""
+    );
+    console.error("[DB] Pool error", {
+      code: error?.code,
+      errno: error?.errno,
+      sqlState: error?.sqlState,
+      sqlMessage: error?.sqlMessage,
+      message: error?.message,
+      targetHost: host,
+      targetPort: port,
+      blockedHost,
+    });
   });
 
   return pool;

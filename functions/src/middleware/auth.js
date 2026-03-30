@@ -1,7 +1,7 @@
 const jwt = require("jsonwebtoken");
 
 function getJWTSecret() {
-  const secret = process.env.JWT_SECRET;
+  const secret = process.env.JWT_SECRET || process.env.LOCAL_JWT_SECRET;
   if (!secret) throw new Error("JWT_SECRET não configurado.");
   return secret.trim();
 }
