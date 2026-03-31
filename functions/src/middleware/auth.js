@@ -41,7 +41,7 @@ function generateToken(email) {
 const COOKIE_OPTIONS = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production" || Boolean(process.env.FIREBASE_CONFIG),
-  sameSite: "lax",
+  sameSite: "strict",
   maxAge: 24 * 60 * 60 * 1000,
   path: "/",
 };

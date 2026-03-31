@@ -38,14 +38,6 @@ function initializeConnection() {
     throw new Error("Database env vars are missing.");
   }
 
-  // Log seguro para ajudar a diagnosticar whitelist/firewall no MySQL.
-  console.log("[DB] Initializing pool", {
-    host,
-    port,
-    database,
-    user,
-  });
-
   pool = mysql.createPool({
     host,
     user,
@@ -59,15 +51,6 @@ function initializeConnection() {
     connectTimeout: 5000,
   });
 
-  pool.on("connection", (connection) => {
-    console.log("[DB] Connection established", {
-      connectionThreadId: connection.threadId,
-      targetHost: host,
-      targetPort: port,
-      database,
-    });
-  });
-
   pool.on("error", (error) => {
     const blockedHost = extractBlockedHostFromMessage(
       error?.sqlMessage || error?.message || ""
@@ -78,8 +61,6 @@ function initializeConnection() {
       sqlState: error?.sqlState,
       sqlMessage: error?.sqlMessage,
       message: error?.message,
-      targetHost: host,
-      targetPort: port,
       blockedHost,
     });
   });

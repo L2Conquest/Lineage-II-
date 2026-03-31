@@ -1,5 +1,3 @@
-import { useState } from 'react'
-
 interface AccountProps {
   onLogin: (accountName: string) => void
   isLoggedIn?: boolean
@@ -7,43 +5,6 @@ interface AccountProps {
 }
 
 function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProps) {
-  const [isLogin, setIsLogin] = useState(true)
-  const [error, setError] = useState('')
-  const [formData, setFormData] = useState({
-    account: '',
-    password: '',
-    confirmPassword: '',
-    email: ''
-  })
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }))
-    setError('')
-  }
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (isLogin) {
-      // Hardcoded login: teste / teste
-      if (formData.account === 'teste' && formData.password === 'teste') {
-        onLogin('teste')
-      } else {
-        setError('Invalid account or password')
-      }
-    } else {
-      // Registration logic
-      if (formData.password !== formData.confirmPassword) {
-        setError('Passwords do not match!')
-        return
-      }
-      setError('Registration is currently disabled. Please use the test account: teste / teste')
-    }
-  }
-
   return (
     <section 
       id="account" 
@@ -79,168 +40,21 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
           ) : (
             <>
               <h2 className="text-3xl font-bold text-white mb-6 text-center">
-                {isLogin ? 'Login' : 'Create Account'}
+                Account Panel Preview
               </h2>
-
-          {error && (
-            <div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 rounded-md text-red-300 text-sm">
-              {error}
-            </div>
-          )}
-
-          {isLogin ? (
-            <>
-              {/* Login Form */}
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label htmlFor="login-account" className="block text-sm font-medium text-white mb-2">
-                    Account
-                  </label>
-                  <input
-                    type="text"
-                    id="login-account"
-                    name="account"
-                    value={formData.account}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-2 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
-                    placeholder="Enter your account"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="login-password" className="block text-sm font-medium text-white mb-2">
-                    Password
-                  </label>
-                  <input
-                    type="password"
-                    id="login-password"
-                    name="password"
-                    value={formData.password}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-2 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
-                    placeholder="Enter your password"
-                    required
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full py-3 bg-[#7060FF] hover:bg-[#5a4dd9] text-white font-bold rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-[#7060FF]/50"
-                >
-                  Login
-                </button>
-              </form>
-
-              {/* Link to create account */}
-              <div className="mt-6 text-center">
-                <p className="text-white text-sm">
-                  Don't have an account yet?{' '}
-                  <button
-                    onClick={() => {
-                      setIsLogin(false)
-                      setFormData({ account: '', password: '', confirmPassword: '', email: '' })
-                    }}
-                    className="text-white hover:text-white-light font-medium underline transition-colors"
-                  >
-                    Create one here
-                  </button>
-                </p>
-              </div>
-            </>
-          ) : (
-            <>
-              {/* Registration Form */}
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label htmlFor="register-account" className="block text-sm font-medium text-white mb-2">
-                    Account
-                  </label>
-                  <input
-                    type="text"
-                    id="register-account"
-                    name="account"
-                    value={formData.account}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-2 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
-                    placeholder="Enter your account"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="register-email" className="block text-sm font-medium text-white mb-2">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="register-email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-2 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
-                    placeholder="Enter your email"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="register-password" className="block text-sm font-medium text-white mb-2">
-                    Password
-                  </label>
-                  <input
-                    type="password"
-                    id="register-password"
-                    name="password"
-                    value={formData.password}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-2 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
-                    placeholder="Enter your password"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="register-confirm-password" className="block text-sm font-medium text-white mb-2">
-                    Confirm Password
-                  </label>
-                  <input
-                    type="password"
-                    id="register-confirm-password"
-                    name="confirmPassword"
-                    value={formData.confirmPassword}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-2 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
-                    placeholder="Confirm your password"
-                    required
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full py-3 bg-[#7060FF] hover:bg-[#5a4dd9] text-white font-bold rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-[#7060FF]/50"
-                >
-                  Create Account
-                </button>
-              </form>
-
-              {/* Link back to login */}
-              <div className="mt-6 text-center">
-                <p className="text-white text-sm">
-                  Already have an account?{' '}
-                  <button
-                    onClick={() => {
-                      setIsLogin(true)
-                      setFormData({ account: '', password: '', confirmPassword: '', email: '' })
-                    }}
-                    className="text-white hover:text-white-light font-medium underline transition-colors"
-                  >
-                    Login here
-                  </button>
-                </p>
-              </div>
-            </>
-          )}
+              <p className="text-white/85 text-center mb-4">
+                O login real ainda nao esta habilitado. Esta secao mostra apenas o layout do painel.
+              </p>
+              <p className="text-white/70 text-center text-sm mb-6">
+                Quando a autenticacao real for implementada, este acesso de demonstracao sera removido.
+              </p>
+              <button
+                type="button"
+                onClick={() => onLogin('Demo User')}
+                className="w-full py-3 bg-[#7060FF] hover:bg-[#5a4dd9] text-white font-bold rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-[#7060FF]/50"
+              >
+                Acessar painel de demonstracao
+              </button>
             </>
           )}
         </div>

@@ -1,6 +1,7 @@
 export interface RaidBossRankItem {
   id: number
   name: string
+  level?: string | null
   status: 'alive' | 'dead'
   respawnWindow?: string
 }
@@ -24,11 +25,11 @@ export interface PvpPkRankItem {
 }
 
 export const raidBossMock: RaidBossRankItem[] = [
-  { id: 25035, name: "Shilen's Messenger Cabrio", status: 'alive' },
-  { id: 25220, name: 'Death Lord Hallate', status: 'alive' },
-  { id: 25286, name: 'Anakim', status: 'dead', respawnWindow: '05-09h' },
-  { id: 25283, name: 'Lilith', status: 'dead', respawnWindow: '00-04h' },
-  { id: 25325, name: 'Flame of Splendor Barakiel', status: 'dead', respawnWindow: '10+h' },
+  { id: 25035, name: "Shilen's Messenger Cabrio", level: '70', status: 'alive' },
+  { id: 25220, name: 'Death Lord Hallate', level: '73', status: 'alive' },
+  { id: 25286, name: 'Anakim', level: '80', status: 'dead', respawnWindow: '05-09h' },
+  { id: 25283, name: 'Lilith', level: '80', status: 'dead', respawnWindow: '00-04h' },
+  { id: 25325, name: 'Flame of Splendor Barakiel', level: '80', status: 'dead', respawnWindow: '10+h' },
 ]
 
 export const bossJewelMock: BossJewelRankItem[] = [

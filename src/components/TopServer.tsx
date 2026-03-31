@@ -179,6 +179,7 @@ function TopServer() {
                     <thead>
                       <tr className="text-left border-b border-white/10 text-white/70">
                         <th className="py-3 pr-4">Boss</th>
+                        <th className="py-3 pr-4">Level</th>
                         <th className="py-3 pr-4">Status</th>
                         <th className="py-3">Respawn (±15 min)</th>
                       </tr>
@@ -187,12 +188,13 @@ function TopServer() {
                       {visibleRaidBosses.length > 0 ? visibleRaidBosses.map((boss) => (
                         <tr key={boss.id} className="border-b border-white/5">
                           <td className="py-3 pr-4">{boss.name}</td>
+                          <td className="py-3 pr-4">{boss.level ?? '-'}</td>
                           <td className="py-3 pr-4">{boss.status}</td>
                           <td className="py-3">{boss.respawnWindow || '-'}</td>
                         </tr>
                       )) : (
                         <tr>
-                          <td className="py-6 text-center text-white/60" colSpan={3}>Ainda não há dados de Raid Boss.</td>
+                          <td className="py-6 text-center text-white/60" colSpan={4}>Ainda não há dados de Raid Boss.</td>
                         </tr>
                       )}
                     </tbody>

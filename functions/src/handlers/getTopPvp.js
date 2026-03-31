@@ -28,8 +28,8 @@ exports.getTopPvp = async (req, res) => {
         AND c.char_name != 'null'
         AND c.obj_Id NOT IN (268475668, 268493913, 268494914, 268631171, 268879901)
       ORDER BY pvpkills DESC
-      LIMIT ${safeLimit}
-    `);
+      LIMIT ?
+    `, [safeLimit]);
 
     sendSuccess(res, rows);
   } catch (error) {

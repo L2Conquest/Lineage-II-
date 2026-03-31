@@ -12,6 +12,7 @@ const cookieParser = require("cookie-parser");
 const { defineSecret } = require("firebase-functions/params");
 const admin = require("firebase-admin");
 const { securityMiddleware, rateLimit, validatePayloadSize, loginRateLimit } = require("./src/middleware/security");
+const { authenticateToken, COOKIE_OPTIONS } = require("./src/middleware/auth");
 
 const getRaidBossStatus = require("./src/handlers/getRaidBossStatus");
 const getEpicJewelReport = require("./src/handlers/getEpicJewelReport");
@@ -31,6 +32,7 @@ const jwtSecret = defineSecret("JWT_SECRET");
 const app = express();
 const router = express.Router();
 
+app.set("trust proxy", 1);
 app.use(cookieParser());
 app.use(express.json());
 app.use(securityMiddleware);
@@ -50,7 +52,28 @@ router.get("/stats/epic-jewel-report", getEpicJewelReport);
 router.get("/stats/top-pvp", getTopPvp);
 router.get("/stats/top-pk", getTopPk);
 router.post("/login", loginRateLimit, login);
-router.post("/register", register);
+
+router.post("/register", loginRateLimit, (req, res, next) => {
+  const allowPublicRegister = process.env.ALLOW_PUBLIC_REGISTER === "true";
+  if (!allowPublicRegister) {
+    return res.status(403).json({
+      error: "Cadastro público desabilitado. Contate a administração.",
+    });
+  }
+  return next();
+}, register);
+
+router.get("/auth/me", authenticateToken, (req, res) => {
+  return res.status(200).json({
+    authenticated: true,
+    email: req.user?.email || null,
+  });
+});
+
+router.post("/auth/logout", (req, res) => {
+  res.clearCookie("authToken", COOKIE_OPTIONS);
+  return res.status(200).json({ message: "Logout realizado com sucesso." });
+});
 
 app.use("/api", router);
 app.use("/", router);

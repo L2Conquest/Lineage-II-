@@ -1,5 +1,4 @@
 const initializeConnection = require("../db/connection");
-const { generateToken } = require("../middleware/auth");
 const {
   sanitizeString,
   validateEmail,
@@ -46,11 +45,9 @@ module.exports = async function register(req, res) {
       hashedPassword,
     ]);
 
-    const token = generateToken(sanitizedEmail);
     return res.status(201).json({
       message: "Conta master criada com sucesso!",
       email: sanitizedEmail,
-      token,
     });
   } catch (error) {
     if (error.code === "ER_DUP_ENTRY") {

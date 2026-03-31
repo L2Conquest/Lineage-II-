@@ -188,21 +188,9 @@ function App() {
     }
   }, [showDashboard, showRegras, isLoggedIn, isMobile])
 
-  // Check if user is logged in on mount (from localStorage or session)
-  useEffect(() => {
-    const savedLogin = localStorage.getItem('isLoggedIn')
-    const savedAccount = localStorage.getItem('accountName')
-    if (savedLogin === 'true' && savedAccount) {
-      setIsLoggedIn(true)
-      setAccountName(savedAccount)
-    }
-  }, [])
-
   const handleLogin = (name: string) => {
     setAccountName(name)
     setIsLoggedIn(true)
-    localStorage.setItem('isLoggedIn', 'true')
-    localStorage.setItem('accountName', name)
     // Redirect to dashboard after login
     setShowDashboard(true)
   }
@@ -211,8 +199,6 @@ function App() {
     setIsLoggedIn(false)
     setAccountName('')
     setShowDashboard(false)
-    localStorage.removeItem('isLoggedIn')
-    localStorage.removeItem('accountName')
     window.location.hash = ''
     // Scroll to top when logging out
     window.scrollTo({ top: 0, behavior: 'smooth' })

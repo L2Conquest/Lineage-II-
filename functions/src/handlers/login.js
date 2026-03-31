@@ -33,7 +33,6 @@ module.exports = async function login(req, res) {
     return res.json({
       message: "Login bem-sucedido!",
       email: user.email,
-      token,
     });
   } catch (error) {
     return res.status(500).json({ error: "Erro no servidor durante o login." });

@@ -26,6 +26,7 @@ export async function getRaidBossStatus(): Promise<{ raidBosses: RaidBossRankIte
   const data = await request<{ raidBosses: Array<{
     id: number
     name: string
+    level?: string | null
     status: 'alive' | 'dead' | 'Vivo' | null
     spawnWindow?: string | null
     timeUntilRespawn?: { category?: string } | null
@@ -35,6 +36,7 @@ export async function getRaidBossStatus(): Promise<{ raidBosses: RaidBossRankIte
     raidBosses: (data.raidBosses || []).map((item) => ({
       id: item.id,
       name: item.name,
+      level: item.level ?? null,
       status: item.status === 'alive' || item.status === 'Vivo' ? 'alive' : 'dead',
       respawnWindow: item.spawnWindow || item.timeUntilRespawn?.category || undefined,
     })),

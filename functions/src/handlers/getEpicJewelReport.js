@@ -1,5 +1,6 @@
 const initializeConnection = require("../db/connection");
-const { containsSQLiPattern } = require("../utils/validation");
+const { containsSQLiPattern, validatePositiveInteger } = require("../utils/validation");
+const { setupResponseHeaders, isTransientError, logError } = require("../utils/responseHelpers");
 
 async function ensurePawnshopTable(db) {
   const createTableSQL = `
@@ -82,39 +83,22 @@ async function ensureBossJewelTrackingSchema(db) {
 }
 
 const getEpicJewelReport = async (req, res) => {
-  const allowedOrigins = [
-    "https://projetol2eldoria.web.app",
-    "https://projetol2eldoria.firebaseapp.com",
-    "https://l2aegis.web.app",
-    "https://l2aegis.firebaseapp.com",
-    "http://localhost:5173",
-    "http://localhost:3000",
-  ];
-
-  const origin = req.headers.origin;
-  if (allowedOrigins.includes(origin)) {
-    res.set("Access-Control-Allow-Origin", origin);
-  }
-  res.set("Access-Control-Allow-Credentials", "true");
-
-  if (req.method === "OPTIONS") {
-    res.set("Access-Control-Allow-Methods", "GET");
-    res.set("Access-Control-Allow-Headers", "Content-Type, Authorization");
-    res.set("Access-Control-Max-Age", "3600");
-    res.status(204).send("");
-    return;
-  }
+  if (!setupResponseHeaders(req, res)) return;
 
   try {
     const db = initializeConnection();
     await ensurePawnshopTable(db);
     await ensureBossJewelTrackingSchema(db);
 
-    const page = parseInt(req.query.page, 10) || 1;
-    const limit = parseInt(req.query.limit, 10) || 15;
-    const offset = (page - 1) * limit;
+    const pageValidation = validatePositiveInteger(req.query.page || 1, "page", 100000);
+    const limitValidation = validatePositiveInteger(req.query.limit || 15, "limit", 100);
+    const page = pageValidation.valid ? Math.max(1, pageValidation.value) : 1;
+    const limit = limitValidation.valid ? Math.max(1, limitValidation.value) : 15;
+    const offset = Math.max(0, (page - 1) * limit);
+    const safeLimit = limit;
+    const safeOffset = offset;
     const status = req.query.status;
-    const itemType = req.query.item_type ? parseInt(req.query.item_type, 10) : null;
+    const itemType = req.query.item_type ? Number.parseInt(req.query.item_type, 10) : null;
     const search = req.query.search ? req.query.search.trim() : null;
     if (search && containsSQLiPattern(search)) {
       return res.status(400).json({ error: "Parâmetro de busca inválido." });
@@ -130,9 +114,6 @@ const getEpicJewelReport = async (req, res) => {
     const auctionParams = [...itemTypeFilter];
 
     if (status === "owned") {
-      const safeLimit = parseInt(limit, 10) || 15;
-      const safeOffset = parseInt(offset, 10) || 0;
-
       const ownedQuery = `
         SELECT 
           i.item_id, 
@@ -199,8 +180,6 @@ const getEpicJewelReport = async (req, res) => {
 
     if (status === "auction") {
       try {
-        const safeLimit = parseInt(limit, 10) || 15;
-        const safeOffset = parseInt(offset, 10) || 0;
         const auctionQuery = `
           SELECT 
             p.id as item_id,
@@ -331,8 +310,6 @@ const getEpicJewelReport = async (req, res) => {
         auctionQueryParams.push(searchPattern, searchPattern);
       }
 
-      const safeLimit = parseInt(limit, 10) || 15;
-      const safeOffset = parseInt(offset, 10) || 0;
       const finalQuery = `
         SELECT 
           item_id, item_type, creation_time, location, char_name, clan_name, status,
@@ -393,15 +370,13 @@ const getEpicJewelReport = async (req, res) => {
         },
       });
     } catch (auctionError) {
-      const safeLimit2 = parseInt(limit, 10) || 15;
-      const safeOffset2 = parseInt(offset, 10) || 0;
       const finalQuery = `
         SELECT 
           item_id, item_type, creation_time, location, char_name, clan_name, status,
           auction_price, auction_currency, auction_date, original_item_id, pawnshop_id
         FROM (${ownedQuery}) AS combined
         ORDER BY sort_date DESC
-        LIMIT ${safeLimit2} OFFSET ${safeOffset2};
+        LIMIT ${safeLimit} OFFSET ${safeOffset};
       `;
       const allParams = [...ownedQueryParams];
       const [ownedRows] = await db.execute(finalQuery, allParams);
@@ -435,27 +410,8 @@ const getEpicJewelReport = async (req, res) => {
       });
     }
   } catch (error) {
-    console.error("Get epic jewel report error:", {
-      message: error.message,
-      code: error.code,
-      errno: error.errno,
-      sqlState: error.sqlState,
-      sqlMessage: error.sqlMessage,
-      stack: error.stack?.split("\n").slice(0, 5).join("\n"),
-      timestamp: new Date().toISOString(),
-    });
-
-    const transientCodes = [
-      "ECONNREFUSED",
-      "ETIMEDOUT",
-      "ENOTFOUND",
-      "PROTOCOL_CONNECTION_LOST",
-      "ER_ACCESS_DENIED_ERROR",
-      "ER_BAD_DB_ERROR",
-      "ER_NO_SUCH_TABLE",
-      "ER_BAD_FIELD_ERROR",
-    ];
-    if (transientCodes.includes(error.code)) {
+    logError("Get epic jewel report", error);
+    if (isTransientError(error)) {
       return res.status(503).json({
         error: "Serviço temporariamente indisponível. Tente novamente.",
       });

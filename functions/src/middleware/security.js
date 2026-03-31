@@ -16,23 +16,23 @@ setInterval(() => {
 }, 60 * 1000);
 
 function isDevelopment(req) {
-  const host = req.headers.host || "";
-  const isLocalhost =
-    host.includes("localhost") ||
-    host.includes("127.0.0.1") ||
-    host.includes(":5001");
-
   return (
+    process.env.RATE_LIMIT_DISABLED === "true" ||
     process.env.FUNCTIONS_EMULATOR === "true" ||
     process.env.FIREBASE_CONFIG === undefined ||
-    (process.env.NODE_ENV && process.env.NODE_ENV !== "production") ||
-    isLocalhost
+    (process.env.NODE_ENV && process.env.NODE_ENV !== "production")
   );
 }
 
 function getClientKey(req) {
+  const forwarded = req.headers["x-forwarded-for"];
+  const forwardedIp = Array.isArray(forwarded)
+    ? forwarded[0]
+    : forwarded?.split(",")[0]?.trim();
+
   return (
-    req.headers["x-forwarded-for"]?.split(",")[0]?.trim() ||
+    forwardedIp ||
+    req.ip ||
     req.connection.remoteAddress ||
     "unknown"
   );
@@ -83,8 +83,17 @@ function validatePayloadSize(req, res, next) {
 function securityMiddleware(req, res, next) {
   res.set("X-Content-Type-Options", "nosniff");
   res.set("X-Frame-Options", "DENY");
-  res.set("X-XSS-Protection", "1; mode=block");
   res.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  res.set("Cross-Origin-Opener-Policy", "same-origin");
+  res.set("Cross-Origin-Resource-Policy", "same-site");
+  res.set("Content-Security-Policy", "default-src 'self'; frame-ancestors 'none'; base-uri 'self';");
+
+  const proto = req.headers["x-forwarded-proto"];
+  const isHttps = req.secure || proto === "https";
+  if (isHttps) {
+    res.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  }
 
   const allowedMethods = ["GET", "POST", "PUT", "DELETE", "OPTIONS"];
   if (!allowedMethods.includes(req.method)) {

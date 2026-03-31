@@ -9,7 +9,7 @@
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "deploy:hosting": "firebase deploy --only hosting",
-    "deploy:functions": "\"C:/Program Files (x86)/Google/Cloud SDK/google-cloud-sdk/bin/gcloud.cmd\" functions deploy api --gen2 --region=us-central1 --runtime=nodejs20 --entry-point=api --source=functions --trigger-http --allow-unauthenticated --vpc-connector=projects/l2aegis/locations/us-central1/connectors/serverless-conn --egress-settings=all --set-secrets=DB_HOST=DB_HOST:latest,DB_USER=DB_USER:latest,DB_PASSWORD=DB_PASSWORD:latest,DB_DATABASE=DB_DATABASE:latest,JWT_SECRET=JWT_SECRET:latest --project=l2aegis",
+    "deploy:functions": "cmd /c \"\"C:\\Program Files (x86)\\Google\\Cloud SDK\\google-cloud-sdk\\bin\\gcloud.cmd\" functions deploy api --gen2 --region=us-central1 --runtime=nodejs20 --entry-point=api --source=functions --trigger-http --allow-unauthenticated --vpc-connector=projects/l2aegis/locations/us-central1/connectors/serverless-conn --egress-settings=all --set-secrets=DB_HOST=DB_HOST:latest,DB_USER=DB_USER:latest,DB_PASSWORD=DB_PASSWORD:latest,DB_DATABASE=DB_DATABASE:latest,JWT_SECRET=JWT_SECRET:latest --project=l2aegis\"",
     "deploy": "npm run build && npm run deploy:hosting && npm run deploy:functions",
     "launcher": "npx electron ./launcher-electron",
     "functions:install": "npm --prefix functions install",
