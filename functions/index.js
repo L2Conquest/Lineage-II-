@@ -24,6 +24,8 @@ const forgotPasswordRequest = require("./src/handlers/forgotPasswordRequest");
 const forgotPasswordAccounts = require("./src/handlers/forgotPasswordAccounts");
 const forgotPasswordReset = require("./src/handlers/forgotPasswordReset");
 const getCharacters = require("./src/handlers/getCharacters");
+const getAccountSettings = require("./src/handlers/getAccountSettings");
+const changePassword = require("./src/handlers/changePassword");
 
 admin.initializeApp();
 
@@ -101,6 +103,8 @@ router.post("/register", loginRateLimit, (req, res, next) => {
   return next();
 }, register);
 router.get("/auth/characters", authenticateToken, getCharacters);
+router.get("/auth/settings", authenticateToken, getAccountSettings);
+router.post("/auth/change-password", authenticateToken, loginRateLimit, changePassword);
 router.post("/auth/forgot-password/request", loginRateLimit, forgotPasswordRequest);
 router.get("/auth/forgot-password/accounts", forgotPasswordAccounts);
 router.post("/auth/forgot-password/reset", loginRateLimit, forgotPasswordReset);

@@ -17,11 +17,27 @@ interface Character {
   race: string
 }
 
+interface AccountSettings {
+  email: string
+  totalAccounts: number
+  maxAccountsPerEmail: number
+  remainingAccounts: number
+}
+
 function Dashboard({ accountName, onLogout }: DashboardProps) {
-  const [activeTab, setActiveTab] = useState<'characters' | 'donations'>('characters')
+  const [activeTab, setActiveTab] = useState<'characters' | 'donations' | 'settings'>('characters')
   const [characters, setCharacters] = useState<Character[]>([])
   const [charactersLoading, setCharactersLoading] = useState(true)
   const [charactersError, setCharactersError] = useState('')
+  const [settings, setSettings] = useState<AccountSettings | null>(null)
+  const [settingsLoading, setSettingsLoading] = useState(true)
+  const [settingsError, setSettingsError] = useState('')
+  const [currentPassword, setCurrentPassword] = useState('')
+  const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [changePasswordLoading, setChangePasswordLoading] = useState(false)
+  const [changePasswordMessage, setChangePasswordMessage] = useState('')
+  const [changePasswordError, setChangePasswordError] = useState('')
   const apiBaseUrl = useMemo(
     () => import.meta.env.VITE_TOP_SERVER_API_BASE_URL || '/api',
     []
@@ -89,6 +105,80 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
     }
   }, [apiBaseUrl, authHeaders])
 
+  useEffect(() => {
+    let mounted = true
+    async function loadSettings() {
+      setSettingsLoading(true)
+      setSettingsError('')
+      try {
+        const response = await fetch(`${apiBaseUrl}/auth/settings`, {
+          method: 'GET',
+          credentials: 'include',
+          headers: authHeaders,
+        })
+        const payload = await response.json().catch(() => null)
+        if (!response.ok) {
+          throw new Error(payload?.error || 'Nao foi possivel carregar configuracoes.')
+        }
+        if (mounted) {
+          setSettings(payload as AccountSettings)
+        }
+      } catch (error) {
+        if (mounted) {
+          setSettings(null)
+          setSettingsError(error instanceof Error ? error.message : 'Erro ao carregar configuracoes.')
+        }
+      } finally {
+        if (mounted) setSettingsLoading(false)
+      }
+    }
+
+    loadSettings()
+    return () => {
+      mounted = false
+    }
+  }, [apiBaseUrl, authHeaders])
+
+  async function handleChangePassword(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setChangePasswordError('')
+    setChangePasswordMessage('')
+
+    if (newPassword !== confirmPassword) {
+      setChangePasswordError('As novas senhas nao conferem.')
+      return
+    }
+
+    setChangePasswordLoading(true)
+    try {
+      const response = await fetch(`${apiBaseUrl}/auth/change-password`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          ...authHeaders,
+        },
+        body: JSON.stringify({
+          currentPassword,
+          newPassword,
+        }),
+      })
+      const payload = await response.json().catch(() => null)
+      if (!response.ok) {
+        throw new Error(payload?.error || 'Nao foi possivel alterar a senha.')
+      }
+
+      setChangePasswordMessage(payload?.message || 'Senha alterada com sucesso.')
+      setCurrentPassword('')
+      setNewPassword('')
+      setConfirmPassword('')
+    } catch (error) {
+      setChangePasswordError(error instanceof Error ? error.message : 'Erro ao alterar senha.')
+    } finally {
+      setChangePasswordLoading(false)
+    }
+  }
+
   return (
     <section 
       id="dashboard" 
@@ -139,6 +229,16 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
             }`}
           >
             Donations
+          </button>
+          <button
+            onClick={() => setActiveTab('settings')}
+            className={`px-6 py-3 font-medium transition-all duration-200 ${
+              activeTab === 'settings'
+                ? 'text-white border-b-2 border-white'
+                : 'text-white/80 hover:text-white'
+            }`}
+          >
+            Settings
           </button>
         </div>
 
@@ -193,6 +293,97 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
 
           {activeTab === 'donations' && (
             <Donations accountName={accountName} characters={characters} />
+          )}
+
+          {activeTab === 'settings' && (
+            <div className="max-w-xl">
+              <h3 className="text-3xl font-bold text-white mb-6">Account Settings</h3>
+
+              {settingsLoading ? (
+                <p className="text-white/80">Carregando configuracoes...</p>
+              ) : settingsError ? (
+                <p className="text-red-300">{settingsError}</p>
+              ) : settings ? (
+                <div className="space-y-6">
+                  <div className="bg-dark-2/80 backdrop-blur-sm border border-white/30 rounded-lg p-4">
+                    <p className="text-white mb-2">
+                      <span className="font-semibold">Email:</span> {settings.email}
+                    </p>
+                    <p className="text-white/90">
+                      Voce possui <span className="font-semibold">{settings.totalAccounts}</span> conta(s) neste email,
+                      pode criar mais <span className="font-semibold">{settings.remainingAccounts}</span>.
+                    </p>
+                  </div>
+
+                  <form
+                    onSubmit={handleChangePassword}
+                    className="bg-dark-2/80 backdrop-blur-sm border border-white/30 rounded-lg p-4 space-y-4"
+                  >
+                    <h4 className="text-xl font-bold text-white">Alterar senha</h4>
+
+                    {changePasswordError && (
+                      <p className="text-red-300 text-sm">{changePasswordError}</p>
+                    )}
+                    {changePasswordMessage && (
+                      <p className="text-emerald-300 text-sm">{changePasswordMessage}</p>
+                    )}
+
+                    <div>
+                      <label className="block text-sm font-medium text-white mb-2" htmlFor="current-password">
+                        Senha atual
+                      </label>
+                      <input
+                        id="current-password"
+                        type="password"
+                        value={currentPassword}
+                        onChange={(event) => setCurrentPassword(event.target.value)}
+                        className="w-full px-4 py-2 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
+                        required
+                        autoComplete="current-password"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-white mb-2" htmlFor="new-password">
+                        Nova senha
+                      </label>
+                      <input
+                        id="new-password"
+                        type="password"
+                        value={newPassword}
+                        onChange={(event) => setNewPassword(event.target.value)}
+                        className="w-full px-4 py-2 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
+                        required
+                        autoComplete="new-password"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-white mb-2" htmlFor="confirm-password">
+                        Confirmar nova senha
+                      </label>
+                      <input
+                        id="confirm-password"
+                        type="password"
+                        value={confirmPassword}
+                        onChange={(event) => setConfirmPassword(event.target.value)}
+                        className="w-full px-4 py-2 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
+                        required
+                        autoComplete="new-password"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={changePasswordLoading}
+                      className="w-full py-3 bg-[#7060FF] hover:bg-[#5a4dd9] disabled:opacity-70 text-white font-bold rounded-md transition-all duration-200"
+                    >
+                      {changePasswordLoading ? 'Salvando...' : 'Salvar nova senha'}
+                    </button>
+                  </form>
+                </div>
+              ) : null}
+            </div>
           )}
         </div>
       </div>
