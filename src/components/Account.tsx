@@ -301,19 +301,9 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
                   <div className="mt-6 text-center">
                     <p className="text-white text-sm">
                       Don&apos;t have an account yet?{' '}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setView('register')
-                          setError('')
-                          setSuccess('')
-                          setPassword('')
-                          setConfirmPassword('')
-                        }}
-                        className="text-white hover:text-white-light font-medium underline transition-colors"
-                      >
-                        Create one here
-                      </button>
+                      <span className="inline-block text-white/60 font-medium underline decoration-dotted cursor-not-allowed">
+                        Coming soon...
+                      </span>
                     </p>
                     <button
                       type="button"

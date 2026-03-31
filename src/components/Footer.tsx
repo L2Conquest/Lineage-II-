@@ -44,6 +44,12 @@ const Footer = ({ onNavigate }: FooterProps) => {
         {/* Copyright e créditos */}
         <div className="border-t border-dark-3 pt-4 flex flex-col items-center gap-2 text-xs text-white/60">
           <p>© {currentYear} L2 Aegis. Todos os direitos reservados.</p>
+          <p className="text-white/70">
+            Need Help?{' '}
+            <a href="mailto:support@aegis.org" className="text-gold/90 hover:text-gold-light transition-colors">
+              support@aegis.org
+            </a>
+          </p>
           <p className="flex items-center gap-1.5 flex-wrap justify-center">
             <span>Desenvolvido com</span>
             <svg className="w-3.5 h-3.5 text-gold" fill="currentColor" viewBox="0 0 20 20" aria-hidden>
