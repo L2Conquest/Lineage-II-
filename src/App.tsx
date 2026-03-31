@@ -49,12 +49,21 @@ function isInsideScrollableElement(target: Element, main: HTMLElement | null): b
 function App() {
   const mainRef = useRef<HTMLElement>(null)
   const targetScrollRef = useRef(0)
+  const apiBaseUrl = import.meta.env.VITE_TOP_SERVER_API_BASE_URL || '/api'
 
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [accountName, setAccountName] = useState('')
   const [showDashboard, setShowDashboard] = useState(false)
   const [showRegras, setShowRegras] = useState(() => window.location.hash === '#regras')
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches)
+
+  const getAuthHeaders = (): Record<string, string> => {
+    const headers: Record<string, string> = {}
+    if (typeof window === 'undefined') return headers
+    const token = window.localStorage.getItem('authToken')
+    if (token) headers.Authorization = `Bearer ${token}`
+    return headers
+  }
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 768px)')
@@ -188,6 +197,30 @@ function App() {
     }
   }, [showDashboard, showRegras, isLoggedIn, isMobile])
 
+  useEffect(() => {
+    let mounted = true
+    async function restoreSession() {
+      try {
+        const response = await fetch(`${apiBaseUrl}/auth/me`, {
+          method: 'GET',
+          credentials: 'include',
+          headers: getAuthHeaders(),
+        })
+        if (!response.ok) return
+        const payload = await response.json().catch(() => null)
+        if (!mounted || !payload?.authenticated) return
+        setIsLoggedIn(true)
+        setAccountName(payload?.login || payload?.email || 'User')
+      } catch {
+        // silently ignore when session does not exist
+      }
+    }
+    restoreSession()
+    return () => {
+      mounted = false
+    }
+  }, [apiBaseUrl])
+
   const handleLogin = (name: string) => {
     setAccountName(name)
     setIsLoggedIn(true)
@@ -195,7 +228,19 @@ function App() {
     setShowDashboard(true)
   }
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      await fetch(`${apiBaseUrl}/auth/logout`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: getAuthHeaders(),
+      })
+    } catch {
+      // always clear local state even on network failure
+    }
+    if (typeof window !== 'undefined') {
+      window.localStorage.removeItem('authToken')
+    }
     setIsLoggedIn(false)
     setAccountName('')
     setShowDashboard(false)

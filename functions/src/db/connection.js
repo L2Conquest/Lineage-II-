@@ -10,11 +10,36 @@ function extractBlockedHostFromMessage(message = "") {
 function initializeConnection() {
   if (pool) return pool;
 
-  const hostInput = (process.env.DB_HOST || process.env.LOCAL_DB_HOST || "").trim();
-  const user = (process.env.DB_USER || process.env.LOCAL_DB_USER || "").trim();
-  const password = (process.env.DB_PASSWORD || process.env.LOCAL_DB_PASSWORD || "").trim();
-  const database = (process.env.DB_DATABASE || process.env.LOCAL_DB_DATABASE || "").trim();
-  const portInput = (process.env.DB_PORT || process.env.LOCAL_DB_PORT || "").trim();
+  const isLocalRuntime =
+    process.env.FUNCTIONS_EMULATOR === "true" ||
+    process.env.FIREBASE_CONFIG === undefined ||
+    process.env.NODE_ENV === "development";
+
+  const hostInput = (
+    isLocalRuntime
+      ? process.env.LOCAL_DB_HOST || process.env.DB_HOST || ""
+      : process.env.DB_HOST || process.env.LOCAL_DB_HOST || ""
+  ).trim();
+  const user = (
+    isLocalRuntime
+      ? process.env.LOCAL_DB_USER || process.env.DB_USER || ""
+      : process.env.DB_USER || process.env.LOCAL_DB_USER || ""
+  ).trim();
+  const password = (
+    isLocalRuntime
+      ? process.env.LOCAL_DB_PASSWORD || process.env.DB_PASSWORD || ""
+      : process.env.DB_PASSWORD || process.env.LOCAL_DB_PASSWORD || ""
+  ).trim();
+  const database = (
+    isLocalRuntime
+      ? process.env.LOCAL_DB_DATABASE || process.env.DB_DATABASE || ""
+      : process.env.DB_DATABASE || process.env.LOCAL_DB_DATABASE || ""
+  ).trim();
+  const portInput = (
+    isLocalRuntime
+      ? process.env.LOCAL_DB_PORT || process.env.DB_PORT || ""
+      : process.env.DB_PORT || process.env.LOCAL_DB_PORT || ""
+  ).trim();
 
   let host = hostInput;
   let port = 3306;

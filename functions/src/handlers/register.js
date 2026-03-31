@@ -1,33 +1,21 @@
 const initializeConnection = require("../db/connection");
-const {
-  sanitizeString,
-  validateEmail,
-  validateMasterPassword,
-} = require("../utils/validation");
-const { hashMasterPassword } = require("../utils/passwordHelpers");
-
-async function ensureWebAccountsTable(db) {
-  const createTableSQL = `
-    CREATE TABLE IF NOT EXISTS \`web_accounts\` (
-      \`id\` INT NOT NULL AUTO_INCREMENT,
-      \`email\` VARCHAR(255) NOT NULL,
-      \`password\` VARCHAR(255) NOT NULL,
-      \`created_at\` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      PRIMARY KEY (\`id\`),
-      UNIQUE KEY \`uk_email\` (\`email\`),
-      KEY \`idx_email\` (\`email\`)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-  `;
-  await db.execute(createTableSQL);
-}
+const { sanitizeString, validateEmail, validateMasterPassword, validateGameLogin } = require("../utils/validation");
+const { hashGamePassword } = require("../utils/passwordHelpers");
+const { ensureAccountsTable } = require("../db/ensureAuthTables");
+const { generateToken, COOKIE_OPTIONS } = require("../middleware/auth");
+const MAX_ACCOUNTS_PER_EMAIL = 3;
 
 module.exports = async function register(req, res) {
-  const { email, password } = req.body || {};
+  const { login, email, password } = req.body || {};
+  const sanitizedLogin = sanitizeString(login);
   const sanitizedEmail = sanitizeString(email);
 
-  if (!sanitizedEmail || !password) {
-    return res.status(400).json({ error: "Email e senha são obrigatórios." });
+  if (!sanitizedLogin || !sanitizedEmail || !password) {
+    return res.status(400).json({ error: "Login, email e senha são obrigatórios." });
   }
+
+  const loginValidation = validateGameLogin(sanitizedLogin);
+  if (!loginValidation.valid) return res.status(400).json({ error: loginValidation.error });
 
   const emailValidation = validateEmail(sanitizedEmail);
   if (!emailValidation.valid) return res.status(400).json({ error: emailValidation.error });
@@ -37,22 +25,39 @@ module.exports = async function register(req, res) {
 
   try {
     const db = initializeConnection();
-    await ensureWebAccountsTable(db);
+    await ensureAccountsTable(db);
 
-    const hashedPassword = await hashMasterPassword(password);
-    await db.execute("INSERT INTO web_accounts (email, password) VALUES (?, ?)", [
-      sanitizedEmail,
+    const [countRows] = await db.execute(
+      "SELECT COUNT(*) AS total FROM accounts WHERE l2email = ?",
+      [sanitizedEmail]
+    );
+    const totalAccounts = Number(countRows?.[0]?.total || 0);
+    if (totalAccounts >= MAX_ACCOUNTS_PER_EMAIL) {
+      return res.status(403).json({
+        error: `Limite de ${MAX_ACCOUNTS_PER_EMAIL} contas por email atingido.`,
+      });
+    }
+
+    const hashedPassword = await hashGamePassword(password);
+    await db.execute("INSERT INTO accounts (login, password, l2email) VALUES (?, ?, ?)", [
+      sanitizedLogin,
       hashedPassword,
+      sanitizedEmail,
     ]);
 
+    const token = generateToken({ login: sanitizedLogin, email: sanitizedEmail });
+    res.cookie("authToken", token, COOKIE_OPTIONS);
+
     return res.status(201).json({
-      message: "Conta master criada com sucesso!",
+      message: "Conta criada com sucesso!",
+      login: sanitizedLogin,
       email: sanitizedEmail,
+      token,
     });
   } catch (error) {
     if (error.code === "ER_DUP_ENTRY") {
-      return res.status(409).json({ error: "Este email já está em uso." });
+      return res.status(409).json({ error: "Este login já está em uso." });
     }
-    return res.status(500).json({ error: "Erro ao registrar a conta master." });
+    return res.status(500).json({ error: "Erro ao registrar a conta." });
   }
 };

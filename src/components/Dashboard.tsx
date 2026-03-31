@@ -1,20 +1,93 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Donations from './Donations'
+import { getClassById } from '../data/classesData'
+import { getClassIconPath } from '../data/classIcons'
 
 interface DashboardProps {
   accountName: string
   onLogout: () => void
 }
 
+interface Character {
+  id: number
+  name: string
+  level: number
+  classId?: number
+  class: string
+  race: string
+}
+
 function Dashboard({ accountName, onLogout }: DashboardProps) {
   const [activeTab, setActiveTab] = useState<'characters' | 'donations'>('characters')
+  const [characters, setCharacters] = useState<Character[]>([])
+  const [charactersLoading, setCharactersLoading] = useState(true)
+  const [charactersError, setCharactersError] = useState('')
+  const apiBaseUrl = useMemo(
+    () => import.meta.env.VITE_TOP_SERVER_API_BASE_URL || '/api',
+    []
+  )
+  const authHeaders = useMemo<Record<string, string>>(() => {
+    const headers: Record<string, string> = {}
+    if (typeof window === 'undefined') return headers
+    const token = window.localStorage.getItem('authToken')
+    if (token) headers.Authorization = `Bearer ${token}`
+    return headers
+  }, [])
 
-  // Mock characters data
-  const characters = [
-    { id: 1, name: 'WarriorHero', level: 75, class: 'Palus Knight' },
-    { id: 2, name: 'MageMaster', level: 68, class: 'Soultaker' },
-    { id: 3, name: 'ArcherElite', level: 52, class: 'Sagittarius' },
-  ]
+  useEffect(() => {
+    let mounted = true
+    async function loadCharacters() {
+      setCharactersLoading(true)
+      setCharactersError('')
+      try {
+        const response = await fetch(`${apiBaseUrl}/auth/characters`, {
+          method: 'GET',
+          credentials: 'include',
+          headers: authHeaders,
+        })
+        const payload = await response.json().catch(() => null)
+        if (!response.ok) {
+          throw new Error(payload?.error || 'Nao foi possivel carregar os personagens.')
+        }
+        const list = Array.isArray(payload?.characters) ? payload.characters : []
+        const mapped: Character[] = list.map((item: { id: number; name: string; level?: number; classID?: number }) => {
+          const classId = item.classID !== undefined ? Number(item.classID) : undefined
+          const classData = classId !== undefined ? getClassById(classId) : undefined
+          const raceLabelByCode: Record<string, string> = {
+            H: 'Human',
+            DE: 'Dark Elf',
+            E: 'Elven',
+            D: 'Dwarf',
+            O: 'Orc',
+          }
+          const race = classData?.race ? (raceLabelByCode[classData.race] || classData.race) : 'Unknown'
+          return {
+            id: Number(item.id),
+            name: item.name,
+            level: Number(item.level || 1),
+            classId,
+            class: classData?.className || (classId !== undefined ? `Class ${classId}` : 'Unknown'),
+            race,
+          }
+        })
+        if (mounted) {
+          setCharacters(mapped)
+        }
+      } catch (error) {
+        if (mounted) {
+          setCharacters([])
+          setCharactersError(error instanceof Error ? error.message : 'Erro ao carregar personagens.')
+        }
+      } finally {
+        if (mounted) setCharactersLoading(false)
+      }
+    }
+
+    loadCharacters()
+    return () => {
+      mounted = false
+    }
+  }, [apiBaseUrl, authHeaders])
 
   return (
     <section 
@@ -74,23 +147,46 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
           {activeTab === 'characters' && (
             <div>
               <h3 className="text-3xl font-bold text-white mb-6">Your Characters</h3>
-              {characters.length > 0 ? (
+              {charactersLoading ? (
+                <p className="text-white/80 text-center py-12 text-lg">Carregando personagens...</p>
+              ) : charactersError ? (
+                <p className="text-red-300 text-center py-12 text-lg">{charactersError}</p>
+              ) : characters.length > 0 ? (
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                  {characters.map((character) => (
-                    <div
-                      key={character.id}
-                      className="bg-dark-2/80 backdrop-blur-sm border-2 border-white/30 rounded-lg p-6 hover:border-white transition-all"
-                    >
-                      <h4 className="text-xl font-bold text-white mb-3">{character.name}</h4>
-                      <div className="space-y-2 text-white/80">
-                        <p><span className="text-white font-semibold">Level:</span> {character.level}</p>
-                        <p><span className="text-white font-semibold">Class:</span> {character.class}</p>
+                  {characters.map((character) => {
+                    const classIconPath = character.classId !== undefined
+                      ? getClassIconPath(character.classId, character.class)
+                      : null
+                    return (
+                      <div
+                        key={character.id}
+                        className="bg-dark-2/80 backdrop-blur-sm border-2 border-white/30 rounded-lg p-3 hover:border-white transition-all"
+                      >
+                        <div className="flex items-center gap-4">
+                          {classIconPath && (
+                            <img
+                              src={classIconPath}
+                              alt={character.class}
+                              title={`Class: ${character.class} | Race: ${character.race}`}
+                              className="w-[60px] h-[60px] object-contain rounded"
+                              onError={(e) => {
+                                ;(e.currentTarget as HTMLImageElement).style.display = 'none'
+                              }}
+                            />
+                          )}
+                          <div className="flex items-center gap-3 text-white">
+                            <h4 className="text-xl font-bold">{character.name}</h4>
+                            <span className="text-white/80">Lv. {character.level}</span>
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    )
+                  })}
                 </div>
               ) : (
-                <p className="text-white/80 text-center py-12 text-lg">No characters found. Create your first character in-game!</p>
+                <p className="text-white/80 text-center py-12 text-lg">
+                  Sua conta ainda não possui personagens criados. Entre no jogo, crie seu primeiro personagem e volte aqui para visualizar.
+                </p>
               )}
             </div>
           )}

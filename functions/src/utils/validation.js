@@ -32,6 +32,19 @@ function validateMasterPassword(password) {
   return { valid: true };
 }
 
+function validateGameLogin(login) {
+  if (!login || typeof login !== "string") {
+    return { valid: false, error: "Login é obrigatório." };
+  }
+  if (login.length < 3 || login.length > 16) {
+    return { valid: false, error: "O login deve ter entre 3 e 16 caracteres." };
+  }
+  if (!/^[a-zA-Z0-9_-]+$/.test(login)) {
+    return { valid: false, error: "O login deve conter apenas letras, números, _ ou -." };
+  }
+  return { valid: true };
+}
+
 function validatePositiveInteger(value, fieldName = "Valor", max = 1000) {
   const num = parseInt(value, 10);
   if (Number.isNaN(num) || num < 0) return { valid: false, error: `${fieldName} inválido.` };
@@ -44,5 +57,6 @@ module.exports = {
   containsSQLiPattern,
   validateEmail,
   validateMasterPassword,
+  validateGameLogin,
   validatePositiveInteger,
 };

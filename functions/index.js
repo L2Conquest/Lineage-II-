@@ -20,6 +20,10 @@ const { getTopPvp } = require("./src/handlers/getTopPvp");
 const { getTopPk } = require("./src/handlers/getTopPk");
 const login = require("./src/handlers/login");
 const register = require("./src/handlers/register");
+const forgotPasswordRequest = require("./src/handlers/forgotPasswordRequest");
+const forgotPasswordAccounts = require("./src/handlers/forgotPasswordAccounts");
+const forgotPasswordReset = require("./src/handlers/forgotPasswordReset");
+const getCharacters = require("./src/handlers/getCharacters");
 
 admin.initializeApp();
 
@@ -28,11 +32,43 @@ const dbUser = defineSecret("DB_USER");
 const dbPassword = defineSecret("DB_PASSWORD");
 const dbDatabase = defineSecret("DB_DATABASE");
 const jwtSecret = defineSecret("JWT_SECRET");
+const smtpUser = defineSecret("SMTP_USER");
+const smtpPassword = defineSecret("SMTP_PASSWORD");
 
 const app = express();
 const router = express.Router();
 
 app.set("trust proxy", 1);
+
+const ALLOWED_ORIGINS = new Set([
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "http://localhost:3000",
+  "http://127.0.0.1:3000",
+  "https://l2aegis.web.app",
+  "https://l2aegis.firebaseapp.com",
+  "https://projetol2eldoria.web.app",
+  "https://projetol2eldoria.firebaseapp.com",
+]);
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    res.set("Access-Control-Allow-Origin", origin);
+    res.set("Access-Control-Allow-Credentials", "true");
+    res.set("Vary", "Origin");
+  }
+
+  if (req.method === "OPTIONS") {
+    res.set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+    res.set("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    res.set("Access-Control-Max-Age", "3600");
+    return res.status(204).send("");
+  }
+
+  return next();
+});
+
 app.use(cookieParser());
 app.use(express.json());
 app.use(securityMiddleware);
@@ -54,7 +90,9 @@ router.get("/stats/top-pk", getTopPk);
 router.post("/login", loginRateLimit, login);
 
 router.post("/register", loginRateLimit, (req, res, next) => {
-  const allowPublicRegister = process.env.ALLOW_PUBLIC_REGISTER === "true";
+  const allowRegisterFlag = process.env.ALLOW_PUBLIC_REGISTER;
+  const allowPublicRegister = allowRegisterFlag !== "false";
+
   if (!allowPublicRegister) {
     return res.status(403).json({
       error: "Cadastro público desabilitado. Contate a administração.",
@@ -62,10 +100,15 @@ router.post("/register", loginRateLimit, (req, res, next) => {
   }
   return next();
 }, register);
+router.get("/auth/characters", authenticateToken, getCharacters);
+router.post("/auth/forgot-password/request", loginRateLimit, forgotPasswordRequest);
+router.get("/auth/forgot-password/accounts", forgotPasswordAccounts);
+router.post("/auth/forgot-password/reset", loginRateLimit, forgotPasswordReset);
 
 router.get("/auth/me", authenticateToken, (req, res) => {
   return res.status(200).json({
     authenticated: true,
+    login: req.user?.login || null,
     email: req.user?.email || null,
   });
 });
@@ -80,7 +123,15 @@ app.use("/", router);
 
 exports.api = functions.https.onRequest(
   {
-    secrets: [dbHost, dbUser, dbPassword, dbDatabase, jwtSecret],
+    secrets: [
+      dbHost,
+      dbUser,
+      dbPassword,
+      dbDatabase,
+      jwtSecret,
+      smtpUser,
+      smtpPassword,
+    ],
   },
   app
 );
