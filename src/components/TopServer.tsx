@@ -11,6 +11,7 @@ import type {
   RaidBossRankItem,
 } from '../data/topServerMock'
 import { getClassIconPath } from '../data/classIcons'
+import { getClassById } from '../data/classesData'
 
 const EPIC_JEWEL_ICONS: Record<number, string> = {
   6656: '/icon/accessory_earring_of_antaras_i00.png',
@@ -21,6 +22,14 @@ const EPIC_JEWEL_ICONS: Record<number, string> = {
   6660: '/icon/accessory_ring_of_queen_ant_i00.png',
   6661: '/icon/accessory_earring_of_orfen_i00.png',
   6662: '/icon/accessory_ring_of_core_i00.png',
+}
+
+const RACE_LABEL_BY_CODE: Record<string, string> = {
+  H: 'Human',
+  DE: 'Dark Elf',
+  E: 'Elven',
+  D: 'Dwarf',
+  O: 'Orc',
 }
 
 function TopServer() {
@@ -117,6 +126,13 @@ function TopServer() {
     if (reachedBottom && currentVisible < total) {
       setVisible((previous) => Math.min(previous + pageSize, total))
     }
+  }
+
+  function getClassRaceTooltip(player: PvpPkRankItem): string {
+    if (player.classId === undefined) return `Class: ${player.className}`
+    const classData = getClassById(player.classId)
+    const race = classData?.race ? (RACE_LABEL_BY_CODE[classData.race] || classData.race) : 'Unknown'
+    return `Class: ${player.className} | Race: ${race}`
   }
 
   return (
@@ -267,6 +283,7 @@ function TopServer() {
                   <tbody>
                     {visibleTopPvp.length > 0 ? visibleTopPvp.map((player) => {
                       const classIconPath = getClassIconPath(player.classId, player.className)
+                      const classRaceTooltip = getClassRaceTooltip(player)
                       return (
                         <tr key={`pvp-${player.position}-${player.charName}`} className="border-b border-white/5">
                           <td className="py-3 pr-4">{player.position}</td>
@@ -278,14 +295,13 @@ function TopServer() {
                                 <img
                                   src={classIconPath}
                                   alt={player.className}
-                                  title={player.className}
-                                  className="w-8 h-8 object-contain rounded"
+                                  title={classRaceTooltip}
+                                  className="w-10 h-10 object-contain rounded"
                                   onError={(e) => {
                                     ;(e.currentTarget as HTMLImageElement).style.display = 'none'
                                   }}
                                 />
                               )}
-                              <span title={player.className}>{player.className}</span>
                             </div>
                           </td>
                           <td className="py-3">{player.value}</td>
@@ -321,6 +337,7 @@ function TopServer() {
                   <tbody>
                     {visibleTopPk.length > 0 ? visibleTopPk.map((player) => {
                       const classIconPath = getClassIconPath(player.classId, player.className)
+                      const classRaceTooltip = getClassRaceTooltip(player)
                       return (
                         <tr key={`pk-${player.position}-${player.charName}`} className="border-b border-white/5">
                           <td className="py-3 pr-4">{player.position}</td>
@@ -332,14 +349,13 @@ function TopServer() {
                                 <img
                                   src={classIconPath}
                                   alt={player.className}
-                                  title={player.className}
-                                  className="w-8 h-8 object-contain rounded"
+                                  title={classRaceTooltip}
+                                  className="w-10 h-10 object-contain rounded"
                                   onError={(e) => {
                                     ;(e.currentTarget as HTMLImageElement).style.display = 'none'
                                   }}
                                 />
                               )}
-                              <span title={player.className}>{player.className}</span>
                             </div>
                           </td>
                           <td className="py-3">{player.value}</td>

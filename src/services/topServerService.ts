@@ -88,14 +88,22 @@ export async function getTopPvp(): Promise<{ ranking: PvpPkRankItem[] }> {
   }>>('/stats/top-pvp?limit=50')
 
   return {
-    ranking: (data || []).map((item, index) => ({
-      position: index + 1,
-      charName: item.char_name,
-      clanName: item.clan_name || '-',
-      classId: item.class_id,
-      className: item.class_id !== undefined ? (getClassById(item.class_id)?.className || String(item.class_id)) : '-',
-      value: Number(item.pvpkills || 0),
-    })),
+    ranking: (data || []).map((item, index) => {
+      const classId = item.class_id !== undefined && item.class_id !== null
+        ? Number(item.class_id)
+        : undefined
+      const classData = classId !== undefined && Number.isFinite(classId)
+        ? getClassById(classId)
+        : undefined
+      return {
+        position: index + 1,
+        charName: item.char_name,
+        clanName: item.clan_name || '-',
+        classId: classData ? classId : undefined,
+        className: classData?.className || '-',
+        value: Number(item.pvpkills || 0),
+      }
+    }),
   }
 }
 
@@ -108,13 +116,21 @@ export async function getTopPk(): Promise<{ ranking: PvpPkRankItem[] }> {
   }>>('/stats/top-pk?limit=50')
 
   return {
-    ranking: (data || []).map((item, index) => ({
-      position: index + 1,
-      charName: item.char_name,
-      clanName: item.clan_name || '-',
-      classId: item.class_id,
-      className: item.class_id !== undefined ? (getClassById(item.class_id)?.className || String(item.class_id)) : '-',
-      value: Number(item.pkkills || 0),
-    })),
+    ranking: (data || []).map((item, index) => {
+      const classId = item.class_id !== undefined && item.class_id !== null
+        ? Number(item.class_id)
+        : undefined
+      const classData = classId !== undefined && Number.isFinite(classId)
+        ? getClassById(classId)
+        : undefined
+      return {
+        position: index + 1,
+        charName: item.char_name,
+        clanName: item.clan_name || '-',
+        classId: classData ? classId : undefined,
+        className: classData?.className || '-',
+        value: Number(item.pkkills || 0),
+      }
+    }),
   }
 }
