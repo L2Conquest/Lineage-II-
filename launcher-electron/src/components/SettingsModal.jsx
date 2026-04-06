@@ -1,16 +1,5 @@
 import React from 'react';
 
-function getIpc() {
-  if (typeof window !== 'undefined' && window.require) {
-    try {
-      return window.require('electron').ipcRenderer;
-    } catch {
-      return null;
-    }
-  }
-  return null;
-}
-
 function SettingsModal({
   open,
   onClose,
@@ -21,12 +10,9 @@ function SettingsModal({
   minimizeOnStart,
   onMinimizeOnStartChange,
 }) {
-  const ipc = getIpc();
-
   const handleSelectFolder = async () => {
-    if (!ipc) return;
     try {
-      const path = await ipc.invoke('open-folder-dialog');
+      const path = await window.electronAPI.game.selectPath();
       if (path) onGamePathChange(path);
     } catch (err) {
       console.error('Error selecting folder:', err);

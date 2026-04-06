@@ -42,13 +42,6 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
     () => import.meta.env.VITE_TOP_SERVER_API_BASE_URL || '/api',
     []
   )
-  const authHeaders = useMemo<Record<string, string>>(() => {
-    const headers: Record<string, string> = {}
-    if (typeof window === 'undefined') return headers
-    const token = window.localStorage.getItem('authToken')
-    if (token) headers.Authorization = `Bearer ${token}`
-    return headers
-  }, [])
 
   useEffect(() => {
     let mounted = true
@@ -59,7 +52,6 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
         const response = await fetch(`${apiBaseUrl}/auth/characters`, {
           method: 'GET',
           credentials: 'include',
-          headers: authHeaders,
         })
         const payload = await response.json().catch(() => null)
         if (!response.ok) {
@@ -114,7 +106,6 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
         const response = await fetch(`${apiBaseUrl}/auth/settings`, {
           method: 'GET',
           credentials: 'include',
-          headers: authHeaders,
         })
         const payload = await response.json().catch(() => null)
         if (!response.ok) {
@@ -156,7 +147,6 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
         credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          ...authHeaders,
         },
         body: JSON.stringify({
           currentPassword,

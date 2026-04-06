@@ -35,14 +35,14 @@ function authenticateToken(req, res, next) {
 
 function generateToken(payload) {
   const JWT_SECRET = getJWTSecret();
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: "7d" });
+  return jwt.sign(payload, JWT_SECRET, { expiresIn: "24h" });
 }
 
 const COOKIE_OPTIONS = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production" || Boolean(process.env.FIREBASE_CONFIG),
   sameSite: "strict",
-  maxAge: 7 * 24 * 60 * 60 * 1000,
+  maxAge: 24 * 60 * 60 * 1000,
   path: "/",
 };
 

@@ -612,6 +612,8 @@ export default {
 
     // Remover a barra inicial e decodificar a URL (converte %20 em espaços, etc)
     let key = decodeURIComponent(pathname.slice(1));
+    // Normalizar acentuação para evitar diferença entre "atualizações" e "atualizacoes"
+    key = key.replace(/^atualizações\//i, "atualizacoes/");
 
     // Se não houver chave, mostrar página inicial
     if (!key || key === "") {
@@ -734,26 +736,38 @@ export default {
       );
     }
 
-    // (Desativado) Servir manifest.json do R2
-    if (false && (key === "update/manifest.json" || key === "manifest.json")) {
+    // Servir manifest.json da pasta atualizacoes sem cache
+    // URL esperada pelo launcher: /atualizacoes/manifest.json
+    if (
+      key === "atualizacoes/manifest.json" ||
+      key === "update/manifest.json" ||
+      key === "manifest.json"
+    ) {
       try {
-        const manifestObject = await env.R2_BUCKET.get("update/manifest.json");
+        const manifestObject = await env.R2_BUCKET.get("atualizacoes/manifest.json");
         if (manifestObject) {
-          console.log("[Worker] Servindo manifest.json do R2");
+          console.log("[Worker] Servindo atualizacoes/manifest.json do R2");
           return new Response(manifestObject.body, {
             headers: {
               "Content-Type": "application/json; charset=utf-8",
-              "Cache-Control": "public, max-age=300", // Cache for 5 minutes
+              "Cache-Control": "no-cache, no-store, must-revalidate",
+              Pragma: "no-cache",
+              Expires: "0",
               "Access-Control-Allow-Origin": "*",
+            },
+            cf: {
+              cacheTtl: 0,
+              cacheEverything: false,
+              bypassCache: true,
             },
           });
         } else {
-          console.log("[Worker] manifest.json não encontrado no R2");
-          return new Response("manifest.json não encontrado", {
+          console.log("[Worker] atualizacoes/manifest.json não encontrado no R2");
+          return new Response("atualizacoes/manifest.json não encontrado", {
             status: 404,
             headers: {
               "Content-Type": "text/plain",
-              "Cache-Control": "no-cache",
+              "Cache-Control": "no-cache, no-store, must-revalidate",
             },
           });
         }
@@ -856,23 +870,20 @@ export default {
     let actualKey = key;
 
     try {
-      // 🚀 NOVO: Suporte para servir logs e backups do R2
-      // Estrutura: Backup/{authbackup|gamebackup}/{MM-yyyy}/{DD-MM-yyyy}/logs/{arquivo}.log
-      // ou: Backup/{authbackup|gamebackup}/{MM-yyyy}/{DD-MM-yyyy}/backup/{arquivo}
-      if (key.startsWith("Backup/")) {
-        object = await env.R2_BUCKET.get(key);
-        if (object) {
-          actualKey = key;
-          console.log(
-            `[Worker] Arquivo de backup/log encontrado: ${actualKey}`
-          );
-        }
+      // Tentar chave principal e aliases comuns
+      const candidateKeys = [key];
+      if (key.startsWith("update/")) {
+        candidateKeys.push(key.replace(/^update\//, "atualizacoes/"));
       }
-      // Demais arquivos: buscar diretamente no R2 (inclui fullgame/)
-      else {
-        object = await env.R2_BUCKET.get(key);
+      if (key.startsWith("atualizações/")) {
+        candidateKeys.push(key.replace(/^atualizações\//, "atualizacoes/"));
+      }
+
+      for (const candidate of candidateKeys) {
+        object = await env.R2_BUCKET.get(candidate);
         if (object) {
-          actualKey = key;
+          actualKey = candidate;
+          break;
         }
       }
 

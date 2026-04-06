@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 function Downloads() {
   const [isHowToPlayOpen, setIsHowToPlayOpen] = useState(false)
+  const launcherDownloadUrl = 'https://downloads.l2aegisdev.workers.dev/launcher/LauncherAegis.exe'
 
   return (
     <section id="downloads" className="relative min-h-screen min-h-[100dvh] py-12 md:py-0 md:h-screen bg-[#1A1A1A] text-white flex items-center flex-shrink-0 overflow-hidden">
@@ -62,10 +63,11 @@ function Downloads() {
 
               {/* Launcher - temporarily disabled */}
               <a
-                href="#"
+                href={launcherDownloadUrl}
                 title="Temporarily disabled"
                 aria-disabled="true"
-                className="flex-1 bg-dark-2 border-2 border-white/20 rounded-lg p-6 text-center group cursor-not-allowed opacity-70 hover:border-white/40 transition-all"
+                onClick={(e) => e.preventDefault()}
+                className="flex-1 bg-dark-2 border-2 border-white/20 rounded-lg p-6 text-center group cursor-not-allowed opacity-70 hover:border-white/40 transition-all pointer-events-none"
               >
                 <div className="flex flex-col items-center gap-4">
                   <svg

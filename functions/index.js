@@ -49,8 +49,6 @@ const ALLOWED_ORIGINS = new Set([
   "http://127.0.0.1:3000",
   "https://l2aegis.web.app",
   "https://l2aegis.firebaseapp.com",
-  "https://projetol2eldoria.web.app",
-  "https://projetol2eldoria.firebaseapp.com",
 ]);
 
 app.use((req, res, next) => {
@@ -106,7 +104,7 @@ router.get("/auth/characters", authenticateToken, getCharacters);
 router.get("/auth/settings", authenticateToken, getAccountSettings);
 router.post("/auth/change-password", authenticateToken, loginRateLimit, changePassword);
 router.post("/auth/forgot-password/request", loginRateLimit, forgotPasswordRequest);
-router.get("/auth/forgot-password/accounts", forgotPasswordAccounts);
+router.get("/auth/forgot-password/accounts", loginRateLimit, forgotPasswordAccounts);
 router.post("/auth/forgot-password/reset", loginRateLimit, forgotPasswordReset);
 
 router.get("/auth/me", authenticateToken, (req, res) => {

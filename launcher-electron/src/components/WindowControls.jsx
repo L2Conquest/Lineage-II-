@@ -1,28 +1,13 @@
 import React from 'react';
 
-function getIpc() {
-  if (typeof window !== 'undefined' && window.require) {
-    try {
-      return window.require('electron').ipcRenderer;
-    } catch {
-      return null;
-    }
-  }
-  return null;
-}
-
 function WindowControls() {
-  const ipc = getIpc();
-
   const handleMinimize = () => {
-    if (ipc) ipc.send('window-minimize');
+    window.electronAPI.window.minimize();
   };
 
   const handleClose = () => {
-    if (ipc) ipc.send('window-close');
+    window.electronAPI.window.close();
   };
-
-  if (!ipc) return null;
 
   return (
     <div className="flex items-center no-drag">

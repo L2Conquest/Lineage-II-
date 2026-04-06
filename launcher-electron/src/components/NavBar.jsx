@@ -2,17 +2,6 @@ import React from 'react';
 import WindowControls from './WindowControls';
 import SettingsButton from './SettingsButton';
 
-function getIpc() {
-  if (typeof window !== 'undefined' && window.require) {
-    try {
-      return window.require('electron').ipcRenderer;
-    } catch {
-      return null;
-    }
-  }
-  return null;
-}
-
 const NAV_ITEMS = [
   { label: 'News', href: 'https://discord.com/channels/1469853233752178794/1469856500368543898' },
   { label: 'Site', href: 'https://l2aegis.org' },
@@ -20,12 +9,10 @@ const NAV_ITEMS = [
 ];
 
 function NavBar({ onOpenSettings }) {
-  const ipc = getIpc();
-
   const handleNavClick = (e, href) => {
     if (href.startsWith('http://') || href.startsWith('https://')) {
       e.preventDefault();
-      if (ipc) ipc.send('open-external', href);
+      window.electronAPI.shell.openExternal(href);
     }
   };
 

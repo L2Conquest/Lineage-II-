@@ -57,14 +57,6 @@ function App() {
   const [showRegras, setShowRegras] = useState(() => window.location.hash === '#regras')
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches)
 
-  const getAuthHeaders = (): Record<string, string> => {
-    const headers: Record<string, string> = {}
-    if (typeof window === 'undefined') return headers
-    const token = window.localStorage.getItem('authToken')
-    if (token) headers.Authorization = `Bearer ${token}`
-    return headers
-  }
-
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 768px)')
     const handler = () => setIsMobile(mq.matches)
@@ -204,7 +196,6 @@ function App() {
         const response = await fetch(`${apiBaseUrl}/auth/me`, {
           method: 'GET',
           credentials: 'include',
-          headers: getAuthHeaders(),
         })
         if (!response.ok) return
         const payload = await response.json().catch(() => null)
@@ -233,13 +224,9 @@ function App() {
       await fetch(`${apiBaseUrl}/auth/logout`, {
         method: 'POST',
         credentials: 'include',
-        headers: getAuthHeaders(),
       })
     } catch {
       // always clear local state even on network failure
-    }
-    if (typeof window !== 'undefined') {
-      window.localStorage.removeItem('authToken')
     }
     setIsLoggedIn(false)
     setAccountName('')

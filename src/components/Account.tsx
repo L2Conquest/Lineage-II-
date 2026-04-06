@@ -51,9 +51,6 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
         setError(payload?.error || 'Nao foi possivel realizar o login.')
         return
       }
-      if (payload?.token && typeof window !== 'undefined') {
-        window.localStorage.setItem('authToken', payload.token)
-      }
       onLogin(payload?.login || login)
     } catch {
       setError('Falha de conexao com o servidor.')
@@ -82,9 +79,6 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
       if (!response.ok) {
         setError(payload?.error || 'Nao foi possivel criar a conta.')
         return
-      }
-      if (payload?.token && typeof window !== 'undefined') {
-        window.localStorage.setItem('authToken', payload.token)
       }
       setSuccess('Conta criada com sucesso! Redirecionando para o dashboard...')
       setPassword('')

@@ -8,21 +8,73 @@
     "dev:electron": "cross-env ELECTRON_DEV=1 electron .",
     "dev:electron:wait": "wait-on http://localhost:5174 && cross-env ELECTRON_DEV=1 electron .",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:icon": "node scripts/build-icon.cjs",
+    "download:inno": "node scripts/download-inno.cjs",
+    "build:win": "npm run build:dir",
+    "strip:locales": "node scripts/strip-locales.cjs",
+    "build:dir": "node scripts/build-dir.cjs",
+    "build:inno:iss-only": "node scripts/create-inno-installer.cjs --iss-only",
+    "build:inno": "npm run build:dir && npm run download:inno && node scripts/create-inno-installer.cjs"
   },
+  "launcherExeName": "LauncherAegis",
+  "launcherSetupName": "LauncherAegis",
   "dependencies": {
+    "adm-zip": "^0.5.16",
+    "fs-extra": "^11.3.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@electron/packager": "^19.1.0",
     "@vitejs/plugin-react": "^4.3.1",
     "autoprefixer": "^10.4.20",
     "concurrently": "^9.1.0",
     "cross-env": "^7.0.3",
     "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "png-to-ico": "^2.1.8",
     "postcss": "^8.4.47",
+    "sharp": "^0.34.5",
     "tailwindcss": "^3.4.0",
     "vite": "^5.4.0",
     "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.aegis.launcher",
+    "productName": "L2 Aegis Launcher",
+    "directories": {
+      "output": "build/release"
+    },
+    "files": [
+      "dist/**/*",
+      "main.cjs",
+      "preload.cjs",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-${version}-Setup.${ext}",
+      "sign": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "L2 Aegis Launcher"
+    },
+    "extraMetadata": {
+      "main": "main.cjs"
+    }
   }
 }

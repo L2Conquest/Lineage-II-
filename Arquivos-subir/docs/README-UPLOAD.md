@@ -22,6 +22,16 @@ Este guia explica como fazer upload dos arquivos do cliente L2 Aegis para o Clou
 
 ## 🚀 Passo a Passo
 
+### 0. Fluxo novo (pasta `atualizacoes/` para o launcher)
+
+Se você já está usando a pasta `atualizacoes/` na raiz do projeto, execute:
+
+```bash
+node Arquivos-subir/scripts/upload/upload-atualizacoes.js
+```
+
+Esse comando envia todos os arquivos para `atualizacoes/` no R2, gera `atualizacoes/manifest.json` e prepara o launcher para comparar local x remoto.
+
 ### 1. Fazer Upload dos Arquivos
 
 Execute o script para fazer upload de todos os arquivos da pasta `l2aegisClient` (ou sua pasta de cliente):

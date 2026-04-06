@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const LAUNCH_DATE = new Date('2026-04-17T00:00:00')
+const LAUNCH_DATE = new Date('2026-04-10T00:00:00')
 
 function Hero() {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 })
@@ -91,7 +91,11 @@ function Hero() {
               </>
             )}
           </div>
-          <span className="text-xs text-white/70">April 17, 2026</span>
+          <span className="text-xs text-white/70">April 10, 2026</span>
+          <div className="mt-1 rounded-lg border border-amber-500/40 bg-black/50 px-3 py-2 text-center">
+            <span className="block text-[10px] sm:text-xs uppercase tracking-widest text-amber-400/90">Open Beta</span>
+            <span className="block text-xs sm:text-sm text-white/85">Apr 07, 2026 - 20:00 to Apr 09, 2026 - 20:00</span>
+          </div>
         </div>
       </div>
     </section>

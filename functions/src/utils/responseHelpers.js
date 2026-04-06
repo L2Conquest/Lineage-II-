@@ -1,6 +1,4 @@
 const ALLOWED_ORIGINS = [
-  "https://projetol2eldoria.web.app",
-  "https://projetol2eldoria.firebaseapp.com",
   "https://l2aegis.web.app",
   "https://l2aegis.firebaseapp.com",
   "http://localhost:5173",
