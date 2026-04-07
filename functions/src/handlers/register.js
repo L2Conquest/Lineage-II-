@@ -52,6 +52,7 @@ module.exports = async function register(req, res) {
       message: "Conta criada com sucesso!",
       login: sanitizedLogin,
       email: sanitizedEmail,
+      token,
     });
   } catch (error) {
     if (error.code === "ER_DUP_ENTRY") {

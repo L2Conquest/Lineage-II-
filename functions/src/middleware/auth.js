@@ -7,11 +7,12 @@ function getJWTSecret() {
 }
 
 function extractToken(req) {
-  if (req.cookies?.authToken) return req.cookies.authToken;
   const authHeader = req.headers["authorization"];
   if (authHeader && authHeader.startsWith("Bearer ")) {
-    return authHeader.split(" ")[1];
+    const bearer = authHeader.slice(7).trim();
+    if (bearer) return bearer;
   }
+  if (req.cookies?.authToken) return req.cookies.authToken;
   return null;
 }
 
@@ -38,10 +39,23 @@ function generateToken(payload) {
   return jwt.sign(payload, JWT_SECRET, { expiresIn: "24h" });
 }
 
+/** Sessão opcional: null se ausente ou inválido (não lança). */
+function getSessionUser(req) {
+  try {
+    const JWT_SECRET = getJWTSecret();
+    const token = extractToken(req);
+    if (!token) return null;
+    return jwt.verify(token, JWT_SECRET);
+  } catch {
+    return null;
+  }
+}
+
 const COOKIE_OPTIONS = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production" || Boolean(process.env.FIREBASE_CONFIG),
-  sameSite: "strict",
+  // lax: cookie acompanha fetch same-site (strict falha em alguns proxies / domínios customizados)
+  sameSite: "lax",
   maxAge: 24 * 60 * 60 * 1000,
   path: "/",
 };
@@ -50,5 +64,6 @@ module.exports = {
   authenticateToken,
   generateToken,
   extractToken,
+  getSessionUser,
   COOKIE_OPTIONS,
 };

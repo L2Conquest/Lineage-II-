@@ -2,32 +2,70 @@ const nodemailer = require("nodemailer");
 
 let transporter = null;
 
+function resetTransporter() {
+  transporter = null;
+}
+
 function getTransporter() {
   if (transporter) return transporter;
 
   const user = (process.env.SMTP_USER || process.env.LOCAL_SMTP_USER || "").trim();
   const pass = (process.env.SMTP_PASSWORD || process.env.LOCAL_SMTP_PASSWORD || "").trim();
-  const host = (process.env.SMTP_HOST || process.env.LOCAL_SMTP_HOST || "").trim();
-  const port = Number(process.env.SMTP_PORT || process.env.LOCAL_SMTP_PORT || 587);
-  const secure = String(process.env.SMTP_SECURE || process.env.LOCAL_SMTP_SECURE || "false") === "true";
+  const hostEnv = (process.env.SMTP_HOST || process.env.LOCAL_SMTP_HOST || "").trim();
+  const portEnv = process.env.SMTP_PORT || process.env.LOCAL_SMTP_PORT || "";
+  const secureFlag =
+    String(process.env.SMTP_SECURE || process.env.LOCAL_SMTP_SECURE || "false") === "true";
 
   if (!user || !pass) {
     throw new Error("SMTP_USER/SMTP_PASSWORD não configurados.");
   }
 
-  transporter = nodemailer.createTransport(
-    host
-      ? { host, port, secure, auth: { user, pass } }
-      : { service: "gmail", auth: { user, pass } }
-  );
+  const host = hostEnv || "smtp.gmail.com";
+  let port = hostEnv ? (secureFlag ? 465 : 587) : 587;
+  if (portEnv) {
+    const n = Number(portEnv);
+    if (Number.isFinite(n) && n > 0) port = n;
+  }
+  const secure = hostEnv ? secureFlag : false;
+
+  transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure,
+    auth: { user, pass },
+    connectionTimeout: 20_000,
+    greetingTimeout: 20_000,
+    socketTimeout: 25_000,
+    tls: { minVersion: "TLSv1.2" },
+  });
   return transporter;
 }
 
 async function sendForgotPasswordEmail(to, recoveryLinks) {
   const smtpUser =
     (process.env.SMTP_USER || process.env.LOCAL_SMTP_USER || "").trim();
-  const fromAddress =
-    (process.env.SMTP_FROM || process.env.LOCAL_SMTP_FROM || smtpUser || "").trim();
+  const hostEnv = (process.env.SMTP_HOST || process.env.LOCAL_SMTP_HOST || "").trim();
+  const isGmailHost = !hostEnv || hostEnv.toLowerCase() === "smtp.gmail.com";
+
+  let fromAddress = (
+    process.env.SMTP_FROM ||
+    process.env.LOCAL_SMTP_FROM ||
+    smtpUser ||
+    ""
+  ).trim();
+
+  // Gmail só envia como a conta autenticada ou aliases cadastrados em "Enviar e-mail como".
+  // From arbitrário (ex.: outro domínio) falha ou some na caixa de entrada.
+  if (isGmailHost && smtpUser && fromAddress.toLowerCase() !== smtpUser.toLowerCase()) {
+    console.warn(
+      "[email] SMTP_FROM difere de SMTP_USER no Gmail; usando SMTP_USER como remetente."
+    );
+    fromAddress = smtpUser;
+  }
+
+  if (!fromAddress) {
+    throw new Error("Defina SMTP_FROM ou SMTP_USER para o remetente do e-mail.");
+  }
   const frontendUrl = (process.env.FRONTEND_URL || process.env.LOCAL_FRONTEND_URL || "https://l2aegis.org").trim();
   const normalizedFrontendUrl = frontendUrl.replace(/\/+$/, "");
   const backgroundUrl = `${normalizedFrontendUrl}/img/bgadencastle.webp`;
@@ -47,13 +85,14 @@ async function sendForgotPasswordEmail(to, recoveryLinks) {
     .join("");
   const linksText = recoveryLinks.map((item) => `- ${item.login}: ${item.url}`).join("\n");
 
-  await transport.sendMail({
-    from: `"L2 Aegis Support" <${fromAddress}>`,
-    sender: smtpUser || fromAddress,
-    replyTo: fromAddress,
-    to,
-    subject: "Password Recovery - L2 Aegis",
-    html: `
+  try {
+    await transport.sendMail({
+      from: `"L2 Aegis Support" <${fromAddress}>`,
+      sender: smtpUser || fromAddress,
+      replyTo: fromAddress,
+      to,
+      subject: "Password Recovery - L2 Aegis",
+      html: `
       <!DOCTYPE html>
       <html>
       <head>
@@ -85,8 +124,12 @@ async function sendForgotPasswordEmail(to, recoveryLinks) {
       </body>
       </html>
     `,
-    text: `Password recovery - L2 Aegis\n\nChoose your account:\n${linksText}\n\nThese links expire in 24 hours.`,
-  });
+      text: `Password recovery - L2 Aegis\n\nChoose your account:\n${linksText}\n\nThese links expire in 24 hours.`,
+    });
+  } catch (err) {
+    resetTransporter();
+    throw err;
+  }
 }
 
 module.exports = {

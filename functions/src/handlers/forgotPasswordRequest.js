@@ -45,13 +45,33 @@ module.exports = async function forgotPasswordRequest(req, res) {
           row.login
         )}#account`,
       }));
-      await sendForgotPasswordEmail(sanitizedEmail, recoveryLinks);
+      try {
+        await sendForgotPasswordEmail(sanitizedEmail, recoveryLinks);
+      } catch (emailErr) {
+        // Mesma resposta HTTP que quando não há conta: evita enumeração de e-mails.
+        // Erros de SMTP (ex.: Gmail 535 EAUTH) aparecem nos logs da função.
+        console.error("[forgotPasswordRequest] falha ao enviar e-mail", {
+          message: emailErr?.message,
+          code: emailErr?.code,
+          responseCode: emailErr?.responseCode,
+          command: emailErr?.command,
+        });
+      }
     }
 
     return res.json({
       message: "Se o email existir, um link de recuperação foi enviado.",
     });
   } catch (error) {
+    console.error("[forgotPasswordRequest]", {
+      message: error?.message,
+      code: error?.code,
+      errno: error?.errno,
+      sqlState: error?.sqlState,
+      sqlMessage: error?.sqlMessage,
+      responseCode: error?.responseCode,
+      command: error?.command,
+    });
     return res.status(500).json({ error: "Erro ao processar recuperação de senha." });
   }
 };

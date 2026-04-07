@@ -1,6 +1,8 @@
 const ALLOWED_ORIGINS = [
   "https://l2aegis.web.app",
   "https://l2aegis.firebaseapp.com",
+  "https://l2aegis.org",
+  "https://www.l2aegis.org",
   "http://localhost:5173",
   "http://localhost:3000",
 ];

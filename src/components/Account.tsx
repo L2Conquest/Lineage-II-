@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { setSessionToken } from '../utils/authSession'
 
 interface AccountProps {
   onLogin: (accountName: string) => void
@@ -51,6 +52,9 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
         setError(payload?.error || 'Nao foi possivel realizar o login.')
         return
       }
+      if (typeof payload?.token === 'string' && payload.token) {
+        setSessionToken(payload.token)
+      }
       onLogin(payload?.login || login)
     } catch {
       setError('Falha de conexao com o servidor.')
@@ -79,6 +83,9 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
       if (!response.ok) {
         setError(payload?.error || 'Nao foi possivel criar a conta.')
         return
+      }
+      if (typeof payload?.token === 'string' && payload.token) {
+        setSessionToken(payload.token)
       }
       setSuccess('Conta criada com sucesso! Redirecionando para o dashboard...')
       setPassword('')

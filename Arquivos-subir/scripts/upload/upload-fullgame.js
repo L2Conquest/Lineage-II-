@@ -6,26 +6,27 @@ import { fileURLToPath } from "url";
 import { dirname, join } from "path";
 import dotenv from "dotenv";
 
-// Load environment variables from Arquivos-subir/.env (ou raiz, se já estiver configurado)
-dotenv.config();
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
+const envPath = join(__dirname, "..", "..", ".env");
+
+// Load environment variables from Arquivos-subir/.env
+dotenv.config({ path: envPath });
 
 // R2 Configuration (conta aegisfiles)
 const config = {
-  accountId: process.env.R2_ACCOUNT_ID || "bb606f3821d5098625f7b5c5bbd5c7b7",
+  accountId: process.env.R2_ACCOUNT_ID,
   bucketName: process.env.R2_BUCKET_NAME || "aegisfiles",
   endpoint:
     process.env.R2_ENDPOINT ||
-    `https://${process.env.R2_ACCOUNT_ID || "bb606f3821d5098625f7b5c5bbd5c7b7"}.r2.cloudflarestorage.com`,
+    `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
   accessKeyId: process.env.R2_ACCESS_KEY_ID,
   secretAccessKey: process.env.R2_SECRET_ACCESS_KEY,
   region: process.env.R2_REGION || "auto",
 };
 
-if (!config.accessKeyId || !config.secretAccessKey) {
-  console.error("❌ Erro: R2_ACCESS_KEY_ID e R2_SECRET_ACCESS_KEY devem ser configurados!");
+if (!config.accountId || !config.accessKeyId || !config.secretAccessKey) {
+  console.error("❌ Erro: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID e R2_SECRET_ACCESS_KEY devem ser configurados!");
   console.error("   Preencha Arquivos-subir/.env com as credenciais da conta aegisfiles.");
   process.exit(1);
 }

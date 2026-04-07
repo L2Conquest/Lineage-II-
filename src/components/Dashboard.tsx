@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { authFetchHeaders } from '../utils/authSession'
 import Donations from './Donations'
 import { getClassById } from '../data/classesData'
 import { getClassIconPath } from '../data/classIcons'
@@ -52,6 +53,7 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
         const response = await fetch(`${apiBaseUrl}/auth/characters`, {
           method: 'GET',
           credentials: 'include',
+          headers: { ...authFetchHeaders() },
         })
         const payload = await response.json().catch(() => null)
         if (!response.ok) {
@@ -95,7 +97,7 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
     return () => {
       mounted = false
     }
-  }, [apiBaseUrl, authHeaders])
+  }, [apiBaseUrl])
 
   useEffect(() => {
     let mounted = true
@@ -106,6 +108,7 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
         const response = await fetch(`${apiBaseUrl}/auth/settings`, {
           method: 'GET',
           credentials: 'include',
+          headers: { ...authFetchHeaders() },
         })
         const payload = await response.json().catch(() => null)
         if (!response.ok) {
@@ -128,7 +131,7 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
     return () => {
       mounted = false
     }
-  }, [apiBaseUrl, authHeaders])
+  }, [apiBaseUrl])
 
   async function handleChangePassword(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -147,6 +150,7 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
         credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
+          ...authFetchHeaders(),
         },
         body: JSON.stringify({
           currentPassword,

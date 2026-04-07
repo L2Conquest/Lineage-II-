@@ -12,7 +12,7 @@ const cookieParser = require("cookie-parser");
 const { defineSecret } = require("firebase-functions/params");
 const admin = require("firebase-admin");
 const { securityMiddleware, rateLimit, validatePayloadSize, loginRateLimit } = require("./src/middleware/security");
-const { authenticateToken, COOKIE_OPTIONS } = require("./src/middleware/auth");
+const { authenticateToken, COOKIE_OPTIONS, getSessionUser } = require("./src/middleware/auth");
 
 const getRaidBossStatus = require("./src/handlers/getRaidBossStatus");
 const getEpicJewelReport = require("./src/handlers/getEpicJewelReport");
@@ -49,6 +49,8 @@ const ALLOWED_ORIGINS = new Set([
   "http://127.0.0.1:3000",
   "https://l2aegis.web.app",
   "https://l2aegis.firebaseapp.com",
+  "https://l2aegis.org",
+  "https://www.l2aegis.org",
 ]);
 
 app.use((req, res, next) => {
@@ -107,11 +109,15 @@ router.post("/auth/forgot-password/request", loginRateLimit, forgotPasswordReque
 router.get("/auth/forgot-password/accounts", loginRateLimit, forgotPasswordAccounts);
 router.post("/auth/forgot-password/reset", loginRateLimit, forgotPasswordReset);
 
-router.get("/auth/me", authenticateToken, (req, res) => {
+router.get("/auth/me", (req, res) => {
+  const user = getSessionUser(req);
+  if (!user) {
+    return res.status(200).json({ authenticated: false });
+  }
   return res.status(200).json({
     authenticated: true,
-    login: req.user?.login || null,
-    email: req.user?.email || null,
+    login: user.login || null,
+    email: user.email || null,
   });
 });
 

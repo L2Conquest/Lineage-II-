@@ -6,11 +6,12 @@ import { fileURLToPath } from "url";
 import dotenv from "dotenv";
 import AdmZip from "adm-zip";
 
-dotenv.config();
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, "..", "..", "..");
+const envPath = path.join(__dirname, "..", "..", ".env");
+
+dotenv.config({ path: envPath });
 
 const config = {
   accountId: process.env.R2_ACCOUNT_ID,

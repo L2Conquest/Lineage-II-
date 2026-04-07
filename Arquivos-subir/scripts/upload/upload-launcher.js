@@ -5,25 +5,26 @@ import { basename, join, dirname } from "path";
 import { fileURLToPath } from "url";
 import dotenv from "dotenv";
 
-dotenv.config();
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
+const envPath = join(__dirname, "..", "..", ".env");
+
+dotenv.config({ path: envPath });
 
 const config = {
-  accountId: process.env.R2_ACCOUNT_ID || "bb606f3821d5098625f7b5c5bbd5c7b7",
+  accountId: process.env.R2_ACCOUNT_ID,
   bucketName: process.env.R2_BUCKET_NAME || "aegisfiles",
   endpoint:
     process.env.R2_ENDPOINT ||
-    `https://${process.env.R2_ACCOUNT_ID || "bb606f3821d5098625f7b5c5bbd5c7b7"}.r2.cloudflarestorage.com`,
+    `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
   accessKeyId: process.env.R2_ACCESS_KEY_ID,
   secretAccessKey: process.env.R2_SECRET_ACCESS_KEY,
   region: process.env.R2_REGION || "auto",
   workerDomain: (process.env.R2_WORKER_DOMAIN || "https://downloads.l2aegis.workers.dev").replace(/\/$/, ""),
 };
 
-if (!config.accessKeyId || !config.secretAccessKey) {
-  console.error("Missing R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY in Arquivos-subir/.env");
+if (!config.accountId || !config.accessKeyId || !config.secretAccessKey) {
+  console.error("Missing R2_ACCOUNT_ID / R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY in Arquivos-subir/.env");
   process.exit(1);
 }
 

@@ -14,6 +14,7 @@ import {
   getNearestSection,
   getAdjacentSection,
 } from './utils/smoothScroll'
+import { authFetchHeaders, setSessionToken } from './utils/authSession'
 
 const LERP_FACTOR = 1
 const WHEEL_SNAP_DELAY_MS = 500
@@ -196,6 +197,7 @@ function App() {
         const response = await fetch(`${apiBaseUrl}/auth/me`, {
           method: 'GET',
           credentials: 'include',
+          headers: { ...authFetchHeaders() },
         })
         if (!response.ok) return
         const payload = await response.json().catch(() => null)
@@ -224,10 +226,12 @@ function App() {
       await fetch(`${apiBaseUrl}/auth/logout`, {
         method: 'POST',
         credentials: 'include',
+        headers: { ...authFetchHeaders(), 'Content-Type': 'application/json' },
       })
     } catch {
       // always clear local state even on network failure
     }
+    setSessionToken(null)
     setIsLoggedIn(false)
     setAccountName('')
     setShowDashboard(false)
