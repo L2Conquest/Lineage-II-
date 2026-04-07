@@ -86,28 +86,24 @@ function InformacoesServidor() {
                     <img src="/icon/etc_recall_exp_scroll-1.png" alt="EXP/SP" className="w-[41px] h-[41px] flex-shrink-0" />
                     <div className="flex flex-col min-w-0">
                       <h4 className="font-cinzel text-lg font-bold text-white">EXP/SP x30</h4>
-                      <p className="text-sm text-[#B0B0B0]">x25 (without vip)</p>
                     </div>
                   </div>
                   <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
                     <img src="/icon/etc_adena_i00-1.png" alt="Adena" className="w-[41px] h-[41px] flex-shrink-0" />
                     <div className="flex flex-col min-w-0">
                       <h4 className="font-cinzel text-lg font-bold text-white">Adena x2</h4>
-                      <p className="text-sm text-[#B0B0B0]">x5 (without vip)</p>
                     </div>
                   </div>
                   <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
                     <img src="/icon/skill4270_3-1.png" alt="Drop" className="w-[41px] h-[41px] flex-shrink-0" />
                     <div className="flex flex-col min-w-0">
-                      <h4 className="font-cinzel text-lg font-bold text-white">Drop x5</h4>
-                      <p className="text-sm text-[#B0B0B0]">x3 (without vip)</p>
+                      <h4 className="font-cinzel text-lg font-bold text-white">Drop x3</h4>
                     </div>
                   </div>
                   <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
                     <img src="/icon/skill0254-1.png" alt="Spoil" className="w-[41px] h-[41px] flex-shrink-0" />
                     <div className="flex flex-col min-w-0">
-                      <h4 className="font-cinzel text-lg font-bold text-white">Spoil x5</h4>
-                      <p className="text-sm text-[#B0B0B0]">x3 (without vip)</p>
+                      <h4 className="font-cinzel text-lg font-bold text-white">Spoil x3</h4>
                     </div>
                   </div>
                 </div>
@@ -118,26 +114,23 @@ function InformacoesServidor() {
                     <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
                       <img src="/icon/skillraid_0.png" alt="RB EXP/SP" className="w-[41px] h-[41px] flex-shrink-0" />
                       <div className="flex flex-col min-w-0">
-                        <h4 className="font-cinzel text-lg font-bold text-white">RB EXP/SP x10</h4>
-                        <p className="text-sm text-[#B0B0B0]">x7 (without vip)</p>
+                        <h4 className="font-cinzel text-lg font-bold text-white">RB EXP/SP x5</h4>
                       </div>
                     </div>
                     <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
                       <img src="/icon/skillraid_0.png" alt="RB Drop" className="w-[41px] h-[41px] flex-shrink-0" />
                       <div className="flex flex-col min-w-0">
-                        <h4 className="font-cinzel text-lg font-bold text-white">RB Drop x3</h4>
-                        <p className="text-sm text-[#B0B0B0]">x1 (without vip)</p>
+                        <h4 className="font-cinzel text-lg font-bold text-white">RB Drop x2</h4>
                       </div>
                     </div>
                     <div className="bg-[#383838] p-4 rounded-lg transition-all flex items-start gap-3">
                       <img src="/icon/skillraid_0.png" alt="Epic RB Drop" className="w-[41px] h-[41px] flex-shrink-0" />
                       <div className="flex flex-col min-w-0">
                         <h4 className="font-cinzel text-lg font-bold text-white">Epic RB Drop x1</h4>
-                        <p className="text-sm text-[#B0B0B0]">No bonuses available</p>
                       </div>
                     </div>
                   </div>
-                </div>
+                </div>               
               </div>
 
               {/* Autofarm */}
@@ -236,6 +229,10 @@ function InformacoesServidor() {
                     <img src="/icon/skill1416.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
                     <p className="text-[#B0B0B0]">Pa'agrio's Fist won't take buffs slot.</p>
                   </div>
+                  <div className="flex items-start gap-3">
+                    <img src="/icon/heart_of_paagrio.png" alt="" className="w-[41px] h-[41px] flex-shrink-0 mt-1" />
+                    <p className="text-[#B0B0B0]">Pa'agrio's Heart won't take buffs slot.</p>
+                  </div>
                 </div>
 
                 {/* Castle and Residence Skills */}
@@ -296,10 +293,10 @@ function InformacoesServidor() {
                 <div className="border-t border-[#383838] pt-6 mb-6">
                   <h4 className="font-cinzel text-xl font-bold text-white mb-4">Clans and Party</h4>
                   <ul className="space-y-2 text-[#B0B0B0] list-disc list-inside">
-                    <li>Max clans in alliance 2.</li>
-                    <li>Clan size: 60 (40 main + 10 per each Royal Guard). Each Royal Guard can hold 10 players and you can unlock them at clan level 6. Each royal guard costs 20.000 reputation to be created.</li>
+                    <li>Max clans in alliance 1.</li>
+                    <li>Clan size: 27.</li>
                     <li>Academy slots: 20.</li>
-                    <li>Clan penalty 15 minutes.</li>
+                    <li>Clan penalty 24 hours.</li>
                     <li>Clan skills for all members.</li>
                     <li>Weekly Clan reward system (from classic), by hunting monsters clan can reach up to 4 levels of reward and all clan members get 1 reward box per level.</li>
                   </ul>
@@ -311,8 +308,8 @@ function InformacoesServidor() {
                   <ul className="space-y-2 text-[#B0B0B0] list-disc list-inside">
                     <li>First class change <span className="text-[#FCB755] font-bold">FREE</span>.</li>
                     <li>Second class change <span className="text-[#FCB755] font-bold">FREE</span>.</li>
-                    <li>Third class change QUEST.</li>
-                    <li>Subclass QUEST (sub class raid boss respawn time is 8h + 1 random), once you have Pipete you can exchange for Red Pipete for <span className="text-[#FCB755] font-bold">FREE</span> in gmshop). This way everyone can make subclass without going to Baium.</li>
+                    <li>Third class change Third class change QUEST our Donation.</li>
+                    <li>Subclass QUEST, once you have Pipete you can exchange for Red Pipete for <span className="text-[#FCB755] font-bold">FREE</span> in gmshop. This way everyone can make subclass without going to Baium.</li>
                     <li>Nobless QUEST, supplier of reagents quest (for monstone shard and hellfire oil) has been increased x3 rates.</li>
                   </ul>
                 </div>
@@ -413,7 +410,7 @@ function InformacoesServidor() {
                   <img src="/icon/Frame-47091-1.png" alt="Tyrannosaurus" style={{ width: '897px', height: '122px', objectFit: 'cover' }} className="" />
                   <div className="absolute inset-0 p-4 flex flex-col justify-between">
                     <h4 className="font-cinzel text-xl font-bold text-white">Tyrannosaurus</h4>
-                    <p className="text-sm text-white">15 minutes (top LS drop)</p>
+                    <p className="text-sm text-white">Top LS drop</p>
                   </div>
                 </div>
 
@@ -601,7 +598,7 @@ function InformacoesServidor() {
                     <p className="text-sm text-[#A0A0A0] mt-1 underline">Any other method not listed here works by default/retail</p>
                   </div>
                 </div>
-                <h4 className="font-cinzel text-xl font-bold text-[#CCCCCC] mb-4">Level up crystals to 11, 12, 13</h4>
+                <h4 className="font-cinzel text-xl font-bold text-[#CCCCCC] mb-4">Level up crystals to 11, 12</h4>
                 <ul className="text-[#B0B0B0] list-disc list-inside space-y-2">
                   <li>All epics can level up crystals for the whole party (Queen Ant, Core, Orfen, Zaken, Baium, Antharas, Valakas, Frintezza).</li>
                   <li>Bosses in PVP zone: Master Anays, High Priest Van Halter.</li>
@@ -627,7 +624,7 @@ function InformacoesServidor() {
                   </div>
                   <h3 className="font-cinzel text-3xl font-bold text-white">Divine Inspiration Books</h3>
                 </div>
-                <h4 className="font-cinzel text-xl font-bold text-[#CCCCCC] mb-4">3rd and 4th book</h4>
+                <h4 className="font-cinzel text-xl font-bold text-[#CCCCCC] mb-4">2nd and 3rd book</h4>
                 <ul className="text-[#B0B0B0] list-disc list-inside space-y-2">
                   <li>Epics (Queen Ant, Core, Orfen, Zaken)</li>
                   <li>Bosses in PVP zone (Master Anays, High Priest Van Halter, Queen Shyeed, Uruka)</li>

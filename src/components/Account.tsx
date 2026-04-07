@@ -16,6 +16,7 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
+  const [acceptedServerRules, setAcceptedServerRules] = useState(false)
   const [forgotEmail, setForgotEmail] = useState('')
   const [resetToken, setResetToken] = useState(() => {
     if (typeof window === 'undefined') return ''
@@ -302,9 +303,19 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
                   <div className="mt-6 text-center">
                     <p className="text-white text-sm">
                       Don&apos;t have an account yet?{' '}
-                      <span className="inline-block text-white/60 font-medium underline decoration-dotted cursor-not-allowed">
-                        Coming soon...
-                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setView('register')
+                          setError('')
+                          setSuccess('')
+                          setPassword('')
+                          setConfirmPassword('')
+                        }}
+                        className="text-white hover:text-white-light font-medium underline transition-colors"
+                      >
+                        Create Account
+                      </button>
                     </p>
                     <button
                       type="button"
@@ -323,22 +334,6 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
                 <>
                   <form onSubmit={handleRegister} className="space-y-4">
                     <div>
-                      <label htmlFor="register-login" className="block text-sm font-medium text-white mb-2">
-                        Login
-                      </label>
-                      <input
-                        type="text"
-                        id="register-login"
-                        name="login"
-                        value={login}
-                        onChange={(event) => setLogin(event.target.value)}
-                        className="w-full px-4 py-2 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
-                        placeholder="Enter your login"
-                        required
-                        autoComplete="username"
-                      />
-                    </div>
-                    <div>
                       <label htmlFor="register-email" className="block text-sm font-medium text-white mb-2">
                         Email
                       </label>
@@ -352,6 +347,22 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
                         placeholder="Enter your email"
                         required
                         autoComplete="email"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="register-login" className="block text-sm font-medium text-white mb-2">
+                        Login
+                      </label>
+                      <input
+                        type="text"
+                        id="register-login"
+                        name="login"
+                        value={login}
+                        onChange={(event) => setLogin(event.target.value)}
+                        className="w-full px-4 py-2 bg-dark-3 border border-white/30 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
+                        placeholder="Enter your login"
+                        required
+                        autoComplete="username"
                       />
                     </div>
                     <div>
@@ -386,9 +397,18 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
                         autoComplete="new-password"
                       />
                     </div>
+                    <label className="flex items-start gap-2 text-sm text-white/90">
+                      <input
+                        type="checkbox"
+                        checked={acceptedServerRules}
+                        onChange={(event) => setAcceptedServerRules(event.target.checked)}
+                        className="mt-0.5 h-4 w-4 rounded border-white/40 bg-dark-3 text-[#7060FF] focus:ring-[#7060FF]"
+                      />
+                      <span>I have read and agree with the server rules.</span>
+                    </label>
                     <button
                       type="submit"
-                      disabled={isSubmitting}
+                      disabled={isSubmitting || !acceptedServerRules}
                       className="w-full py-3 bg-[#7060FF] hover:bg-[#5a4dd9] disabled:opacity-70 text-white font-bold rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-[#7060FF]/50"
                     >
                       {isSubmitting ? 'Criando conta...' : 'Create Account'}
@@ -405,6 +425,7 @@ function Account({ onLogin, isLoggedIn = false, onAccessDashboard }: AccountProp
                           setSuccess('')
                           setPassword('')
                           setConfirmPassword('')
+                          setAcceptedServerRules(false)
                         }}
                         className="text-white hover:text-white-light font-medium underline transition-colors"
                       >

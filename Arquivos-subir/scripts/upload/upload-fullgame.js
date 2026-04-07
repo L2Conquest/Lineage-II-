@@ -66,7 +66,7 @@ async function main() {
       "..",
       "arquivos",
       "jogofull",
-      "L2 - Aegis.zip"
+      "L2Aegis.zip"
     );
 
   let fileStats;
@@ -125,7 +125,7 @@ async function main() {
       `   Via Worker padrão: https://downloads.l2aegis.workers.dev/${r2Key}`
     );
     console.log(
-      `   Via domínio customizado (se configurado): https://downloads.l2aegis.com/${r2Key}`
+      `   Via domínio customizado (se configurado): https://downloads.l2aegis.org/${r2Key}`
     );
   } catch (error) {
     console.error(`\n❌ Erro ao enviar arquivo para o R2: ${error.message}`);

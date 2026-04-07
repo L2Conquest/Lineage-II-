@@ -2,7 +2,8 @@ import { useState } from 'react'
 
 function Downloads() {
   const [isHowToPlayOpen, setIsHowToPlayOpen] = useState(false)
-  const launcherDownloadUrl = 'https://downloads.l2aegisdev.workers.dev/launcher/LauncherAegis.exe'
+  const fullGameDownloadUrl = 'https://downloads.l2aegis.org/fullgame/L2Aegis.zip'
+  const launcherDownloadUrl = 'https://downloads.l2aegis.org/launcher/LauncherAegis.exe'
 
   return (
     <section id="downloads" className="relative min-h-screen min-h-[100dvh] py-12 md:py-0 md:h-screen bg-[#1A1A1A] text-white flex items-center flex-shrink-0 overflow-hidden">
@@ -24,16 +25,16 @@ function Downloads() {
             
             {/* Download buttons */}
             <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full sm:w-auto justify-center">
-              {/* Full game — download not yet available */}
-              <div
-                role="status"
-                aria-live="polite"
-                title="Full client download coming soon"
-                className="flex-1 bg-dark-2 border-2 border-white/20 rounded-lg p-6 text-center group cursor-not-allowed opacity-70 hover:border-white/40 transition-all"
+              {/* Full game */}
+              <a
+                href={fullGameDownloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 bg-dark-2 border-2 border-white/30 rounded-lg p-6 text-center group hover:border-white hover:bg-dark-3 transition-all"
               >
                 <div className="flex flex-col items-center gap-4">
                   <svg
-                    className="w-12 h-12 text-white/70"
+                    className="w-12 h-12 text-white/70 group-hover:text-white transition-colors"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -47,19 +48,15 @@ function Downloads() {
                     />
                   </svg>
                   <div>
-                    <h3 className="text-xl font-bold mb-1 text-white/80">
+                    <h3 className="text-xl font-bold mb-1 text-white/80 group-hover:text-white transition-colors">
                       Full Game
                     </h3>
                     <p className="text-sm text-white/60">
                       Full client download (ZIP)
                     </p>
-                    <p className="mt-2 text-xs text-amber-200/90 leading-snug max-w-[14rem] mx-auto">
-                      Coming soon — the full client will be available here once the
-                      package is finalized.
-                    </p>
                   </div>
                 </div>
-              </div>
+              </a>
 
               {/* Launcher - temporarily disabled */}
               <a
@@ -152,7 +149,8 @@ function Downloads() {
                 <p>
                   Download the Full Client if you prefer to install the whole game
                   manually. After extracting the files, open the launcher inside the
-                  game folder to update and start the game.
+                  game folder to update and start the game. Start the game using:
+                  {' '}<code>LauncherAegis.exe</code>{' '}in the root folder.
                 </p>
               </div>
             </div>
