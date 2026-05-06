@@ -6,7 +6,7 @@
     "node": "20"
   },
   "scripts": {
-    "serve": "firebase emulators:start --only functions",
+    "serve": "npx firebase-tools emulators:start --only functions --project l2aegis --config ../firebase.json",
     "lint": "echo \"No lint configured\""
   },
   "dependencies": {

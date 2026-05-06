@@ -7,7 +7,7 @@ echo Configurando Secrets do R2 no Firebase
 echo ==========================================
 echo.
 
-REM Valores padrao - L2 Aegis (conta aegisfiles)
+REM Valores padrao - L2 Eregion (conta aegisfiles)
 set R2_ACCOUNT_ID=bb606f3821d5098625f7b5c5bbd5c7b7
 set R2_BUCKET_NAME=aegisfiles
 

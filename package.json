@@ -1,5 +1,5 @@
 {
-  "name": "l2-aegis-site",
+  "name": "lineage-ii",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -14,7 +14,7 @@
     "deploy": "npm run deploy:all",
     "launcher": "npx electron ./launcher-electron",
     "functions:install": "npm --prefix functions install",
-    "functions:serve": "npm --prefix functions run serve"
+    "functions:serve": "npx firebase-tools emulators:start --only functions --project l2aegis"
   },
   "dependencies": {
     "firebase": "^12.8.0",

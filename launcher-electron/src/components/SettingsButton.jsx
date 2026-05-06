@@ -6,7 +6,7 @@ function SettingsButton({ onClick, className = '' }) {
       type="button"
       onClick={onClick}
       aria-label="Settings"
-      className={`flex items-center justify-center p-0 rounded-md border-0 text-[rgba(231,224,208,0.9)] no-drag cursor-pointer transition-[background,color,transform] duration-200 ease-out hover:bg-[rgba(252,183,85,0.25)] hover:text-cream-light hover:scale-105 ${className ? className : 'w-7 h-7'}`}
+      className={`flex items-center justify-center p-0 rounded-md border-0 text-[rgba(231,224,208,0.9)] no-drag cursor-pointer transition-[background,color,transform] duration-200 ease-out hover:bg-[rgba(231,76,60,0.25)] hover:text-cream-light hover:scale-105 ${className ? className : 'w-7 h-7'}`}
     >
       <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
         <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />

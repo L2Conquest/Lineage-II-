@@ -6,8 +6,7 @@ function SocialIcons() {
         href="https://discord.gg/ssPWsZgnxS"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center w-12 h-12 bg-dark-2 border-2 border-white/50 rounded-full hover:bg-white hover:border-white transition-all group"
-        aria-label="Discord"
+        className="flex items-center justify-center w-12 h-12 bg-dark-2 rounded-full hover:bg-white transition-all group"        aria-label="Discord"
       >
         <svg
           className="w-6 h-6"
@@ -24,11 +23,10 @@ function SocialIcons() {
 
       {/* Instagram */}
       <a
-        href="https://www.instagram.com/l2aegis"
+        href="https://www.instagram.com/l2Eregion"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center w-12 h-12 bg-dark-2 border-2 border-white/50 rounded-full hover:bg-white hover:border-white transition-all group"
-        aria-label="Instagram"
+className="flex items-center justify-center w-12 h-12 bg-dark-2 rounded-full hover:bg-white transition-all group"        aria-label="Instagram"
       >
         <svg
           className="w-6 h-6"
@@ -57,8 +55,7 @@ function SocialIcons() {
         href="https://chat.whatsapp.com/Cy8EFB01Er17wVzHcxKTph?mode=gi_t"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center w-12 h-12 bg-dark-2 border-2 border-white/50 rounded-full hover:bg-white hover:border-white transition-all group"
-        aria-label="WhatsApp"
+className="flex items-center justify-center w-12 h-12 bg-dark-2 rounded-full hover:bg-white transition-all group"        aria-label="WhatsApp"
       >
         <svg
           className="w-6 h-6"

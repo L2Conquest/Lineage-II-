@@ -17,7 +17,7 @@ function NavBar({ onOpenSettings }) {
   };
 
   return (
-    <header className="relative z-[2] w-full h-12 flex items-stretch justify-between border-b border-[rgba(252,183,85,0.3)] bg-[rgba(10,10,12,0.75)]">
+    <header className="relative z-[2] w-full h-12 flex items-stretch justify-between border-b border-[rgba(231,76,60,0.3)] bg-[rgba(10,10,12,0.75)]">
       <div className="flex-1 min-w-0" aria-hidden />
       <nav className="flex items-center justify-center gap-12 shrink-0 px-6">
         {NAV_ITEMS.map(({ label, href }) => (

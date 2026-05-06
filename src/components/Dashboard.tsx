@@ -185,7 +185,7 @@ function Dashboard({ accountName, onLogout }: DashboardProps) {
       }}
     >
       {/* Overlay escuro para melhorar legibilidade */}
-      <div className="absolute inset-0 bg-[#1A1A1A]/90 z-0"></div>
+      <div className="absolute inset-0 bg-[#1A1A1A]/30 z-0"></div>
       
       <div className="relative z-10 container mx-auto">
         {/* Header */}

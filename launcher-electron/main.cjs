@@ -24,7 +24,7 @@ function createWindow() {
     resizable: false,
     fullscreenable: false,
     backgroundColor: "#000000",
-    title: "L2 Aegis Launcher",
+    title: "L2 Eregion Launcher",
     icon: iconPath,
     frame: false,
     show: false,

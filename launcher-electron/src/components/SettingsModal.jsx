@@ -29,12 +29,12 @@ function SettingsModal({
         onClick={onClose}
       />
       <div
-        className="fixed left-1/2 top-1/2 z-[51] w-[90%] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg border border-[rgba(252,183,85,0.35)] bg-[rgba(18,18,20,0.98)] p-6 shadow-xl no-drag"
+        className="fixed left-1/2 top-1/2 z-[51] w-[90%] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg border border-[rgba(231,76,60,0.35)] bg-[rgba(18,18,20,0.98)] p-6 shadow-xl no-drag"
         role="dialog"
         aria-modal="true"
         aria-labelledby="settings-title"
       >
-        <div className="flex items-center justify-between border-b border-[rgba(252,183,85,0.25)] pb-3 mb-4">
+        <div className="flex items-center justify-between border-b border-[rgba(231,76,60,0.25)] pb-3 mb-4">
           <h2 id="settings-title" className="text-sm font-cinzel uppercase tracking-widest text-cream-light">
             Settings
           </h2>
@@ -61,12 +61,12 @@ function SettingsModal({
                 readOnly
                 value={gamePath || ''}
                 placeholder="No folder selected"
-                className="flex-1 min-w-0 rounded border border-[rgba(252,183,85,0.3)] bg-dark-2/80 px-3 py-2 text-xs text-cream placeholder-cream/40 focus:border-gold-light focus:outline-none"
+                className="flex-1 min-w-0 rounded border border-[rgba(231,76,60,0.3)] bg-dark-2/80 px-3 py-2 text-xs text-cream placeholder-cream/40 focus:border-gold-light focus:outline-none"
               />
               <button
                 type="button"
                 onClick={handleSelectFolder}
-                className="shrink-0 rounded border border-[rgba(252,183,85,0.5)] bg-[rgba(198,143,50,0.15)] px-3 py-2 text-xs font-cinzel uppercase tracking-wider text-gold-light hover:bg-[rgba(198,143,50,0.25)] transition-colors"
+                className="shrink-0 rounded border border-[rgba(231,76,60,0.5)] bg-[rgba(192,57,43,0.15)] px-3 py-2 text-xs font-cinzel uppercase tracking-wider text-gold-light hover:bg-[rgba(192,57,43,0.25)] transition-colors"
               >
                 Select
               </button>
@@ -78,7 +78,7 @@ function SettingsModal({
               type="checkbox"
               checked={autoUpdate}
               onChange={(e) => onAutoUpdateChange(e.target.checked)}
-              className="h-4 w-4 rounded border-[rgba(252,183,85,0.5)] bg-dark-2 text-gold focus:ring-gold-light"
+              className="h-4 w-4 rounded border-[rgba(231,76,60,0.5)] bg-dark-2 text-gold focus:ring-gold-light"
             />
             <span className="text-xs font-cinzel uppercase tracking-wider text-cream/90">
               Update game automatically
@@ -90,7 +90,7 @@ function SettingsModal({
               type="checkbox"
               checked={minimizeOnStart}
               onChange={(e) => onMinimizeOnStartChange(e.target.checked)}
-              className="h-4 w-4 rounded border-[rgba(252,183,85,0.5)] bg-dark-2 text-gold focus:ring-gold-light"
+              className="h-4 w-4 rounded border-[rgba(231,76,60,0.5)] bg-dark-2 text-gold focus:ring-gold-light"
             />
             <span className="text-xs font-cinzel uppercase tracking-wider text-cream/90">
               Minimize launcher when starting game
